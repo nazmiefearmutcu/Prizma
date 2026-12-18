@@ -5,15 +5,167 @@
 [![Last commit](https://img.shields.io/github/last-commit/nazmiefearmutcu/Prizma)](https://github.com/nazmiefearmutcu/Prizma/commits)
 [![Stars](https://img.shields.io/github/stars/nazmiefearmutcu/Prizma?style=social)](https://github.com/nazmiefearmutcu/Prizma/stargazers)
 
-Two small-scale research threads built the same way: a **pre-registered falsifiable bar**, a
-**parameter/FLOP-matched** baseline, an **adversarial referee audit**, and **honest, binding
-limits**. No faked metrics — every number is produced by a reproducible script and the raw result
-JSONs are committed under `results/`.
+Three small-scale research threads built the same way: a **pre-registered falsifiable bar**, a
+**matched** baseline, an **adversarial audit**, and **honest, binding limits**. No faked metrics —
+every number is produced by a reproducible script from raw result JSONs under `results/`.
+(Prizma-Seq and Prizma: parameter/FLOP-matched baselines, referee audits, results committed.
+Prizma-MemCore, the newest: baseline matched on *gradient tokens* with the port's overhead reported
+separately, audits automated rather than human, and its results **not yet committed** — see its
+section.)
 
 | Thread | Question | Verdict (in the tested regime) |
 |---|---|---|
 | **Prizma-Seq** | Can a parameter-free quadratic delta-state sequence mixer stand in for attention at small scale? | **Candidate** — clears the §4 diagnostic bar param-matched vs a tuned Transformer; constant-memory + long-context O(1)-latency edge; honest losses disclosed. |
 | **Prizma** | Can a backprop-free, fully-local learner do task-boundary-free continual learning? | **Zero forgetting** in the input-distinguishable regime, beating backprop & EWC — no replay, no boundaries, no weight transport. |
+| **Prizma-MemCore** *(2026-11)* | Does a one-pass, backprop-free count memory (tables in RAM) on the *same* small Transformer core cut the gradient compute needed to reach a given quality? | **All three pre-registered bars pass** (PR-2026-11-13-01, status ANALYZED): at equal gradient tokens the memory arm is 0.64 / 0.34 BPC better at 2M / 8M tokens, and trained on 2M tokens it is better than the Transformer trained on 8M (so the Transformer needs more than 4× the gradient tokens to match it). Nearly all of the advantage is the memory itself, the gap narrows as the budget grows, and the price is 921 MiB of RAM. |
+
+---
+
+## Prizma-MemCore — memory instead of compute
+
+The two older threads did not reduce the hardware bill (Prizma-Seq costs 2.1–2.7× the FLOPs per token
+of its Transformer baseline). This thread asks a different question: a dense Transformer writes even
+surface statistics into its weights by gradient descent — what if those are *counted* instead?
+
+* **Memory**: hashed n-gram successor counts (orders 1–8) built in **one pass over the training
+  text, no gradients** — 49.7 s for 90M characters in the registered cells (8-core desktop CPU with
+  other jobs running; see `HARDWARE.json`), 921 MiB of tables, K = 8 table reads per token. Learning
+  is counting; new text is learned by incrementing counters.
+* **Core**: the repo's standing Transformer blocks (`seq.transformer`, 795,136 parameters) plus a
+  ~10k-parameter memory port (805,160 in total): the memory's smoothed prediction enters as an input
+  feature and as a logit prior, and the network learns the residual. Built without the port
+  (`MemCoreLM(K=0)`) the model matches `seq.transformer.Transformer` exactly in initialisation and
+  forward pass (`tests/test_memcore.py`, checked at a small size).
+
+Pre-registered result ([`docs/preregistry/2026-11-13-memcore-equal-compute.md`](docs/preregistry/2026-11-13-memcore-equal-compute.md),
+text8 standard split, test bits-per-character on the first 999,936 test characters, seeds 1–3):
+
+| Arm | Gradient tokens | Test BPC (mean ± sd, n = 3) |
+|---|---|---|
+| Transformer baseline | 2M | 2.2903 ± 0.0167 |
+| Transformer baseline | 8M | 1.9766 ± 0.0134 |
+| Count memory only (no neural core; 40 scalars fitted on 3M tokens) | 0 for a core | 1.6783 ± 0.0004 |
+| MemCore (memory + the same core) | 0.5M | 1.6765 ± 0.0008 |
+| MemCore | 2M | 1.6548 ± 0.0034 |
+| MemCore | 8M | 1.6385 ± 0.0026 |
+
+| Bar | Comparison | Δ BPC | 95% CI | Verdict |
+|---|---|---|---|---|
+| B1 (≥ 0.20, both budgets) | TF − MemCore at 2M / at 8M | 0.635 / 0.338 | [0.596, 0.675] / [0.306, 0.370] | **PASS** (Holm p 0.0003 / 0.0012) |
+| B2 (MemCore at 2M beats TF at 8M) | TF@8M − MemCore@2M | 0.322 | [0.291, 0.353] | **PASS** (p 0.00014) |
+| B3 (the core earns its keep, ≥ 0.02) | memory-only − MemCore@8M | 0.040 | [0.034, 0.046] | **PASS** (p 0.0025) |
+
+Reported-only cells of the same registration (**not gated**; one seed unless noted): at 32M tokens
+the Transformer reaches 1.824 and MemCore 1.608; MemCore with a 7.7×-smaller core reaches
+1.643 ± 0.002 at 8M (n = 3); the plain Transformer with learned hashed n-gram embeddings — the
+strongest baseline in the ladder — reaches 1.934 / 1.791 at 2M / 8M, still behind the count memory
+alone; the same embeddings add nothing reliable on top of the count memory (1.661 / 1.634).
+Interleaved step-time benchmark on an idle CPU: the memory port makes a training step 1.29× slower
+(131 ms vs 101 ms at batch 8); the table reads themselves are 3.5% of the step.
+
+**Generated text, separately pre-registered** ([`docs/preregistry/2026-11-14-memcore-generation-quality.md`](docs/preregistry/2026-11-14-memcore-generation-quality.md),
+PR-2026-11-14-01, status ANALYZED — all five bars pass). 160 test-split prompts, 320-character
+continuations at temperature 0.8; blind order-swapped pairwise judging on 80 of these prompts by
+small-LM judges (800 judgments = 80 prompts × 5 comparisons × 2 orders): MemCore@8M preferred over the
+Transformer@8M **71–2** and over the Transformer@32M **57–11**; real human text beat the
+Transformer@32M 79–0 and MemCore@8M 79–1. MemCore copied fewer training word 8-grams than human text
+(0.1% vs 2.0%) and repeated itself less. *Caveats:* the judges' first criterion was "real English
+words", where MemCore leads (word validity 0.994 vs 0.913 / 0.956), so how much of the preference is
+vocabulary rather than better-formed sentences is not separated; in a post-hoc exploratory check on the
+13 prompts where the Transformer@32M used as many real words, the judges split 6–6 (95% CI 0.21–0.79;
+a second panel told to ignore spelling: 2–2). When A/B were swapped, the judges named a different
+system in 35 of 148 model-vs-model pairs where both answers were non-ties (about 1 in 4). No model here writes coherent prose. **Not a guarantee:** these
+prompts, this sampler, one training seed per system, small-LM judges, text8 characters only.
+
+**Training energy under a 20 W cap, separately pre-registered** ([`docs/preregistry/2026-11-14-memcore-energy-20w.md`](docs/preregistry/2026-11-14-memcore-energy-20w.md),
+PR-2026-11-14-02) — **not claimed: two of three bars fail.** CPU-package energy from the RAPL counters,
+measured as the increment over interleaved idle windows on a shared desktop (Ryzen 7 PRO 5750G); each
+arm runs at its fastest thread count with ≤ 20 W extra package power. E1 (MemCore@2M costs ≤ ½ of
+TF@8M): **0.655, FAIL**. E2 (memory-only costs ≤ 1/10 of TF@8M): **0.143, FAIL**. E3 (live 2M-token
+runs stay ≤ 20 W, match the energy prediction within ±30% and land in their quality bands): PASS for
+both (prediction off by 1.3% / 3.1%) **only under a scope amendment** written after E1/E2 were known,
+which excludes the evaluation passes the prediction never covered; under the frozen whole-run scope E3
+fails too (+64% / +63%). Even as passed, E3 shows that a live run reproduces its calibration (same
+counters, same thread choice, one seed per arm), not that the calibration is unbiased. The failures
+come from the rule placing the Transformer at 8 threads, where its incremental power read 10.0 W
+against 18.0 W at 4 threads at almost the same speed. I first took this for an artifact of the other
+software on the machine being pushed off the CPU; a post-hoc probe did not support that (the other
+software's CPU time rose, and the package's absolute power was lower at 8 threads than at 4: 59–61 W
+vs 67–68 W), and the low value reproduced in three separate measurements. A plausible but unmeasured
+cause is lower clocks and voltage with all cores busy. MemCore could not use that operating point: it
+runs *slower* at 8 threads than at 4, plausibly because its memory lookup is single-threaded NumPy.
+The bars were not moved. In a post-hoc, non-gated sensitivity check with all arms at the same thread
+count (1, 2 or 4), both ratios pass (E1 0.35–0.39, E2 0.06–0.09); all at 8 threads, both fail — which
+does not make the equal-thread rule the fairer one. On this machine, with this implementation, no
+training-energy advantage for MemCore is established.
+
+**Second attempt, PR-2026-11-14-03** ([`docs/preregistry/2026-11-14-memcore-energy-20w-fastport.md`](docs/preregistry/2026-11-14-memcore-energy-20w-fastport.md),
+designed knowing PR-02's result; **both claims FAIL**). Profiling showed the memory lookup is only
+2–5% of a MemCore step; the cost is the memory port, so a fused port (`memcore/fastport.py`, same
+function, 12 equivalence tests) replaced it, and each arm ran at its lowest-energy thread count under
+20 W. E1 0.702 (predicted 0.35–0.45) and E2 0.203 failed on the calibration; recomputed from the live
+runs' measured energy, E1-live was 0.332 (pass) and E2-live 0.142 (fail), and the MemCore live run
+missed its energy prediction by 35% (slower, at half the calibrated extra power; cause unknown). The
+Transformer's calibration rounds differed 2.4–3.9× at 4 and 8 threads, and every arm's by 2–2.6× at 8
+threads (idle background 43–56 W during calibration, ~58 W during the live runs), so the
+least/most-favourable-round bars were set by single rounds (with median rounds: E1 0.398, E2 0.110;
+not gated). The fused port trained to the registered quality (1.6532 vs 1.6548). In the live runs
+MemCore and the Transformer cost about the same per token (1,150 vs 1,109 J per 2M tokens): no
+per-token energy advantage was measured; E1-live rests on PR-2026-11-13-01's quality comparison
+(better quality with a quarter of the tokens), a linear 2M → 8M extrapolation of one Transformer run,
+and one seed per arm. This shared desktop cannot decide a factor-of-two energy claim; a re-run on an
+idle machine would need a new registration. Reported, not gated:
+the memory-only model costs ~0.5 kJ to build and fit (≈ 24 s of a 20 W brain) for 1.678 test BPC,
+against 15–29 kJ for the Transformer at 32M tokens (1.824; linear extrapolation of PR-02's calibration, 32M × 473–904 J per million tokens). *Scope:* package increment only — no DRAM,
+board or power supply; this is not a 20 W computer, and the brain comparison is an aim, not a result.
+
+**Scale test, PR-2026-11-29-01** ([`docs/preregistry/2026-11-29-memcore-scale-test.md`](docs/preregistry/2026-11-29-memcore-scale-test.md);
+**FAIL — holds through S1 only**). Does "better quality with 4× fewer tokens" survive a 13× larger core
+(0.8M → 10.6M parameters)? Run by the owner on Colab — on an A100-SXM4-80GB, not the registered G4
+(disclosed; all 45 equivalence and unit tests passed on it) — with a GPU twin of the registered trainer;
+the small-core GPU replication matched PR-2026-11-13-01 within 0.002 BPC (gate passed). At the large
+core: MemCore@2M 1.658 beats TF@8M 1.850 (S1 pass); MemCore@8M 1.6425 vs TF@32M 1.6426 shows no
+detectable difference (S2; 95% CI ±0.05);
+TF@128M 1.442 beats MemCore@32M 1.611 by 0.17 (S3 reversed). The token multiplier falls 14× → 4× →
+1.2× → 0.5× from 2M to 128M MemCore tokens, and at 128M the Transformer is better even at equal tokens
+(by 0.105). Post-hoc: the larger core did not improve MemCore at all from 2M to 32M tokens (+0.003 to
++0.004 BPC, slightly worse; also at the small core's learning rate, checked at 8M) while it improved
+the Transformer by 0.13–0.17 — with this recipe MemCore is "the memory plus a small correction" that a
+0.8M core already supplies up to 32M tokens (whether the extra parameters are used was not measured;
+the cause is not established). Per token the FLOPs are the same (1.003×); measured speed on an A100
+shared by six processes was 0.89× (large core) and 0.75× (small core). MemCore's advantage, as built, is a low-data effect.
+Results: `results/memcore_scale_PR-2026-11-29-01/`.
+
+**Honest scope — read before citing.**
+* *Where the win comes from:* the count memory. With no neural core at all it is already 0.30 BPC
+  better than the 8M-token Transformer. At 8M tokens the memory + core model is 0.040 BPC better
+  than the memory-only model; those two arms differ in budget and settings, so this is the
+  registered bar B3, not an isolated ablation of the core.
+* *The gap narrows with budget:* 0.64 → 0.34 BPC for 4× the tokens. The gated claim covers 2M and
+  8M gradient tokens and a ~0.8M-parameter model; nothing is claimed about large models. With a
+  10.6M-parameter core the advantage reverses before 128M tokens (PR-2026-11-29-01).
+* *Equal gradient tokens — not equal FLOPs, seconds, RAM or data exposure:* the memory reads all 90M
+  training characters once and holds 921 MiB of tables; the baseline sees only its token budget and
+  holds ~3 MB of weights. The port adds +1.24% analytic FLOPs and 8 table reads per token. The bars
+  are against the *plain* Transformer.
+* *Bits-per-character and short-continuation quality only* — no downstream, reasoning or long-text claim;
+  the generation judges are small language models, not humans.
+* *Baseline tuning:* learning rate and batch were tuned on validation at the 2M budget only; a
+  single-seed lr 4e-3 run at 8M (1.990) did not beat the registered baseline's mean (1.977).
+* *Process deviations (pre-registration §7 and addenda):* the registration was frozen by SHA-256
+  but **not committed** before the run; the verdict script was corrected to match the frozen text
+  before any verdict was computed; one memory-only pilot and four short throughput probes had
+  printed test numbers before freezing; the audits were automated, not human; the run was
+  interrupted once and resumed.
+
+Full report (Turkish), exploratory follow-ups and the roadmap: [`docs/MEMCORE.tr.md`](docs/MEMCORE.tr.md).
+Code: `memcore/` (memory, model, training, verdict), tests: `tests/test_memcore*.py`.
+
+```bash
+pytest tests/test_memcore.py tests/test_memcore_verdict.py -q     # invariants: no leakage, LOO, causality, verdict gates
+python -m memcore.train --arm memory --tokens 3000000 --lr 0.03 --wd 0 --warmup 20   # count memory only
+python -m memcore.verdict --runs results/memcore_PR-2026-11-13-01/runs --out results/memcore_PR-2026-11-13-01
+```
 
 ---
 
