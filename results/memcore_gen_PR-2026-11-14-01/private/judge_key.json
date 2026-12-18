@@ -1,0 +1,6402 @@
+{
+ "uwcdmp": {
+  "prompt": 0,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "rcuypa": {
+  "prompt": 0,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "sgmpar": {
+  "prompt": 0,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "kekuvp": {
+  "prompt": 0,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "wgmdts": {
+  "prompt": 0,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "fmhuwj": {
+  "prompt": 0,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "tuhzbe": {
+  "prompt": 0,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "mmerfs": {
+  "prompt": 0,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "vhdrsc": {
+  "prompt": 0,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "tcznsk": {
+  "prompt": 0,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "dryrax": {
+  "prompt": 2,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "dvyucz": {
+  "prompt": 2,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "rvrkpu": {
+  "prompt": 2,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "ehszvs": {
+  "prompt": 2,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "fpeyku": {
+  "prompt": 2,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "ucjaxf": {
+  "prompt": 2,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ygcney": {
+  "prompt": 2,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "wwsnwa": {
+  "prompt": 2,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "dxezsb": {
+  "prompt": 2,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "yhahcj": {
+  "prompt": 2,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "dzfejb": {
+  "prompt": 4,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "ascwnj": {
+  "prompt": 4,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "erfwzr": {
+  "prompt": 4,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "dqkvrz": {
+  "prompt": 4,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "hcgtnr": {
+  "prompt": 4,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "byhgqh": {
+  "prompt": 4,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "hsmfdf": {
+  "prompt": 4,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "zjfcrx": {
+  "prompt": 4,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "ycwdej": {
+  "prompt": 4,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "qtvtnn": {
+  "prompt": 4,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "cufwxv": {
+  "prompt": 6,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "xyrwph": {
+  "prompt": 6,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "hjcyfm": {
+  "prompt": 6,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "nvppph": {
+  "prompt": 6,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "egdscy": {
+  "prompt": 6,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "bujbyh": {
+  "prompt": 6,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "dzfpcw": {
+  "prompt": 6,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "tfdkwt": {
+  "prompt": 6,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "rkukxp": {
+  "prompt": 6,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "xgpjuj": {
+  "prompt": 6,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "xjksys": {
+  "prompt": 8,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "gfrjqq": {
+  "prompt": 8,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "gqtgjf": {
+  "prompt": 8,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "rqmybv": {
+  "prompt": 8,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ayncsx": {
+  "prompt": 8,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "wstzkk": {
+  "prompt": 8,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "rpvzts": {
+  "prompt": 8,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "etvnvx": {
+  "prompt": 8,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "xudptm": {
+  "prompt": 8,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "npvgtv": {
+  "prompt": 8,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "ewjgcb": {
+  "prompt": 10,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "xmzdax": {
+  "prompt": 10,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "rrpuhc": {
+  "prompt": 10,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "dyqkbp": {
+  "prompt": 10,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "vvguns": {
+  "prompt": 10,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "vsgvsb": {
+  "prompt": 10,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "cebhes": {
+  "prompt": 10,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "nkyfas": {
+  "prompt": 10,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "bnnsef": {
+  "prompt": 10,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "dqxcjt": {
+  "prompt": 10,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "cfpdad": {
+  "prompt": 12,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "rnenju": {
+  "prompt": 12,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "abrasa": {
+  "prompt": 12,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "awednq": {
+  "prompt": 12,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "hgaxns": {
+  "prompt": 12,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "pgyqqj": {
+  "prompt": 12,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "yyevpx": {
+  "prompt": 12,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "apshjk": {
+  "prompt": 12,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "gsnqhc": {
+  "prompt": 12,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "wkymwt": {
+  "prompt": 12,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "neracc": {
+  "prompt": 14,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "vbcxza": {
+  "prompt": 14,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ryjrga": {
+  "prompt": 14,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "makbur": {
+  "prompt": 14,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "efdmwv": {
+  "prompt": 14,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "rkycpe": {
+  "prompt": 14,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "gwpvxr": {
+  "prompt": 14,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "hjnqrj": {
+  "prompt": 14,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "zfmhpg": {
+  "prompt": 14,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "qvbawf": {
+  "prompt": 14,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "wzvfrh": {
+  "prompt": 16,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "wzdggh": {
+  "prompt": 16,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "takynx": {
+  "prompt": 16,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "hhvvzz": {
+  "prompt": 16,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "gzepbc": {
+  "prompt": 16,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "nwumtc": {
+  "prompt": 16,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "edvakp": {
+  "prompt": 16,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "yhtngn": {
+  "prompt": 16,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "avwyyn": {
+  "prompt": 16,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "nsjwwh": {
+  "prompt": 16,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "schajy": {
+  "prompt": 18,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "qzxxvn": {
+  "prompt": 18,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "akvdmq": {
+  "prompt": 18,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "mpumkx": {
+  "prompt": 18,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "vhvunu": {
+  "prompt": 18,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "wsdazq": {
+  "prompt": 18,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "mcmnfg": {
+  "prompt": 18,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "hpyypf": {
+  "prompt": 18,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "yctvsg": {
+  "prompt": 18,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "qbrees": {
+  "prompt": 18,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "bwcymc": {
+  "prompt": 20,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "kfkyrp": {
+  "prompt": 20,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "tpgemk": {
+  "prompt": 20,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "fwwurh": {
+  "prompt": 20,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "aerrme": {
+  "prompt": 20,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "jabtff": {
+  "prompt": 20,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "qkmstf": {
+  "prompt": 20,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "jaaazb": {
+  "prompt": 20,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "zzqfyk": {
+  "prompt": 20,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "avbuwv": {
+  "prompt": 20,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "gvdtnk": {
+  "prompt": 22,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "nhyyxz": {
+  "prompt": 22,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "ubdtbk": {
+  "prompt": 22,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "zemzjq": {
+  "prompt": 22,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "qzuqfm": {
+  "prompt": 22,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "nsxvbc": {
+  "prompt": 22,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "wddbjw": {
+  "prompt": 22,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "yjdkdf": {
+  "prompt": 22,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "ppgdwz": {
+  "prompt": 22,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "cbasng": {
+  "prompt": 22,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "qvabag": {
+  "prompt": 24,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "mderwq": {
+  "prompt": 24,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "xmjvsn": {
+  "prompt": 24,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "sudjvx": {
+  "prompt": 24,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "knvvyc": {
+  "prompt": 24,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "vckqgx": {
+  "prompt": 24,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "kktnry": {
+  "prompt": 24,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "dnkkdv": {
+  "prompt": 24,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "ddtcdh": {
+  "prompt": 24,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "ubkskb": {
+  "prompt": 24,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "vvwysz": {
+  "prompt": 26,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "yusvqk": {
+  "prompt": 26,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "gejfms": {
+  "prompt": 26,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "urnymh": {
+  "prompt": 26,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "tjxgtu": {
+  "prompt": 26,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "ezkdzz": {
+  "prompt": 26,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "edhxnv": {
+  "prompt": 26,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "dbrvgg": {
+  "prompt": 26,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "dhurwb": {
+  "prompt": 26,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "rbxege": {
+  "prompt": 26,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "jeydxx": {
+  "prompt": 28,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "evtwxr": {
+  "prompt": 28,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "gqmpqv": {
+  "prompt": 28,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "rpvats": {
+  "prompt": 28,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "zrjjxa": {
+  "prompt": 28,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "yrzfjd": {
+  "prompt": 28,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "qgusys": {
+  "prompt": 28,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "ubfqek": {
+  "prompt": 28,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "wgdhxb": {
+  "prompt": 28,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "qhdmte": {
+  "prompt": 28,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "nhyyer": {
+  "prompt": 30,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "dfrdua": {
+  "prompt": 30,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "cuwtqf": {
+  "prompt": 30,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "dmfhxc": {
+  "prompt": 30,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "dcjaer": {
+  "prompt": 30,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "jxbpyk": {
+  "prompt": 30,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "fdsjhn": {
+  "prompt": 30,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "tqdqqs": {
+  "prompt": 30,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "wquxrr": {
+  "prompt": 30,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "vcthzz": {
+  "prompt": 30,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "fhubmr": {
+  "prompt": 32,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "ksynja": {
+  "prompt": 32,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "fzssfj": {
+  "prompt": 32,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "ntpxgf": {
+  "prompt": 32,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "zhezay": {
+  "prompt": 32,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "rhmzrn": {
+  "prompt": 32,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "asyqgn": {
+  "prompt": 32,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "kyfqku": {
+  "prompt": 32,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "hxbxwm": {
+  "prompt": 32,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "qyhfft": {
+  "prompt": 32,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "vebxxw": {
+  "prompt": 34,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "fnsgqc": {
+  "prompt": 34,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "uejnau": {
+  "prompt": 34,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "uyaytb": {
+  "prompt": 34,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "ydvvuw": {
+  "prompt": 34,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "cytbuq": {
+  "prompt": 34,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "wbsqhp": {
+  "prompt": 34,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "yjyuys": {
+  "prompt": 34,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "sznbdp": {
+  "prompt": 34,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "evhccv": {
+  "prompt": 34,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "fmnrcd": {
+  "prompt": 36,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "mbtfey": {
+  "prompt": 36,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "awyxkm": {
+  "prompt": 36,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "vpxcvb": {
+  "prompt": 36,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "txcjea": {
+  "prompt": 36,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "hpdfkb": {
+  "prompt": 36,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "rmjaup": {
+  "prompt": 36,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "wbmfqd": {
+  "prompt": 36,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "qmgtgs": {
+  "prompt": 36,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "qcuczy": {
+  "prompt": 36,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "tausht": {
+  "prompt": 38,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "vrtkuf": {
+  "prompt": 38,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "kkcwnh": {
+  "prompt": 38,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "thfwfp": {
+  "prompt": 38,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "cxadxx": {
+  "prompt": 38,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "grtvdu": {
+  "prompt": 38,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "brfxtg": {
+  "prompt": 38,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "tqbxvj": {
+  "prompt": 38,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "gsejny": {
+  "prompt": 38,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "ynhugp": {
+  "prompt": 38,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "ndyzyq": {
+  "prompt": 40,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "mcqtud": {
+  "prompt": 40,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "wsdqxz": {
+  "prompt": 40,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "bfkgqs": {
+  "prompt": 40,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "ryjxwk": {
+  "prompt": 40,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "jwqbzf": {
+  "prompt": 40,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "upyesf": {
+  "prompt": 40,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "cnfayv": {
+  "prompt": 40,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "efvzwc": {
+  "prompt": 40,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "fpwfvq": {
+  "prompt": 40,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "ffharr": {
+  "prompt": 42,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "jsuwuc": {
+  "prompt": 42,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "adjesy": {
+  "prompt": 42,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "sfpxds": {
+  "prompt": 42,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "xhruxs": {
+  "prompt": 42,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "axuntv": {
+  "prompt": 42,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ucyqku": {
+  "prompt": 42,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "fxtytd": {
+  "prompt": 42,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "gphfhr": {
+  "prompt": 42,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "frmvqy": {
+  "prompt": 42,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "drdgcv": {
+  "prompt": 44,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "trbvyx": {
+  "prompt": 44,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "fzyjjj": {
+  "prompt": 44,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "nruzew": {
+  "prompt": 44,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "stcxmu": {
+  "prompt": 44,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "dhvnqj": {
+  "prompt": 44,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "gqkcqp": {
+  "prompt": 44,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "xvfeat": {
+  "prompt": 44,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "fvnxbq": {
+  "prompt": 44,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "wtpvcb": {
+  "prompt": 44,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "mdjyxr": {
+  "prompt": 46,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "vafkyy": {
+  "prompt": 46,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "gbtstj": {
+  "prompt": 46,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "vbpzcn": {
+  "prompt": 46,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "kxwpgx": {
+  "prompt": 46,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "hajaba": {
+  "prompt": 46,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "fwepjv": {
+  "prompt": 46,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "fwcfbz": {
+  "prompt": 46,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "bsnwwp": {
+  "prompt": 46,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "ryrkgu": {
+  "prompt": 46,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "saukgu": {
+  "prompt": 48,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "ntwchf": {
+  "prompt": 48,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "vvvufb": {
+  "prompt": 48,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "ykqevt": {
+  "prompt": 48,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "dpdgfz": {
+  "prompt": 48,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "ahxrzy": {
+  "prompt": 48,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "csgtbe": {
+  "prompt": 48,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "ttjxbx": {
+  "prompt": 48,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "yrgxyu": {
+  "prompt": 48,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "vcuczc": {
+  "prompt": 48,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "hpxmps": {
+  "prompt": 50,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "ctjzyv": {
+  "prompt": 50,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "knqqyw": {
+  "prompt": 50,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "gyerhy": {
+  "prompt": 50,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "uxtfsp": {
+  "prompt": 50,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "ypquba": {
+  "prompt": 50,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "hptmxa": {
+  "prompt": 50,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "fnntst": {
+  "prompt": 50,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "nsxnaj": {
+  "prompt": 50,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "hejfbf": {
+  "prompt": 50,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "wvfvmj": {
+  "prompt": 52,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "zpbpwf": {
+  "prompt": 52,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "atvkhe": {
+  "prompt": 52,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "rxthuj": {
+  "prompt": 52,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "dqjwxb": {
+  "prompt": 52,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "uvsbvh": {
+  "prompt": 52,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "dcdtjy": {
+  "prompt": 52,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "tvbwzq": {
+  "prompt": 52,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "xkqusp": {
+  "prompt": 52,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "vxfzzt": {
+  "prompt": 52,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "ymaqwc": {
+  "prompt": 54,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "qfcmkb": {
+  "prompt": 54,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "atkdgz": {
+  "prompt": 54,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "hrqptb": {
+  "prompt": 54,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "degjrf": {
+  "prompt": 54,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "zytcyg": {
+  "prompt": 54,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "tpjxxn": {
+  "prompt": 54,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "gecqew": {
+  "prompt": 54,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "hzfzuq": {
+  "prompt": 54,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "pafgpz": {
+  "prompt": 54,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "mxktpt": {
+  "prompt": 56,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "arrfxr": {
+  "prompt": 56,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "nvkmwz": {
+  "prompt": 56,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "tvnuzg": {
+  "prompt": 56,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "kbawcq": {
+  "prompt": 56,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "wkcmad": {
+  "prompt": 56,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "buwscs": {
+  "prompt": 56,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "xpztqb": {
+  "prompt": 56,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "dnbnyx": {
+  "prompt": 56,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "zuqnmh": {
+  "prompt": 56,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "ggsnhw": {
+  "prompt": 58,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "kahwzw": {
+  "prompt": 58,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "abydbc": {
+  "prompt": 58,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "hearzr": {
+  "prompt": 58,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "uerjxd": {
+  "prompt": 58,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "rsrxks": {
+  "prompt": 58,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "krnzcc": {
+  "prompt": 58,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "mkrkqa": {
+  "prompt": 58,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "dytdyc": {
+  "prompt": 58,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "skagmk": {
+  "prompt": 58,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "gytjaa": {
+  "prompt": 60,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "jqensa": {
+  "prompt": 60,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "mucwmf": {
+  "prompt": 60,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "fqbtah": {
+  "prompt": 60,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "nnkunh": {
+  "prompt": 60,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "nnwfyh": {
+  "prompt": 60,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "awrqbf": {
+  "prompt": 60,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "tsgsca": {
+  "prompt": 60,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "dncjyq": {
+  "prompt": 60,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "ubvbvu": {
+  "prompt": 60,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "bywzme": {
+  "prompt": 62,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "samtuz": {
+  "prompt": 62,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "eajjau": {
+  "prompt": 62,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "wenmqq": {
+  "prompt": 62,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "hpmpdk": {
+  "prompt": 62,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "aqgkyq": {
+  "prompt": 62,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ppzttu": {
+  "prompt": 62,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "fpaxpm": {
+  "prompt": 62,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "yvgpen": {
+  "prompt": 62,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "ksfewq": {
+  "prompt": 62,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "dbatkq": {
+  "prompt": 64,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "rhmqpw": {
+  "prompt": 64,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ffsdyq": {
+  "prompt": 64,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "wwdtgz": {
+  "prompt": 64,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "ydcsqa": {
+  "prompt": 64,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "zsfwhj": {
+  "prompt": 64,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "rnjaqd": {
+  "prompt": 64,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "wmvrkt": {
+  "prompt": 64,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "empgwf": {
+  "prompt": 64,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "yerymt": {
+  "prompt": 64,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "gwzwnp": {
+  "prompt": 66,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "razeed": {
+  "prompt": 66,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "dqdxdm": {
+  "prompt": 66,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "vmfcpn": {
+  "prompt": 66,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "qekppm": {
+  "prompt": 66,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "ccyeqr": {
+  "prompt": 66,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "casgmx": {
+  "prompt": 66,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "zgnrsm": {
+  "prompt": 66,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "sbmvqw": {
+  "prompt": 66,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "ztyhtp": {
+  "prompt": 66,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "rquubp": {
+  "prompt": 68,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "fqvjcs": {
+  "prompt": 68,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "yggthr": {
+  "prompt": 68,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "ypcvxp": {
+  "prompt": 68,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "jyfufk": {
+  "prompt": 68,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "tadhez": {
+  "prompt": 68,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "vxdxcv": {
+  "prompt": 68,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "ncpjdf": {
+  "prompt": 68,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "nysmpg": {
+  "prompt": 68,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "uguzax": {
+  "prompt": 68,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "zqupwn": {
+  "prompt": 70,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "rwhfdq": {
+  "prompt": 70,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "cazzjt": {
+  "prompt": 70,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "pedheh": {
+  "prompt": 70,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "njjxuy": {
+  "prompt": 70,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "eyyrgb": {
+  "prompt": 70,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "wbxutq": {
+  "prompt": 70,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "rkgcmc": {
+  "prompt": 70,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "spywjm": {
+  "prompt": 70,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "fbnkhh": {
+  "prompt": 70,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "dancyn": {
+  "prompt": 72,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "udwfsd": {
+  "prompt": 72,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "nmduhw": {
+  "prompt": 72,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "xpphwp": {
+  "prompt": 72,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "jcuwem": {
+  "prompt": 72,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "gdhndh": {
+  "prompt": 72,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "txpnqe": {
+  "prompt": 72,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "sgfbga": {
+  "prompt": 72,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "yjgvgw": {
+  "prompt": 72,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "zvrymn": {
+  "prompt": 72,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "wtersh": {
+  "prompt": 74,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "fvyvhu": {
+  "prompt": 74,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "vvpptw": {
+  "prompt": 74,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "ccrhud": {
+  "prompt": 74,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "kmpdnq": {
+  "prompt": 74,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "vdmtrn": {
+  "prompt": 74,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "nnshuy": {
+  "prompt": 74,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "hnnztw": {
+  "prompt": 74,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "qshvmz": {
+  "prompt": 74,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "wtjprs": {
+  "prompt": 74,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "vrxzdb": {
+  "prompt": 76,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "jbhcdt": {
+  "prompt": 76,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "ckbrpq": {
+  "prompt": 76,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "vqesfb": {
+  "prompt": 76,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "dqedqj": {
+  "prompt": 76,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "wqbgae": {
+  "prompt": 76,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "mcvkam": {
+  "prompt": 76,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "rspgpt": {
+  "prompt": 76,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "gyqcpt": {
+  "prompt": 76,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "gumxzg": {
+  "prompt": 76,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "aqpsdf": {
+  "prompt": 78,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "eyhpqv": {
+  "prompt": 78,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "jnunbh": {
+  "prompt": 78,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "vjmvaj": {
+  "prompt": 78,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "rbcvzc": {
+  "prompt": 78,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "mmcxyg": {
+  "prompt": 78,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "fhthez": {
+  "prompt": 78,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "wuppuq": {
+  "prompt": 78,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "sktaby": {
+  "prompt": 78,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "uwkmvs": {
+  "prompt": 78,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "ktyfqx": {
+  "prompt": 80,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "ududhz": {
+  "prompt": 80,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "dfbqte": {
+  "prompt": 80,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "ypcufa": {
+  "prompt": 80,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "trbfup": {
+  "prompt": 80,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "guchjw": {
+  "prompt": 80,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "zdaguh": {
+  "prompt": 80,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "vpqedf": {
+  "prompt": 80,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "cjkpbu": {
+  "prompt": 80,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "gtyyfp": {
+  "prompt": 80,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "pbnjkr": {
+  "prompt": 82,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "pcrjqz": {
+  "prompt": 82,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "cwxrfr": {
+  "prompt": 82,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "nwcbjq": {
+  "prompt": 82,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "xvgxrc": {
+  "prompt": 82,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "qkqpzm": {
+  "prompt": 82,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "arbxkp": {
+  "prompt": 82,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "vktcqf": {
+  "prompt": 82,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "dezsft": {
+  "prompt": 82,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "naskze": {
+  "prompt": 82,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "mcfwbk": {
+  "prompt": 84,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "hgxjry": {
+  "prompt": 84,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "swhkhq": {
+  "prompt": 84,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "nsrdmq": {
+  "prompt": 84,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "jgwjve": {
+  "prompt": 84,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "xhqdfy": {
+  "prompt": 84,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "zhgbfk": {
+  "prompt": 84,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "adypqz": {
+  "prompt": 84,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "sfuvpt": {
+  "prompt": 84,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "qbhhbc": {
+  "prompt": 84,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "gjzebv": {
+  "prompt": 86,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "dvvxby": {
+  "prompt": 86,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "dgtmdy": {
+  "prompt": 86,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "cbftrt": {
+  "prompt": 86,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "fbcsrt": {
+  "prompt": 86,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "zdrpff": {
+  "prompt": 86,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "bhvvvg": {
+  "prompt": 86,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "raqpqs": {
+  "prompt": 86,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "kpbrxz": {
+  "prompt": 86,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "jcncej": {
+  "prompt": 86,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "qdxqay": {
+  "prompt": 88,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "zxjeyq": {
+  "prompt": 88,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "kdqsyr": {
+  "prompt": 88,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "ajhtsq": {
+  "prompt": 88,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "bfrzcy": {
+  "prompt": 88,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "ypjyvz": {
+  "prompt": 88,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "jjvrqb": {
+  "prompt": 88,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "wuuaze": {
+  "prompt": 88,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "nbrsjy": {
+  "prompt": 88,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "enpgrm": {
+  "prompt": 88,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "qfzkvm": {
+  "prompt": 90,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "hzyvpw": {
+  "prompt": 90,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "znbubg": {
+  "prompt": 90,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "bpcvde": {
+  "prompt": 90,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "euautr": {
+  "prompt": 90,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "wcfpwk": {
+  "prompt": 90,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "qkddjr": {
+  "prompt": 90,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "mnqttb": {
+  "prompt": 90,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "dkvwyn": {
+  "prompt": 90,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "fasfjx": {
+  "prompt": 90,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "uwzsmf": {
+  "prompt": 92,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "wxsxwm": {
+  "prompt": 92,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "wfzews": {
+  "prompt": 92,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "ucjfxw": {
+  "prompt": 92,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "awnvzm": {
+  "prompt": 92,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "szhjxg": {
+  "prompt": 92,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ypaftu": {
+  "prompt": 92,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "regebr": {
+  "prompt": 92,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "hpsfnv": {
+  "prompt": 92,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "gcjzmf": {
+  "prompt": 92,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "jaxbww": {
+  "prompt": 94,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "swnxcw": {
+  "prompt": 94,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "mfdttm": {
+  "prompt": 94,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "mhdyjh": {
+  "prompt": 94,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "jrhzvs": {
+  "prompt": 94,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "qhtpsd": {
+  "prompt": 94,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "xgqctu": {
+  "prompt": 94,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "mqvsfe": {
+  "prompt": 94,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "wutwac": {
+  "prompt": 94,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "cgkaxp": {
+  "prompt": 94,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "ugneyy": {
+  "prompt": 96,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "xyuxpd": {
+  "prompt": 96,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "aepwch": {
+  "prompt": 96,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "tbksaf": {
+  "prompt": 96,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "rkrwgt": {
+  "prompt": 96,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "xghdad": {
+  "prompt": 96,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "qamcrv": {
+  "prompt": 96,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "npbzrw": {
+  "prompt": 96,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "jazxeu": {
+  "prompt": 96,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "mwzvwt": {
+  "prompt": 96,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "spgeuh": {
+  "prompt": 98,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "kcpzce": {
+  "prompt": 98,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "vwmegs": {
+  "prompt": 98,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "runyvs": {
+  "prompt": 98,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "dncgws": {
+  "prompt": 98,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "ffqmtg": {
+  "prompt": 98,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "edjape": {
+  "prompt": 98,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "uckpva": {
+  "prompt": 98,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "dvmpqx": {
+  "prompt": 98,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "vgvuwv": {
+  "prompt": 98,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "jewbah": {
+  "prompt": 100,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "yjpszh": {
+  "prompt": 100,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "xhpexd": {
+  "prompt": 100,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "pxdqzg": {
+  "prompt": 100,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "egwnuz": {
+  "prompt": 100,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "ujgpyv": {
+  "prompt": 100,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "vqdhrw": {
+  "prompt": 100,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "yvwhks": {
+  "prompt": 100,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "rnqgrg": {
+  "prompt": 100,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "bqxzpw": {
+  "prompt": 100,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "gcwskd": {
+  "prompt": 102,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "ehgqvz": {
+  "prompt": 102,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "nmcpkr": {
+  "prompt": 102,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "drafte": {
+  "prompt": 102,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "cxvcez": {
+  "prompt": 102,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "wbhqps": {
+  "prompt": 102,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "mzcekn": {
+  "prompt": 102,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "wehpyg": {
+  "prompt": 102,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "qsensq": {
+  "prompt": 102,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "yczwct": {
+  "prompt": 102,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "mswcrb": {
+  "prompt": 104,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "jhyhhu": {
+  "prompt": 104,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "avkbgu": {
+  "prompt": 104,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "hbrktr": {
+  "prompt": 104,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "ugdbcc": {
+  "prompt": 104,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "mzsebj": {
+  "prompt": 104,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "zdtnjk": {
+  "prompt": 104,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "rsyjdg": {
+  "prompt": 104,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "frwamx": {
+  "prompt": 104,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "uqhvxf": {
+  "prompt": 104,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "yantqa": {
+  "prompt": 106,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "rtwvav": {
+  "prompt": 106,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "mexadp": {
+  "prompt": 106,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "aurtmn": {
+  "prompt": 106,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "gwtrpd": {
+  "prompt": 106,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "bzftjj": {
+  "prompt": 106,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "mqskhp": {
+  "prompt": 106,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "mqpuph": {
+  "prompt": 106,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "hndsch": {
+  "prompt": 106,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "kbreaa": {
+  "prompt": 106,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "qwckdz": {
+  "prompt": 108,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "tkxapr": {
+  "prompt": 108,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "agsqqe": {
+  "prompt": 108,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "asjpvf": {
+  "prompt": 108,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "pamjua": {
+  "prompt": 108,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "djynef": {
+  "prompt": 108,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "qwufqu": {
+  "prompt": 108,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "mtkfen": {
+  "prompt": 108,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "cytzzn": {
+  "prompt": 108,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "hbfuep": {
+  "prompt": 108,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "pegmcv": {
+  "prompt": 110,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "jtcdmt": {
+  "prompt": 110,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "zykzcs": {
+  "prompt": 110,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "wxjpey": {
+  "prompt": 110,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "pnhqxx": {
+  "prompt": 110,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "gnubyp": {
+  "prompt": 110,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "jgtsuq": {
+  "prompt": 110,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "zzabdj": {
+  "prompt": 110,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "hddybq": {
+  "prompt": 110,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "rwdxqz": {
+  "prompt": 110,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "hdcguw": {
+  "prompt": 112,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "fxgjry": {
+  "prompt": 112,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "qunywg": {
+  "prompt": 112,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "rqktxq": {
+  "prompt": 112,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "hwtppb": {
+  "prompt": 112,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "hndbrg": {
+  "prompt": 112,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "edgutw": {
+  "prompt": 112,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "npeyxg": {
+  "prompt": 112,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "rddddg": {
+  "prompt": 112,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "yjnejc": {
+  "prompt": 112,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "cmzrkx": {
+  "prompt": 114,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "agnpjv": {
+  "prompt": 114,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "fsdtru": {
+  "prompt": 114,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "vdvjnj": {
+  "prompt": 114,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "xefmjg": {
+  "prompt": 114,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "ztzmyk": {
+  "prompt": 114,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "hfaagj": {
+  "prompt": 114,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "aphmzt": {
+  "prompt": 114,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "dcpynj": {
+  "prompt": 114,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "rywnqa": {
+  "prompt": 114,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "wyegbz": {
+  "prompt": 116,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "qzhjwr": {
+  "prompt": 116,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "cpaqfn": {
+  "prompt": 116,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "ckfpmb": {
+  "prompt": 116,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "sbxtum": {
+  "prompt": 116,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "bqxcud": {
+  "prompt": 116,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "ehdshd": {
+  "prompt": 116,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "atjpan": {
+  "prompt": 116,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "pwmmtm": {
+  "prompt": 116,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "bvyxju": {
+  "prompt": 116,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "whwyzc": {
+  "prompt": 118,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "gtjgjt": {
+  "prompt": 118,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "yeuwcr": {
+  "prompt": 118,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "ttdbdn": {
+  "prompt": 118,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "kehwew": {
+  "prompt": 118,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "zcacfx": {
+  "prompt": 118,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "dgcnvh": {
+  "prompt": 118,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "abagtq": {
+  "prompt": 118,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "pgwzch": {
+  "prompt": 118,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "hbtknj": {
+  "prompt": 118,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "ptubjq": {
+  "prompt": 120,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "hqappv": {
+  "prompt": 120,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "fhajvs": {
+  "prompt": 120,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "nshaxd": {
+  "prompt": 120,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "kwzhdq": {
+  "prompt": 120,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "jxgnwz": {
+  "prompt": 120,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "hqbxdu": {
+  "prompt": 120,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "hacvvm": {
+  "prompt": 120,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "prutva": {
+  "prompt": 120,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "wptkvs": {
+  "prompt": 120,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "tmevrk": {
+  "prompt": 122,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "fqhgwb": {
+  "prompt": 122,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "tgtqcj": {
+  "prompt": 122,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "czfyav": {
+  "prompt": 122,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "npzdwv": {
+  "prompt": 122,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "wnykew": {
+  "prompt": 122,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "tnzvdd": {
+  "prompt": 122,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "hzbcnm": {
+  "prompt": 122,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "whnbrw": {
+  "prompt": 122,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "mssych": {
+  "prompt": 122,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "pbcauh": {
+  "prompt": 124,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "ytsxjb": {
+  "prompt": 124,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "fjfddp": {
+  "prompt": 124,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "amuvsp": {
+  "prompt": 124,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "ufdvpt": {
+  "prompt": 124,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "cdjxaa": {
+  "prompt": 124,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "wygfvz": {
+  "prompt": 124,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "yxmrtk": {
+  "prompt": 124,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "rrukjh": {
+  "prompt": 124,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "ryqfeu": {
+  "prompt": 124,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "zwmsmm": {
+  "prompt": 126,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "skakja": {
+  "prompt": 126,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "mamnty": {
+  "prompt": 126,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "sgjdrg": {
+  "prompt": 126,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "tccjsm": {
+  "prompt": 126,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "dpdcuy": {
+  "prompt": 126,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "asuzfp": {
+  "prompt": 126,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "pjzjmp": {
+  "prompt": 126,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "svbyyq": {
+  "prompt": 126,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "azvhtp": {
+  "prompt": 126,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "wmgayd": {
+  "prompt": 128,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "qjaupm": {
+  "prompt": 128,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "aktcps": {
+  "prompt": 128,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "jzcbta": {
+  "prompt": 128,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ktjvxt": {
+  "prompt": 128,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "bzfasw": {
+  "prompt": 128,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "uzbsrx": {
+  "prompt": 128,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "ctmnaq": {
+  "prompt": 128,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "zympqz": {
+  "prompt": 128,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "ryamcq": {
+  "prompt": 128,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "uxdzgj": {
+  "prompt": 130,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "yzezft": {
+  "prompt": 130,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "kbrefp": {
+  "prompt": 130,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "sqfawc": {
+  "prompt": 130,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "vwbsgu": {
+  "prompt": 130,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "kzbwfp": {
+  "prompt": 130,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "bkhhvt": {
+  "prompt": 130,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "gwqcwm": {
+  "prompt": 130,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "zgackv": {
+  "prompt": 130,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "nqzbqg": {
+  "prompt": 130,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "sjykuj": {
+  "prompt": 132,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "ccjvan": {
+  "prompt": 132,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "asbkzz": {
+  "prompt": 132,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "thnuce": {
+  "prompt": 132,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "mataqn": {
+  "prompt": 132,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "fqwaea": {
+  "prompt": 132,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "kpvsup": {
+  "prompt": 132,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "nnkghu": {
+  "prompt": 132,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "tvdmjx": {
+  "prompt": 132,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "gvyxwp": {
+  "prompt": 132,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "srsxyh": {
+  "prompt": 134,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "scbnts": {
+  "prompt": 134,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "vwmeed": {
+  "prompt": 134,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "vzuykb": {
+  "prompt": 134,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "xceyqd": {
+  "prompt": 134,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "tmvqwr": {
+  "prompt": 134,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "rcpuss": {
+  "prompt": 134,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "fmqehd": {
+  "prompt": 134,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "ypvnxj": {
+  "prompt": 134,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "fumzbx": {
+  "prompt": 134,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "aqbvdw": {
+  "prompt": 136,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "ngzwbk": {
+  "prompt": 136,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "mwwfne": {
+  "prompt": 136,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "qbmkyk": {
+  "prompt": 136,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "fhzqfs": {
+  "prompt": 136,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "tucheb": {
+  "prompt": 136,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "krktbv": {
+  "prompt": 136,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "tzhnda": {
+  "prompt": 136,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "vrfbmg": {
+  "prompt": 136,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "uwuukk": {
+  "prompt": 136,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "nuxqgs": {
+  "prompt": 138,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "ftyunc": {
+  "prompt": 138,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "ubhzkq": {
+  "prompt": 138,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "njbvsv": {
+  "prompt": 138,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "chmsyw": {
+  "prompt": 138,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "vfbuqh": {
+  "prompt": 138,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "bzpyzy": {
+  "prompt": 138,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "spvpdq": {
+  "prompt": 138,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "gknmge": {
+  "prompt": 138,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "wtfzpk": {
+  "prompt": 138,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "xpnzfr": {
+  "prompt": 140,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "ydhecy": {
+  "prompt": 140,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "xvbwcu": {
+  "prompt": 140,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "ztange": {
+  "prompt": 140,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "zmtgpn": {
+  "prompt": 140,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "aapxba": {
+  "prompt": 140,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "psgrjh": {
+  "prompt": 140,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "nxtkzq": {
+  "prompt": 140,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "kkcsrn": {
+  "prompt": 140,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "chkaue": {
+  "prompt": 140,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "vgppyj": {
+  "prompt": 142,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "gnczta": {
+  "prompt": 142,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "jtjdmx": {
+  "prompt": 142,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "fwvgys": {
+  "prompt": 142,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "dtbpte": {
+  "prompt": 142,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "ncrxde": {
+  "prompt": 142,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "jvxqxf": {
+  "prompt": 142,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "rhdamv": {
+  "prompt": 142,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "vhjjub": {
+  "prompt": 142,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "jeuzuf": {
+  "prompt": 142,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "adszdu": {
+  "prompt": 144,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "meyamk": {
+  "prompt": 144,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "rdgmwf": {
+  "prompt": 144,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "mfwmbq": {
+  "prompt": 144,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "rkpgah": {
+  "prompt": 144,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "yuqdym": {
+  "prompt": 144,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "tspwff": {
+  "prompt": 144,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "vqckdk": {
+  "prompt": 144,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "evqmzt": {
+  "prompt": 144,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "cpfpku": {
+  "prompt": 144,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "zcmjqa": {
+  "prompt": 146,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "zfusuc": {
+  "prompt": 146,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "eaefxb": {
+  "prompt": 146,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "rwrcpk": {
+  "prompt": 146,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "estvjp": {
+  "prompt": 146,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "pweved": {
+  "prompt": 146,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "rgkarm": {
+  "prompt": 146,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "kugjrn": {
+  "prompt": 146,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "nseaga": {
+  "prompt": 146,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "rzzhdy": {
+  "prompt": 146,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "jcemsj": {
+  "prompt": 148,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "kyjeee": {
+  "prompt": 148,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "cttzkb": {
+  "prompt": 148,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "vczcua": {
+  "prompt": 148,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "jjpnar": {
+  "prompt": 148,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "bjcjvr": {
+  "prompt": 148,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "zsbtby": {
+  "prompt": 148,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "jsgsxj": {
+  "prompt": 148,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "vqdbxf": {
+  "prompt": 148,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "ewdhwe": {
+  "prompt": 148,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ },
+ "xfbxzg": {
+  "prompt": 150,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 0
+ },
+ "jywkgz": {
+  "prompt": 150,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "zpkwhh": {
+  "prompt": 150,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "bnftcn": {
+  "prompt": 150,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "hjxdvm": {
+  "prompt": 150,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 2
+ },
+ "spzkuz": {
+  "prompt": 150,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "ntcjum": {
+  "prompt": 150,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "fnzvqe": {
+  "prompt": 150,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 8
+ },
+ "mjdync": {
+  "prompt": 150,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 4
+ },
+ "vfwcbp": {
+  "prompt": 150,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 9
+ },
+ "vrpjnv": {
+  "prompt": 152,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 2
+ },
+ "ngzcgc": {
+  "prompt": 152,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "rztdbp": {
+  "prompt": 152,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 3
+ },
+ "vhunwj": {
+  "prompt": 152,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "grjans": {
+  "prompt": 152,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 4
+ },
+ "cksfhb": {
+  "prompt": 152,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "ztgbeu": {
+  "prompt": 152,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "suegmf": {
+  "prompt": 152,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 5
+ },
+ "jgpctv": {
+  "prompt": 152,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 1
+ },
+ "uufqcb": {
+  "prompt": 152,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 6
+ },
+ "qmymej": {
+  "prompt": 154,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 4
+ },
+ "ktvctk": {
+  "prompt": 154,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "queggx": {
+  "prompt": 154,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 0
+ },
+ "azmafz": {
+  "prompt": 154,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "qrcpwh": {
+  "prompt": 154,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 1
+ },
+ "xqubbb": {
+  "prompt": 154,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "mfgpqu": {
+  "prompt": 154,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "advgju": {
+  "prompt": 154,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 7
+ },
+ "vugqgh": {
+  "prompt": 154,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 3
+ },
+ "snmhpg": {
+  "prompt": 154,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 8
+ },
+ "ytgpsm": {
+  "prompt": 156,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 1
+ },
+ "czjnsh": {
+  "prompt": 156,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 6
+ },
+ "nzpfkp": {
+  "prompt": 156,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 2
+ },
+ "smrayg": {
+  "prompt": 156,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 7
+ },
+ "axeqzk": {
+  "prompt": 156,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 3
+ },
+ "ugmzuu": {
+  "prompt": 156,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "zknejs": {
+  "prompt": 156,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "rrnsew": {
+  "prompt": 156,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 9
+ },
+ "qsgwyu": {
+  "prompt": 156,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 0
+ },
+ "fchzgy": {
+  "prompt": 156,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 5
+ },
+ "gdhgrb": {
+  "prompt": 158,
+  "comparison": "G1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_8M",
+  "agent": 3
+ },
+ "myjfyp": {
+  "prompt": 158,
+  "comparison": "G1",
+  "order": 1,
+  "A": "tf_8M",
+  "B": "hybrid_8M",
+  "agent": 8
+ },
+ "eujhmj": {
+  "prompt": 158,
+  "comparison": "G2",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "tf_32M",
+  "agent": 4
+ },
+ "cexmce": {
+  "prompt": 158,
+  "comparison": "G2",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "hybrid_8M",
+  "agent": 9
+ },
+ "kwymrj": {
+  "prompt": 158,
+  "comparison": "R1",
+  "order": 0,
+  "A": "hybrid_8M",
+  "B": "memory",
+  "agent": 0
+ },
+ "dzfdew": {
+  "prompt": 158,
+  "comparison": "R1",
+  "order": 1,
+  "A": "memory",
+  "B": "hybrid_8M",
+  "agent": 5
+ },
+ "sdctww": {
+  "prompt": 158,
+  "comparison": "V",
+  "order": 0,
+  "A": "real",
+  "B": "tf_32M",
+  "agent": 1
+ },
+ "zjvskx": {
+  "prompt": 158,
+  "comparison": "V",
+  "order": 1,
+  "A": "tf_32M",
+  "B": "real",
+  "agent": 6
+ },
+ "pnmgst": {
+  "prompt": 158,
+  "comparison": "R2",
+  "order": 0,
+  "A": "real",
+  "B": "hybrid_8M",
+  "agent": 2
+ },
+ "bnjafv": {
+  "prompt": 158,
+  "comparison": "R2",
+  "order": 1,
+  "A": "hybrid_8M",
+  "B": "real",
+  "agent": 7
+ }
+}

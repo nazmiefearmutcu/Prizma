@@ -1,0 +1,19 @@
+0 of 10 cells already done; 10 to run, 6 at a time
+[12:22:07] running: tune_L_tf_lr0.00025: [tune_L_tf_lr0.00025] step 1953/3906 tok 4.00M train 2.0205 val 2.0302 t 194s | tune_L_tf_lr0.0005: [tune_L_tf_lr0.0005] step 1953/3906 tok 4.00M train 2.0568 val 2.0456 t 194s | tune_L_tf_lr0.001: [tune_L_tf_lr0.001] step 1953/3906 tok 4.00M train 2.0716 val 2.0629 t 194s | tune_L_tf_lr0.002: [tune_L_tf_lr0.002] step 1953/3906 tok 4.00M train 2.2159 val 2.2075 t 193s | tune_L_tf_lr0.004: [tune_L_tf_lr0.004] step 1953/3906 tok 4.00M train 2.4346 val 2.4038 t 194s | tune_L_hybrid_lr0.00025: [tune_L_hybrid_lr0.00025] step 1953/3906 tok 4.00M train 1.5980 val 1.6272 t 219s
+[12:24:02] 1 done (7 min): tune_L_tf_lr0.00025 val 1.8258 21k tok/s
+[12:24:02] 2 done (7 min): tune_L_tf_lr0.0005 val 1.8334 21k tok/s
+[12:24:02] 3 done (7 min): tune_L_tf_lr0.001 val 1.8530 21k tok/s
+[12:24:02] 4 done (7 min): tune_L_tf_lr0.002 val 1.9699 21k tok/s
+[12:24:02] 5 done (7 min): tune_L_tf_lr0.004 val 2.1343 21k tok/s
+[12:24:22] 6 done (7 min): tune_L_hybrid_lr0.00025 val 1.6105 20k tok/s
+[12:27:07] running: tune_L_hybrid_lr0.0005: [tune_L_hybrid_lr0.0005] step 1953/3906 tok 4.00M train 1.5985 val 1.6245 t 142s | tune_L_hybrid_lr0.001: [tune_L_hybrid_lr0.001] step 1953/3906 tok 4.00M train 1.6025 val 1.6263 t 142s | tune_L_hybrid_lr0.002: [tune_L_hybrid_lr0.002] step 1953/3906 tok 4.00M train 1.6064 val 1.6296 t 142s | tune_L_hybrid_lr0.004: [tune_L_hybrid_lr0.004] step 1953/3906 tok 4.00M train 1.6104 val 1.6360 t 142s
+[12:29:07] 7 done (12 min): tune_L_hybrid_lr0.0005 val 1.6094 28k tok/s
+[12:29:07] 8 done (12 min): tune_L_hybrid_lr0.001 val 1.6128 28k tok/s
+[12:29:07] 9 done (12 min): tune_L_hybrid_lr0.002 val 1.6145 28k tok/s
+[12:29:07] 10 done (12 min): tune_L_hybrid_lr0.004 val 1.6222 28k tok/s
+edge rule: running ['tune_L_tf_lr0.000125', 'tune_L_hybrid_lr0.000125']
+0 of 2 cells already done; 2 to run, 6 at a time
+[12:31:27] 1 done (2 min): tune_L_tf_lr0.000125 val 1.8690 64k tok/s
+[12:31:47] 2 done (3 min): tune_L_hybrid_lr0.000125 val 1.6142 55k tok/s
+tuning choice: {"tf": 0.00025, "hybrid": 0.00025}
+# exit 0

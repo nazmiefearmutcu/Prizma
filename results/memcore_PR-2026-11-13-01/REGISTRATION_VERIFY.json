@@ -1,0 +1,10 @@
+{
+ "verified_at": "2026-11-14T01:55:48",
+ "registered_at": "2026-11-13T22:55:13",
+ "unchanged": false,
+ "changed_files": [
+  "docs/preregistry/2026-11-13-memcore-equal-compute.md",
+  "memcore/verdict.py",
+  "docs/preregistry/INDEX.md"
+ ]
+}

@@ -1,0 +1,52 @@
+# 2026-11-14T16:28:37 -m memcore.energy_bench_v3 --arms tf_128x4,hybrid_128x4,memory_only --threads 1,2,4,8 --window 30 --rounds 3 --build --name calibration_v3
+threads 1 tf_128x4      round 0:  120 steps, work 60.3 W, idle 49.7 W, +10.6 W pkg (+7.9 W our cores), 2.673 J/step
+threads 1 hybrid_128x4  round 0:  111 steps, work 57.7 W, idle 48.6 W, +9.2 W pkg (+7.5 W our cores), 2.483 J/step
+threads 1 memory_only   round 0:  277 steps, work 55.6 W, idle 47.8 W, +7.8 W pkg (+6.0 W our cores), 0.849 J/step
+threads 1 memory_only   round 1:  280 steps, work 55.1 W, idle 47.8 W, +7.3 W pkg (+6.3 W our cores), 0.783 J/step
+threads 1 hybrid_128x4  round 1:  112 steps, work 58.7 W, idle 48.2 W, +10.6 W pkg (+7.7 W our cores), 2.850 J/step
+threads 1 tf_128x4      round 1:  126 steps, work 57.7 W, idle 47.8 W, +9.9 W pkg (+8.4 W our cores), 2.360 J/step
+threads 1 tf_128x4      round 2:  126 steps, work 57.7 W, idle 48.7 W, +9.0 W pkg (+7.5 W our cores), 2.145 J/step
+threads 1 hybrid_128x4  round 2:  113 steps, work 57.5 W, idle 46.2 W, +11.3 W pkg (+8.7 W our cores), 3.032 J/step
+threads 1 memory_only   round 2:  292 steps, work 54.5 W, idle 47.9 W, +6.6 W pkg (+5.2 W our cores), 0.680 J/step
+threads 2 tf_128x4      round 0:  216 steps, work 64.6 W, idle 47.2 W, +17.3 W pkg (+12.9 W our cores), 2.417 J/step
+threads 2 hybrid_128x4  round 0:  193 steps, work 63.6 W, idle 49.6 W, +14.1 W pkg (+11.4 W our cores), 2.187 J/step
+threads 2 memory_only   round 0:  466 steps, work 59.8 W, idle 46.8 W, +13.0 W pkg (+9.2 W our cores), 0.837 J/step
+threads 2 memory_only   round 1:  459 steps, work 59.8 W, idle 49.4 W, +10.4 W pkg (+7.4 W our cores), 0.679 J/step
+threads 2 hybrid_128x4  round 1:  190 steps, work 63.6 W, idle 48.2 W, +15.4 W pkg (+12.7 W our cores), 2.450 J/step
+threads 2 tf_128x4      round 1:  219 steps, work 63.8 W, idle 47.2 W, +16.6 W pkg (+13.3 W our cores), 2.277 J/step
+threads 2 tf_128x4      round 2:  221 steps, work 61.1 W, idle 45.4 W, +15.7 W pkg (+13.2 W our cores), 2.138 J/step
+threads 2 hybrid_128x4  round 2:  194 steps, work 61.9 W, idle 46.9 W, +15.1 W pkg (+12.8 W our cores), 2.345 J/step
+threads 2 memory_only   round 2:  466 steps, work 58.3 W, idle 47.4 W, +10.9 W pkg (+9.0 W our cores), 0.703 J/step
+threads 4 tf_128x4      round 0:  286 steps, work 63.1 W, idle 48.0 W, +15.1 W pkg (+13.8 W our cores), 1.583 J/step
+threads 4 hybrid_128x4  round 0:  242 steps, work 62.9 W, idle 47.6 W, +15.2 W pkg (+14.0 W our cores), 1.895 J/step
+threads 4 memory_only   round 0:  643 steps, work 63.3 W, idle 47.2 W, +16.1 W pkg (+11.9 W our cores), 0.751 J/step
+threads 4 memory_only   round 1:  650 steps, work 63.8 W, idle 47.2 W, +16.5 W pkg (+11.9 W our cores), 0.764 J/step
+threads 4 hybrid_128x4  round 1:  248 steps, work 58.0 W, idle 43.1 W, +14.9 W pkg (+14.8 W our cores), 1.811 J/step
+threads 4 tf_128x4      round 1:  295 steps, work 63.7 W, idle 43.1 W, +20.6 W pkg (+16.0 W our cores), 2.098 J/step
+threads 4 tf_128x4      round 2:  294 steps, work 61.0 W, idle 52.3 W, +8.7 W pkg (+12.0 W our cores), 0.886 J/step
+threads 4 hybrid_128x4  round 2:  184 steps, work 65.1 W, idle 55.6 W, +9.6 W pkg (+13.2 W our cores), 1.561 J/step
+threads 4 memory_only   round 2:  503 steps, work 60.8 W, idle 51.0 W, +9.8 W pkg (+12.1 W our cores), 0.587 J/step
+threads 8 tf_128x4      round 0:  261 steps, work 53.1 W, idle 46.2 W, +6.9 W pkg (+9.1 W our cores), 0.793 J/step
+threads 8 hybrid_128x4  round 0:   63 steps, work 58.9 W, idle 47.5 W, +11.4 W pkg (+12.3 W our cores), 5.555 J/step
+threads 8 memory_only   round 0:  423 steps, work 65.8 W, idle 51.7 W, +14.1 W pkg (+13.4 W our cores), 1.004 J/step
+threads 8 memory_only   round 1:  195 steps, work 69.6 W, idle 52.6 W, +17.0 W pkg (+16.2 W our cores), 2.614 J/step
+threads 8 hybrid_128x4  round 1:  121 steps, work 63.8 W, idle 51.7 W, +12.2 W pkg (+12.2 W our cores), 3.034 J/step
+threads 8 tf_128x4      round 1:  132 steps, work 63.8 W, idle 50.3 W, +13.5 W pkg (+12.8 W our cores), 3.082 J/step
+threads 8 tf_128x4      round 2:  182 steps, work 59.6 W, idle 51.4 W, +8.2 W pkg (+8.7 W our cores), 1.346 J/step
+threads 8 hybrid_128x4  round 2:  124 steps, work 63.6 W, idle 52.7 W, +10.9 W pkg (+9.5 W our cores), 2.639 J/step
+threads 8 memory_only   round 2:  363 steps, work 65.9 W, idle 49.9 W, +16.0 W pkg (+16.0 W our cores), 1.324 J/step
+memory build: {"threads": 1, "seconds": 31.912, "work_pkg_W": 62.568322261143145, "idle_pkg_W": 52.441960869275384, "inc_pkg_W": 10.12636139186776, "inc_J": 323.152444737284}
+wrote C:\Users\Kullanýcý\Prizma\results\exploratory\energy_2026-11-14\calibration_v3.json
+tf_128x4      thr 1: +9.9 W pkg, 4.18 steps/s, 1153 J per million training tokens
+hybrid_128x4  thr 1: +10.6 W pkg, 3.71 steps/s, 1392 J per million training tokens
+memory_only   thr 1: +7.3 W pkg, 9.32 steps/s, 96 J per million training tokens
+tf_128x4      thr 2: +16.6 W pkg, 7.30 steps/s, 1112 J per million training tokens
+hybrid_128x4  thr 2: +15.1 W pkg, 6.43 steps/s, 1145 J per million training tokens
+memory_only   thr 2: +10.9 W pkg, 15.52 steps/s, 86 J per million training tokens
+tf_128x4      thr 4: +15.1 W pkg, 9.80 steps/s, 773 J per million training tokens
+hybrid_128x4  thr 4: +14.9 W pkg, 8.04 steps/s, 884 J per million training tokens
+memory_only   thr 4: +16.1 W pkg, 21.42 steps/s, 92 J per million training tokens
+tf_128x4      thr 8: +8.2 W pkg, 6.05 steps/s, 657 J per million training tokens
+hybrid_128x4  thr 8: +11.4 W pkg, 4.01 steps/s, 1481 J per million training tokens
+memory_only   thr 8: +16.0 W pkg, 12.06 steps/s, 162 J per million training tokens
+wrote C:\Users\Kullanýcý\Prizma\results\exploratory\energy_2026-11-14\calibration_v3.windows.json

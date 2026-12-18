@@ -1,0 +1,7 @@
+{
+ "written_at": "2026-11-14T14:48:43",
+ "sha256": {
+  "docs/preregistry/2026-11-14-memcore-energy-20w.md": "74cf78caeec1aad85f642ce78898f7f5fe3cb04b4d803249671cc87618f6c65b",
+  "memcore/train_energy_v2.py": "90c1c6050124411cd3f940e9890529e166dc1c8cb05c07be9fa89c889d0aea82"
+ }
+}

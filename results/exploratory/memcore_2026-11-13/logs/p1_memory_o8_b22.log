@@ -1,0 +1,8 @@
+[memory] built text8v2_n90000000_o1-2-3-4-5-6-7-8_d4_b22_uint16: 49.7s, 921 MB
+[p1_memory_o8_b22] step 23/366 tok 0.19M train 1.8544 val 1.8108 t 2s
+[p1_memory_o8_b22] step 46/366 tok 0.38M train 1.6426 val 1.7300 t 5s
+[p1_memory_o8_b22] step 92/366 tok 0.75M train 1.5992 val 1.6342 t 9s
+[p1_memory_o8_b22] step 183/366 tok 1.50M train 1.6168 val 1.6166 t 18s
+[p1_memory_o8_b22] step 274/366 tok 2.24M train 1.6913 val 1.6154 t 28s
+[p1_memory_o8_b22] step 366/366 tok 3.00M train 1.5752 val 1.6152 t 36s
+[p1_memory_o8_b22] DONE params 40 tokens 3.00M train 36s (82854 tok/s) val 1.6500 test skipped

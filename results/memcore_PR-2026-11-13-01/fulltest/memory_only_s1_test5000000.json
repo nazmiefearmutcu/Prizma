@@ -1,0 +1,10 @@
+{
+ "ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\memory_only_s1.pt",
+ "arm": "memory",
+ "split": "test",
+ "chars": 5000000,
+ "scored": 4999936,
+ "bpc": 1.6665713166641636,
+ "eval_seconds": 40.914962800001376,
+ "when": "2026-11-14T02:02:24"
+}

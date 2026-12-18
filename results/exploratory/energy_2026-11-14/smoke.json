@@ -1,0 +1,60 @@
+{
+ "window_s": 4.0,
+ "rounds": 1,
+ "note": "incremental = work minus adjacent idle windows",
+ "configs": [
+  {
+   "arm": "tf_64x2",
+   "threads": 1,
+   "cores": [
+    4
+   ],
+   "batch": 8,
+   "tokens_per_step": 2048,
+   "rounds": [
+    {
+     "steps": 76,
+     "seconds": 4.045,
+     "work_pkg_W": 60.07791100093944,
+     "idle_pkg_W": 55.76696776641679,
+     "inc_pkg_W": 4.310943234522647,
+     "inc_cores_W": 8.063159116057028,
+     "J_per_step_pkg": 0.22944428136373823,
+     "J_per_step_cores": 0.42915103453224573
+    }
+   ],
+   "inc_pkg_W": 4.310943234522647,
+   "inc_cores_W": 8.063159116057028,
+   "steps_per_s": 18.788627935723117,
+   "J_per_step_pkg": 0.22944428136373823,
+   "J_per_Mtoken_pkg": 112.03334050963781
+  },
+  {
+   "arm": "hybrid_64x2",
+   "threads": 1,
+   "cores": [
+    4
+   ],
+   "batch": 8,
+   "tokens_per_step": 2048,
+   "rounds": [
+    {
+     "steps": 27,
+     "seconds": 4.058,
+     "work_pkg_W": 59.3604780680138,
+     "idle_pkg_W": 58.7107831629278,
+     "inc_pkg_W": 0.649694905086001,
+     "inc_cores_W": 4.371558977710803,
+     "J_per_step_pkg": 0.09764673795699971,
+     "J_per_step_cores": 0.6570291233907569
+    }
+   ],
+   "inc_pkg_W": 0.649694905086001,
+   "inc_cores_W": 4.371558977710803,
+   "steps_per_s": 6.65352390340069,
+   "J_per_step_pkg": 0.09764673795699971,
+   "J_per_Mtoken_pkg": 47.67907126806627
+  }
+ ],
+ "when": "2026-11-14T13:45:26"
+}

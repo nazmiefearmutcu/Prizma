@@ -1,0 +1,104 @@
+{
+ "name": "p1_tf_lr2e-3",
+ "arm": "tf",
+ "seed": 0,
+ "config": {
+  "arm": "tf",
+  "name": "p1_tf_lr2e-3",
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "T": 256,
+  "batch": 32,
+  "tokens": 2000000,
+  "lr": 0.002,
+  "wd": 0.1,
+  "clip": 1.0,
+  "warmup": 100,
+  "seed": 0,
+  "threads": 4,
+  "orders": "1-8",
+  "bits": 22,
+  "count_dtype": "uint16",
+  "val_chars": 200000,
+  "final_val_chars": 500000,
+  "test_chars": 0,
+  "out_dir": "results/exploratory/memcore_2026-11-13/pilots",
+  "no_save": false,
+  "quiet": false
+ },
+ "n_params": 795136,
+ "n_steps": 244,
+ "tokens": 1998848,
+ "orders": [],
+ "flops": {
+  "core_fwd": 1850112.0,
+  "mem_extra_fwd": 0.0,
+  "total_fwd": 1850112.0,
+  "train_est": 5550336.0,
+  "mem_reads": 0
+ },
+ "memory": null,
+ "curve": [
+  {
+   "step": 15,
+   "tokens": 122880,
+   "train_s": 13.0,
+   "cpu_s": 47.61,
+   "train_loss_bpc": 4.142325629574065,
+   "val_bpc": 4.122976032624456
+  },
+  {
+   "step": 30,
+   "tokens": 245760,
+   "train_s": 24.36,
+   "cpu_s": 91.98,
+   "train_loss_bpc": 3.5907304889760034,
+   "val_bpc": 3.6025116363937433
+  },
+  {
+   "step": 61,
+   "tokens": 499712,
+   "train_s": 48.61,
+   "cpu_s": 182.67,
+   "train_loss_bpc": 3.304873653428007,
+   "val_bpc": 3.3095111116267355
+  },
+  {
+   "step": 122,
+   "tokens": 999424,
+   "train_s": 114.21,
+   "cpu_s": 388.72,
+   "train_loss_bpc": 2.865785091475472,
+   "val_bpc": 2.8709876961823815
+  },
+  {
+   "step": 183,
+   "tokens": 1499136,
+   "train_s": 179.36,
+   "cpu_s": 588.22,
+   "train_loss_bpc": 2.6450938582006005,
+   "val_bpc": 2.6451661574313516
+  },
+  {
+   "step": 244,
+   "tokens": 1998848,
+   "train_s": 246.48,
+   "cpu_s": 800.08,
+   "train_loss_bpc": 2.5557423357366384,
+   "val_bpc": 2.531850257950182
+  }
+ ],
+ "torch": "2.14.0+cpu",
+ "threads": 4,
+ "started": "2026-11-13T22:20:27",
+ "train_seconds": 246.47773010008677,
+ "cpu_seconds": 800.078125,
+ "mem_lookup_seconds": 0.0,
+ "tok_per_s": 8109.649497292641,
+ "val_bpc": 2.54675779981421,
+ "test_bpc": null,
+ "val_chars": 500000,
+ "test_chars": 0,
+ "finished": "2026-11-13T22:26:38"
+}

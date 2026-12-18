@@ -1,0 +1,12 @@
+{
+ "model": "hybrid_32M",
+ "ckpt": "hybrid_128x4_32M_s1.pt",
+ "arm": "hybrid",
+ "temperature": 0.8,
+ "seed": 20261114,
+ "n_prompts": 160,
+ "g_len": 320,
+ "seconds": 635.9322487000027,
+ "threads": 3,
+ "when": "2026-11-14T12:38:08"
+}

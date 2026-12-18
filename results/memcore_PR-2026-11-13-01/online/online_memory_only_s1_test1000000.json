@@ -1,0 +1,28 @@
+{
+ "ckpt": "results\\memcore_PR-2026-11-13-01\\ckpt\\memory_only_s1.pt",
+ "arm": "memory",
+ "split": "test",
+ "chars": 1000000,
+ "update_every_chars": 2048,
+ "static_bpc": 1.6782407353640665,
+ "online_bpc": 1.6621055144886063,
+ "gain_bpc": 0.016135220875460154,
+ "online_eval_seconds": 57.18906499999866,
+ "counting_seconds": 1.2012031999620376,
+ "gradient_steps_used_for_adaptation": 0,
+ "memory_ranges_after": [
+  [
+   0,
+   90000000
+  ],
+  [
+   95000000,
+   95002048
+  ],
+  [
+   95002048,
+   95004096
+  ]
+ ],
+ "when": "2026-11-13T23:04:04"
+}
