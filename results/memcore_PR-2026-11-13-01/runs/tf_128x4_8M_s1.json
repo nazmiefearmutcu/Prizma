@@ -1,0 +1,120 @@
+{
+ "name": "tf_128x4_8M_s1",
+ "arm": "tf",
+ "seed": 1,
+ "config": {
+  "arm": "tf",
+  "name": "tf_128x4_8M_s1",
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "T": 256,
+  "batch": 8,
+  "tokens": 8000000,
+  "lr": 0.002,
+  "lr_mem": null,
+  "save_ckpt": true,
+  "emb_orders": "",
+  "emb_bits": 16,
+  "emb_lr": null,
+  "wd": 0.1,
+  "clip": 1.0,
+  "warmup": 100,
+  "seed": 1,
+  "threads": 3,
+  "orders": "1-8",
+  "bits": 22,
+  "count_dtype": "uint16",
+  "val_chars": 50000,
+  "final_val_chars": 200000,
+  "test_chars": 1000000,
+  "out_dir": "results/memcore_PR-2026-11-13-01/runs",
+  "no_save": false,
+  "quiet": false
+ },
+ "n_params": 795136,
+ "n_steps": 3906,
+ "tokens": 7999488,
+ "orders": [],
+ "flops": {
+  "core_fwd": 1850112.0,
+  "mem_extra_fwd": 0.0,
+  "total_fwd": 1850112.0,
+  "train_est": 5550336.0,
+  "mem_reads": 0
+ },
+ "memory": null,
+ "curve": [
+  {
+   "step": 244,
+   "tokens": 499712,
+   "train_s": 121.02,
+   "cpu_s": 225.45,
+   "train_loss_bpc": 2.8466905456807776,
+   "val_bpc": 2.8595405536147185
+  },
+  {
+   "step": 488,
+   "tokens": 999424,
+   "train_s": 236.32,
+   "cpu_s": 452.77,
+   "train_loss_bpc": 2.6081457934198378,
+   "val_bpc": 2.604155251148216
+  },
+  {
+   "step": 976,
+   "tokens": 1998848,
+   "train_s": 432.25,
+   "cpu_s": 873.88,
+   "train_loss_bpc": 2.3181120152303363,
+   "val_bpc": 2.393193049752721
+  },
+  {
+   "step": 1953,
+   "tokens": 3999744,
+   "train_s": 848.71,
+   "cpu_s": 1743.31,
+   "train_loss_bpc": 2.1991629664834886,
+   "val_bpc": 2.1727601072947373
+  },
+  {
+   "step": 2930,
+   "tokens": 6000640,
+   "train_s": 1222.75,
+   "cpu_s": 2578.12,
+   "train_loss_bpc": 2.0326478160742596,
+   "val_bpc": 2.0649184518567427
+  },
+  {
+   "step": 3906,
+   "tokens": 7999488,
+   "train_s": 1611.65,
+   "cpu_s": 3424.2,
+   "train_loss_bpc": 2.0388894104393724,
+   "val_bpc": 2.0156351920781916
+  }
+ ],
+ "torch": "2.14.0+cpu",
+ "threads": 3,
+ "started": "2026-11-13T23:40:51",
+ "train_seconds": 1611.649523800137,
+ "cpu_seconds": 3424.203125,
+ "mem_lookup_seconds": 0.0,
+ "tok_per_s": 4963.540696576428,
+ "val_bpc": 1.9338169857798995,
+ "test_bpc": 1.989084416320514,
+ "val_chars": 200000,
+ "test_chars": 1000000,
+ "val_scored": 199936,
+ "test_scored": 999936,
+ "val_range": [
+  90000000,
+  90199936
+ ],
+ "test_range": [
+  95000000,
+  95999936
+ ],
+ "finished": "2026-11-14T00:10:20",
+ "ckpt": "results\\memcore_PR-2026-11-13-01\\ckpt\\tf_128x4_8M_s1.pt"
+}

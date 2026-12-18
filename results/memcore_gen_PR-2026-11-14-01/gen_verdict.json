@@ -1,0 +1,266 @@
+{
+ "registry_id": "PR-2026-11-14-01",
+ "computed_at": "2026-11-14T12:48:47",
+ "judge": {
+  "items": 800,
+  "returned": 800,
+  "missing_treated_as_tie": 0,
+  "unknown_ids_ignored": 0,
+  "duplicate_ids": 0,
+  "order_consistency": {
+   "G1": {
+    "pairs_with_two_non_tie": 50,
+    "same_system_both_orders": 43
+   },
+   "G2": {
+    "pairs_with_two_non_tie": 52,
+    "same_system_both_orders": 40
+   },
+   "R1": {
+    "pairs_with_two_non_tie": 46,
+    "same_system_both_orders": 30
+   },
+   "V": {
+    "pairs_with_two_non_tie": 80,
+    "same_system_both_orders": 79
+   },
+   "R2": {
+    "pairs_with_two_non_tie": 80,
+    "same_system_both_orders": 80
+   }
+  }
+ },
+ "comparisons": {
+  "G1": {
+   "x": "hybrid_8M",
+   "y": "tf_8M",
+   "prompts": 80,
+   "x_wins": 71,
+   "y_wins": 2,
+   "ties": 7,
+   "decisive_share": 0.9125,
+   "x_win_share": 0.9726027397260274,
+   "ci95": [
+    0.9045108361622107,
+    0.9966646711068834
+   ],
+   "p_one_sided": 2.8608537793513994e-19,
+   "p_holm": 5.721707558702799e-19
+  },
+  "G2": {
+   "x": "hybrid_8M",
+   "y": "tf_32M",
+   "prompts": 80,
+   "x_wins": 57,
+   "y_wins": 11,
+   "ties": 12,
+   "decisive_share": 0.85,
+   "x_win_share": 0.8382352941176471,
+   "ci95": [
+    0.7289662248116993,
+    0.916382068729078
+   ],
+   "p_one_sided": 6.3750161872252586e-09,
+   "p_holm": 6.3750161872252586e-09
+  },
+  "R1": {
+   "x": "hybrid_8M",
+   "y": "memory",
+   "prompts": 80,
+   "x_wins": 50,
+   "y_wins": 13,
+   "ties": 17,
+   "decisive_share": 0.7875,
+   "x_win_share": 0.7936507936507936,
+   "ci95": [
+    0.6730266705316863,
+    0.8852977866837404
+   ],
+   "p_one_sided": 1.5079760423211686e-06
+  },
+  "V": {
+   "x": "real",
+   "y": "tf_32M",
+   "prompts": 80,
+   "x_wins": 79,
+   "y_wins": 0,
+   "ties": 1,
+   "decisive_share": 0.9875,
+   "x_win_share": 1.0,
+   "ci95": [
+    0.9543787472413889,
+    1.0
+   ],
+   "p_one_sided": 1.6543612251060553e-24
+  },
+  "R2": {
+   "x": "real",
+   "y": "hybrid_8M",
+   "prompts": 80,
+   "x_wins": 79,
+   "y_wins": 1,
+   "ties": 0,
+   "decisive_share": 1.0,
+   "x_win_share": 0.9875,
+   "ci95": [
+    0.9323122155360775,
+    0.9996835774723674
+   ],
+   "p_one_sided": 6.700162961679524e-23
+  }
+ },
+ "bars": {
+  "V_judge_valid": true,
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true
+ },
+ "objective_gated": {
+  "G3_copy_share_diff": -0.01896771525210197,
+  "G3_ci95": [
+   -0.03899992323257573,
+   -0.004814907225059512
+  ],
+  "G4_repeat_rate_diff": -0.01083780399687046,
+  "G4_ci95": [
+   -0.016262077055645533,
+   -0.005923087955643356
+  ]
+ },
+ "objective_table": {
+  "real": {
+   "word_validity": 0.9855022036650429,
+   "word_validity_first_half": 0.9875936329588015,
+   "word_validity_second_half": 0.983448275862069,
+   "copied_8gram_share": 0.019861370301252998,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0125,
+   "max_longest_copied_words": 56,
+   "repeated_3gram_rate": 0.015011800627528295,
+   "words_per_sample": 53.8875
+  },
+  "hybrid_2M_T0.8": {
+   "word_validity": 0.991542399287781,
+   "word_validity_first_half": 0.9894571556751907,
+   "word_validity_second_half": 0.993595406360424,
+   "copied_8gram_share": 0.0006356470887363336,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 9,
+   "repeated_3gram_rate": 0.003408288532082296,
+   "words_per_sample": 56.1625
+  },
+  "hybrid_32M_T0.8": {
+   "word_validity": 0.9966394085359023,
+   "word_validity_first_half": 0.9957100925716866,
+   "word_validity_second_half": 0.9975544686527346,
+   "copied_8gram_share": 0.0017932624567695659,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 9,
+   "repeated_3gram_rate": 0.003488069496238261,
+   "words_per_sample": 55.79375
+  },
+  "hybrid_8M_T0.8": {
+   "word_validity": 0.9939685021780409,
+   "word_validity_first_half": 0.9923371647509579,
+   "word_validity_second_half": 0.995571302037201,
+   "copied_8gram_share": 0.0008936550491510277,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 9,
+   "repeated_3gram_rate": 0.004173996630657836,
+   "words_per_sample": 55.95625
+  },
+  "hybrid_8M_T1": {
+   "word_validity": 0.9740654205607476,
+   "word_validity_first_half": 0.9707753947678529,
+   "word_validity_second_half": 0.9772990502663887,
+   "copied_8gram_share": 0.0006720430107526882,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 10,
+   "repeated_3gram_rate": 0.0008489258709265972,
+   "words_per_sample": 53.5
+  },
+  "memory_T0.8": {
+   "word_validity": 0.9899531145344943,
+   "word_validity_first_half": 0.9889565021410863,
+   "word_validity_second_half": 0.990931209909312,
+   "copied_8gram_share": 0.0008930849706557795,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 10,
+   "repeated_3gram_rate": 0.0023455339738234476,
+   "words_per_sample": 55.9875
+  },
+  "memory_T1": {
+   "word_validity": 0.9643562057355161,
+   "word_validity_first_half": 0.9683544303797469,
+   "word_validity_second_half": 0.9604324821716126,
+   "copied_8gram_share": 0.0002669157880688643,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 9,
+   "repeated_3gram_rate": 0.0008111856094940025,
+   "words_per_sample": 53.83125
+  },
+  "tf_2M_T0.8": {
+   "word_validity": 0.7731267853219073,
+   "word_validity_first_half": 0.7680195165225105,
+   "word_validity_second_half": 0.7781406488134117,
+   "copied_8gram_share": 0.0013781007266349286,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 11,
+   "repeated_3gram_rate": 0.0046233441565174775,
+   "words_per_sample": 56.8875
+  },
+  "tf_32M_T0.8": {
+   "word_validity": 0.9561036316325376,
+   "word_validity_first_half": 0.9541409993155373,
+   "word_validity_second_half": 0.9580341113105925,
+   "copied_8gram_share": 0.005052467936261173,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.00625,
+   "max_longest_copied_words": 31,
+   "repeated_3gram_rate": 0.007774035371555759,
+   "words_per_sample": 55.24375
+  },
+  "tf_32M_T1": {
+   "word_validity": 0.8751622418879056,
+   "word_validity_first_half": 0.8802095737080258,
+   "word_validity_second_half": 0.8702057998129092,
+   "copied_8gram_share": 0.00027192386131883074,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 8,
+   "repeated_3gram_rate": 0.0015918448087852773,
+   "words_per_sample": 52.96875
+  },
+  "tf_8M_T0.8": {
+   "word_validity": 0.912994980479643,
+   "word_validity_first_half": 0.910706252811516,
+   "word_validity_second_half": 0.9152467360035406,
+   "copied_8gram_share": 0.0015296367112810707,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 10,
+   "repeated_3gram_rate": 0.0036359246881270874,
+   "words_per_sample": 56.03125
+  },
+  "tf_8M_T1": {
+   "word_validity": 0.8078160371738353,
+   "word_validity_first_half": 0.8093291656648233,
+   "word_validity_second_half": 0.8063297118564006,
+   "copied_8gram_share": 0.00013749484394335213,
+   "median_longest_copied_words": 0.0,
+   "share_samples_copy_ge_16_words": 0.0,
+   "max_longest_copied_words": 8,
+   "repeated_3gram_rate": 0.0010952077066042141,
+   "words_per_sample": 52.45625
+  }
+ },
+ "all_gated_bars_pass": true
+}

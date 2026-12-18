@@ -1,0 +1,5 @@
+{"step": "calibration", "rc": 0, "when": "2026-11-14T17:05:53"}
+{"step": "e3_hybrid_128x4", "rc": 0, "when": "2026-11-14T17:12:06"}
+{"step": "e3_tf_128x4", "rc": 0, "when": "2026-11-14T17:18:00"}
+{"step": "e3_memory_only", "rc": 0, "when": "2026-11-14T17:21:03"}
+{"step": "verdict", "rc": 0, "when": "2026-11-14T17:21:03"}

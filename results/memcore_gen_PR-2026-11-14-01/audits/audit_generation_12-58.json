@@ -1,0 +1,459 @@
+{
+  "summary": "Uretim kalitesi deneyinin denetimi: kod (sizinti, korlestirme, karar matematigi), sayilar (rapor/README/INDEX vs JSON), asiri iddia",
+  "agentCount": 9,
+  "logs": [
+    "18 bulgu; 6 dogrulanacak"
+  ],
+  "result": {
+    "checked_ok": [
+      {
+        "lens": "code",
+        "ok": [
+          "Context leakage: generate() receives only prompts; refs are used only for real and metrics. memory is built with get_memory(n_train=N_TRAIN) and asserts ranges == [(0, N_TRAIN)] and no held-out coverage. next_logits/window_inputs read only positions < base+i (inputs tpos-1, contexts tpos-j with j>=1), so the target symbol and future symbols never reach the model or the counts.",
+          "Flat-buffer batching: rows are stride L+8 with 8 zero separators. Orders are 1-8 (results/memcore_PR-2026-11-13-01/jobs_resume.json line 30), so no order-<=8 context reads another row. Window start is row-relative, and tests test_batched_logits_equal_single_stream_logits and test_generation_is_causal_and_ignores_other_rows cover equality with single-stream logits and chunk-independence.",
+          "Sampler: index = #{j: cdf_j < u}, with u = U * total mass, is the inverse CDF of softmax(logits/T) in double precision, clipped to V-1. U is drawn as one uniform per (prompt, step) with shape (N, G), indexed U[c0+b, i-P]. Common random numbers across models hold. test_inverse_cdf_sampler_matches_the_distribution checks it.",
+          "Blinding (build_judge_items): each (prompt, comparison) appears once per order, the two orders go to different halves (agent = order*5 + (p+ci)%5), so each agent receives each prompt at most once (80 items, 80 prompts). Ids are seeded random 6-letter strings with a uniqueness assert. Items carry only id, prompt tail, A and B, and the list is shuffled per batch. Both continuations are 320 characters.",
+          "gen_verdict.py vs protocol section 4: V uses win share >= 0.75 and decisive share >= 0.5. G1/G2 use one-sided exact binomial over decisive prompts, Holm over {G1,G2} (seq/stats.py holm_correction returns p_adj and reject in input order, correctly), and win share > 0.5. G3/G4 use paired prompt bootstrap (10,000 resamples, same indices for both systems) with upper 97.5% quantile <= 0.05 on hybrid_8M_T0.8 minus real. Missing judgments are ties. Score is the sum over the two orders. all_gated_bars_pass matches the protocol's CLAIMED rule.",
+          "Metrics: continuation_words drops first and last pieces identically for all systems. Word validity uses id < n_valid, which is the count >= 2 prefix because ids are sorted by descending count. 8-gram copy uses train-split hashes only, with unknown-word windows excluded from the copy count but kept in the denominator (same for all systems). longest_copied_words = run + 7 is correct. repeated_3grams = len - len(set) is correct.",
+          "judgments.json contains 800 ids matching the key, and gen_verdict.json reports 800 items, 800 returned, 0 missing, 0 duplicates, 0 unknown ids.",
+          "gen_robustness.py uses the same judged_outcomes and T=0.8 metrics, and its validity-matched filter matches its docstring."
+        ]
+      },
+      {
+        "lens": "numbers",
+        "ok": [
+          "MEMCORE.tr.md section 12 five-bar table: V 79-0 (1 tie) CI [0,954; 1,000]; G1 71-2 (7 ties) CI [0,905; 0,997]; G2 57-11 (12 ties) CI [0,729; 0,916]; G3 -0,019 CI [-0,039; -0,005]; G4 -0,011 CI [-0,016; -0,006]. All match gen_verdict.json comparisons, ci95 and objective_gated.",
+          "Section 12 'Raporlanan' line: MemCore@8M 50-13 over memory-only (R1) and real 79-1 over MemCore@8M (R2). Match gen_verdict.json.",
+          "Section 12 objective table, all rows, against gen_verdict.json objective_table: word validity (real 0,986; MemCore 0,992/0,994/0,997; memory 0,990; TF 0,773/0,913/0,956), copied 8-gram % (real 2.0%; MemCore 0.1/0.1/0.2; memory 0.1; TF 0.1/0.2/0.5), longest copied span (56; 9/9/9; 10; 11/10/31), repeated 3-gram rate (0,015; 0,003-0,004; 0,002; 0,005/0,004/0,008). All match after rounding.",
+          "Section 12 drift numbers 0,992 / 0,996 match hybrid_8M first_half 0.99234 and second_half 0.99557.",
+          "Section 12 exploratory bullets: 13 prompts, 6-6, CI [0,21; 0,79] match robustness_primary validity_matched G2 (6-6, CI 0.2109-0.7891). Coherence panel G1 50-0, G2 35-8 (0.814, CI [0.666, 0.916]), memory 34-5, and 2-2 on the 13-prompt subset match robustness_coherence.json. Primary 62-1 (63 prompts) and coherence 63-0 match R2 validity_matched; primary 29-8 (48 prompts) matches R1 validity_matched.",
+          "Section 1 paragraph (71-2 and 57-11) matches gen_verdict.json G1 and G2.",
+          "README paragraph (160 prompts, 320 characters, T=0.8, 800 judgments, 71-2, 57-11, 79-0, 79-1, 0.1% vs 2.0%) matches the protocol and verdict.",
+          "INDEX.md PR-2026-11-14-01 row (71-2 CI [0.905, 0.997], 57-11 CI [0.729, 0.916], 79-0, 79-1, 0.1% vs 2.0%, 6-6, 35-8, 2-2) matches the verdict, robustness files and protocol addendum.",
+          "Protocol OUTCOME addendum: bar table numbers (V, G1 win share 0.973 and CI, Holm p < 1e-18 for 5.7e-19; G2 win share 0.838, Holm 6.4e-9; G3 -0.019 [-0.039, -0.005]; G4 -0.011 [-0.016, -0.006]); order consistency 43/50, 40/52, 30/46, 79/80, 80/80 match gen_verdict.json; coherence CI [0.666, 0.916] matches. Addendum word-validity figures 0.993/0.914/0.955/0.986 are truncations of the judged-subset means (0.99373/0.91458/0.95557/0.98664) and are within rounding.",
+          "Registration timestamp 12:16:34 in section 12 matches REGISTRATION.json registered_at; seven checkpoints match the protocol.",
+          "Quoted continuations in section 12 for prompt 0 (human 'd assist fire the action...', MemCore@8M 'd in tibet the passing...', TF@8M 'd in the father are lequestded...', TF@32M 'd in the first reserved is only...') and prompt 52 (human 'honour our voices...', MemCore@8M 'berkeley the headaches...', TF@8M 'action and considered and other territorical...', TF@32M 'also follow nomination...') all appear verbatim as the A/B texts in judge/batch_*.json, and the prompt strings ('push the forwar', 'hail alma mater ... loud in thy') match the batch prompts.",
+          "gen_verdict_first_computation.json has the same counts and metrics as gen_verdict.json, so 'computed once' is consistent with the file record."
+        ]
+      },
+      {
+        "lens": "claims",
+        "ok": [
+          "README 'Generated text' paragraph numbers match gen_verdict.json and robustness files: 71–2 (G1), 57–11 (G2), 79–0 (V), 79–1 (R2), 50–13 (R1 vs memory), 0.1% vs 2.0% copied 8-grams.",
+          "Section 12 table numbers (validity, copy share, longest copied span, repeated 3-grams, first/second half drift) match gen_verdict.json objective_table to rounding.",
+          "Post-hoc results are labelled exploratory in README ('Caveat (post-hoc, exploratory)'), INDEX ('Exploratory caveat') and section 12 ('Ön-kayıt dışı'). Section 12 gives the 6–6 (CI 0,21–0,79) and 2–2 results and the 0.993/0.914/0.955 numbers are not repeated there.",
+          "Robustness counts match the files: validity-matched G2 6–6 (n=13) in primary; 2–2 (n=13), G2 35–8, R1 34–5, R2 63–0 in coherence panel; R1 29–8 (n=48) and R2 62–1 (n=63) in primary.",
+          "Section 12 states the 'not a guarantee' position explicitly ('hiçbir deney üretim kalitesini genel olarak garanti edemez') and says no model writes coherent prose; INDEX states 'Not a guarantee beyond these prompts; judges are small LMs, not humans.'",
+          "Freeze timestamp 12:16:34 matches REGISTRATION.json and RUN_LOG; seven checkpoints and 160 prompts match protocol; status ANALYZED is consistent across README, INDEX and addendum.",
+          "Protocol §6 limits covered in section 12 'Kapsam': small-LM judges, one seed per system, 320 characters, text8 format, these prompts and sampler only.",
+          "Section 1 and section 12 do not claim human-like judges; section 12 says 'yargıçlar küçük dil modelleridir, insan değil'."
+        ]
+      }
+    ],
+    "verified": [
+      {
+        "title": "G1 'clearly better' claim omits the vocabulary confound the report applies to G2",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "major",
+        "claim": "Section 12 'Okuma' says: \"eşit gradyan tokeninde MemCore'un metni açık farkla daha iyi bulunuyor (71–2).\" The same passage applies the vocabulary caveat only to the 4x-token comparison. README line 69-70 and section 1 line 27 also state the 71–2 result with no caveat.",
+        "evidence": "gen_verdict.json objective_table: word_validity hybrid_8M_T0.8 = 0.9940, tf_8M_T0.8 = 0.9130 (gap 0.081, larger than the 0.038 gap to tf_32M). Exploratory robustness_primary.json validity_matched.G1 has only prompts = 2 (2–0, CI [0.158, 1.0]), so the vocabulary confound was not testable for G1. The report never says this.",
+        "suggested_fix": "In section 12 'Okuma', replace the G1 sentence with: \"Eşit gradyan tokeninde MemCore 71–2 tercih edildi. TF@8M'in gerçek kelime oranı (0,913) MemCore'unkinden (0,994) belirgin düşük; kelime-eşleştirilmiş kontrol bu karşılaştırmada yalnızca 2 istemde yapılabildi (2–0), dolayısıyla tercihin ne kadarının uydurma kelime farkından geldiği ölçülmedi.\" Make the same change in README line 69-70 (add 'uydurma kelime farkı ölçülmedi') and in section 1.",
+        "lens": "claims",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed. gen_verdict.json objective_table gives hybrid_8M_T0.8 word_validity 0.99397 and tf_8M_T0.8 0.91299, a gap of 0.081 (the gap to tf_32M_T0.8 at 0.95610 is 0.038, as stated). robustness_primary.json validity_matched.G1 has prompts = 2 (2-0, CI [0.158, 1.0]), while G2 has 13 prompts. MEMCORE.tr.md section 12 line 557 (\"Okuma\") states \"eşit gradyan tokeninde MemCore'un metni açık farkla daha iyi bulunuyor (71–2)\" with no vocabulary caveat. The only scoped caveat in that passage (lines 557-559) is attached to the 57–11 G2 comparison. The 13-prompt 6–6 check (line 548) is G2-only and the 2-prompt G1 validity-matched result is never mentioned. Section 1 (lines 25-28) and README lines 69-74 likewise scope the \"not inventing words\" caveat to the 4x-token Transformer only. One mitigating point: the paragraph opening at line 546 says MemCore's superiority \"önemli bir kısmı\" comes from not inventing words, without naming G1 or G2, so the omission is partial rather than total. That is why I rate it major rather than critical. The problem as stated is real.",
+          "corrected_severity": "major"
+        }
+      },
+      {
+        "title": "'Mostly vocabulary' conclusion drawn from a 13-prompt post-hoc subset with a wide CI; INDEX says the edge 'vanished'",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\README.md",
+        "severity": "major",
+        "claim": "README line 72-74: \"on the 13 prompts ... the judges split 6–6, so the edge over the 4×-token Transformer is mostly about not inventing words\". INDEX line 11: \"the edge vanished (6–6), so the advantage over TF@32M is mostly vocabulary\". Section 12 'Okuma': \"bu fark çoğunlukla 'gerçek kelime yazma'dan geliyor\". The addendum calls the post-hoc evidence 'weak'.",
+        "evidence": "robustness_primary.json validity_matched.G2: prompts 13, x_wins 6, y_wins 6, win share 0.5, ci95 [0.211, 0.789], p_one_sided 0.61. A 6–6 result on 13 prompts is compatible with a win share up to about 0.79, so 'vanished' and 'mostly' are not supported. The second panel gave 2–2 on the same 13 prompts (robustness_coherence.json). Nothing shows that vocabulary, rather than fluency, accounts for the remaining edge.",
+        "suggested_fix": "README line 72-74 -> \"Caveat (post-hoc, exploratory): on the 13 prompts where the Transformer@32M used as many real words as MemCore, the judges split 6–6 (95% CI 0.21–0.79); the check cannot separate vocabulary from fluency, and a second panel gave 2–2 on the same prompts.\" INDEX line 11 -> replace \"the edge vanished (6–6), so the advantage over TF@32M is mostly vocabulary\" with \"on those 13 prompts the win share was 0.50 (6–6, CI 0.21–0.79), so the check cannot tell vocabulary from fluency; a second panel gave 2–2.\" Section 12 'Okuma' -> \"bu fark gerçek kelime üretiminden gelebilir; bunu ayırmak için yapılan kontrol (13 istem, 6–6; 2–2) yeterince güçlü değil.\"",
+        "lens": "claims",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed by reading the cited files. README.md lines 72-74 read \"*Caveat (post-hoc, exploratory):* on the 13 prompts where the Transformer@32M used as many real words as MemCore, the judges split 6–6, so the edge over the 4×-token Transformer is mostly about not inventing words\". INDEX.md line 11 reads \"on the 13 prompts where TF@32M used as many real words as MemCore the edge vanished (6–6), so the advantage over TF@32M is mostly vocabulary; a second panel told to ignore spelling agreed overall (G2 35–8) and also tied on that subset (2–2).\"\n\nrobustness_primary.json validity_matched.G2: prompts 13, x_wins 6, y_wins 6, x_win_share 0.5, ci95 [0.2109, 0.7891], p_one_sided 0.6128. This matches the report. robustness_coherence.json validity_matched.G2: x_wins 2, y_wins 2, x_win_share 0.5, ci95 [0.0676, 0.9324], p_one_sided 0.6875, so the second panel's 2-2 is also on 13 prompts with a very wide CI. The files contain no decomposition separating vocabulary from fluency, so the causal word \"mostly\" is unsupported. A 13-prompt subset with 6-6 is compatible with win shares well above 0.5, so the conclusion is an overreach. The severity of major is reasonable because the claim is a headline caveat in the README and the INDEX row.",
+          "corrected_severity": "major"
+        }
+      },
+      {
+        "title": "Section 1 states the vocabulary explanation as fact, without the post-hoc label or the 6–6 and 2–2 numbers",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "major",
+        "claim": "Section 1, lines 27-31: \"Ancak 4 kat tokenli bir Transformer'a karşı üstünlük çoğunlukla \"uydurma kelime üretmemek\"ten geliyor\" and \"gösterilen, küçük hesaplama bütçesinde bellek-merkezli tasarımın yoğun Transformer'ı açık farkla geçtiği\". Neither sentence carries the exploratory label, the 6–6 result, or the 2–2 second-panel result that section 12 reports.",
+        "evidence": "Section 12 labels the same finding 'Ön-kayıt dışı' and reports 6–6 (line 548-549) and 2–2 (line 551-552). Section 1 is the summary most readers will see. 'Açık farkla geçtiği' (clearly beats the dense Transformer) conflicts with the report's own statement that the 4x-token margin is mostly vocabulary.",
+        "suggested_fix": "Section 1 line 27-29 -> append: \"Bu, ön-kayıt dışı bir kontrolle (13 istem: 6–6; ikinci yargıç paneli 2–2) destekli değil; 4 kat tokenli Transformer'a karşı üstünlüğün ne kadarının uydurma kelime farkından geldiği ölçülemedi.\" Replace \"açık farkla geçtiği\" with \"eşit gradyan tokeninde açık farkla geçtiği\".",
+        "lens": "claims",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The core observation is confirmed. Section 1 (MEMCORE.tr.md lines 25-32) states \"4 kat tokenli Transformer'a karşı üstünlük çoğunlukla 'uydurma kelime üretmemek'ten geliyor\" and \"gösterilen ... yoğun Transformer'ı açık farkla geçtiği\" without the \"ön-kayıt dışı\" label, the 13-prompt 6–6 result, or the 2–2 second-panel result. Section 12 (lines 546-552) labels the vocabulary-attribution checks as post-hoc (\"Ön-kayıt dışı iki denetim yaptım\") and reports 6–6 and 2–2. So the summary omits the post-hoc status and the counter-evidence.\n\nTwo parts of the claim are weaker. First, section 1 does hedge with \"çoğunlukla\" and \"Ancak\", so it is not stated flatly as fact. Second, the \"açık farkla\" conflict argument is shaky. The sentence refers to the dense Transformer in general, and the equal-token comparison (71–2) that supports \"açık farkla\" is the pre-registered result, which section 1 already frames as \"eşit gradyan tokeninde\" in the preceding paragraph. The omission is real but is a summary-caveat issue, not a misstatement of the data, so severity is reduced from major to minor.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "Section 12 and section 1 omit ANALYZED-not-CLAIMED status and the not-committed-before-run deviation",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "major",
+        "claim": "Section 12 line 522 says \"Sonuç: beş eşiğin beşi de geçti.\" and section 1 line 25 says \"beş eşiğin beşi geçti.\" Neither gives the status. The protocol's own rule (§4) makes CLAIMED follow from all bars passing, and the addendum says the agent recorded ANALYZED and left CLAIMED to the owner because the document was not committed before the run.",
+        "evidence": "Protocol §4: \"Verdict: CLAIMED iff V, G1, G2, G3 and G4 all pass.\" Addendum 'Status': \"the agent records ANALYZED and leaves CLAIMED to the owner, because this document was frozen by SHA-256 but not committed before the run.\" INDEX row status: \"ANALYZED ... CLAIMED deliberately not applied by the agent.\" README line 67 gives ANALYZED, but the README's process-deviations bullet (line 91-92) refers only to the PR-2026-11-13-01 registration. Section 12 line 507 mentions the SHA-256 freeze but not the lack of a commit.",
+        "suggested_fix": "Section 12 line 522 -> \"Sonuç: beş eşiğin beşi de geçti. Durum: ANALYZED. Ön-kayıt kuralına göre (§4) sonuç CLAIMED olur; ancak belge koşudan önce commit edilmediği için (ek, Durum) CLAIMED kararı depo sahibine bırakıldı.\" Add the same sentence to section 12 after line 507 and to README line 91-92 (\"applies to both PR-2026-11-13-01 and PR-2026-11-14-01\").",
+        "lens": "claims",
+        "verdict": {
+          "refuted": false,
+          "corrected_severity": "minor",
+          "reasoning": "Partly confirmed, partly a misreading. The section 12 part is real: MEMCORE.tr.md line 522 reads \"**Sonuç: beş eşiğin beşi de geçti.**\" and section 12 (which runs from line 499 to the end of the section) never contains \"ANALYZED\" or \"CLAIMED\"; the only \"commit\" mentions in the file are at lines 36-37 (section 1) and 170-171 (section 5, Protokol), so section 12 omits both the status and the not-committed-before-run deviation. Line 507 mentions only the SHA-256 freeze. The section 1 part is a misreading. Line 25 is followed by the italic status note at lines 34-38, still inside section 1 (section 2 starts at line 40), which states \"kayıt satırında statü ANALYZED bırakıldı ve CLAIMED kararı depo sahibine bırakıldı. Hiçbir şey commit edilmedi.\" So section 1 does give the status and the commit omission. The README bullet at lines 91-92 refers to \"the registration was frozen by SHA-256 but not committed before the run\", which is attached to the process-deviations list; the INDEX row and the protocol addendum (lines 132-134) also state ANALYZED and the owner-decided CLAIMED. The defect is therefore limited to section 12 (the headline sentence and its missing status and deviation sentence). Severity is lower than major because the status is stated in the same document in section 1, README and INDEX. The finding should drop the section 1 claim."
+        }
+      },
+      {
+        "title": "Retry replaces a batch's first-attempt judgments and counts raw entries against the 72 threshold",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\judge_workflow.js",
+        "severity": "minor",
+        "claim": "A batch is re-judged when r.judgments.length < 72, and the retry result replaces the first attempt entirely. The 72 check counts raw entries, so duplicate or unknown ids count toward it.",
+        "evidence": "judge_workflow.js lines 63-66: `if (r && r.judgments.length >= 72) return ... ; return agent(...).then(r2 => ({ batch: k, judgments: (r2 && r2.judgments) || [], retried: true, ...}))`. The first attempt's judgments are discarded even if the retry returns fewer valid ids. The same pattern is in judge_workflow_coherence.js lines 59-62. Not triggered in the recorded run: gen_verdict.json reports missing_treated_as_tie 0, duplicate_ids 0, unknown_ids_ignored 0, and RUN_LOG.md line 14 says 'no retry'. The defect is latent and does not change the reported outcome.",
+        "suggested_fix": "Merge by id, keeping valid ids from the first attempt, and count only valid unique ids of the batch toward the 72 threshold.",
+        "lens": "code",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed as a real, latent defect in the code as written. judge_workflow.js line 63 tests `r.judgments.length >= 72` on raw entries, so duplicate or unknown ids count toward the threshold. Lines 64-66 return only the retry result (`judgments: (r2 && r2.judgments) || []`) and discard the first attempt entirely, so a retry that returns fewer valid ids than the first attempt loses valid judgments. judge_workflow_coherence.js lines 59-62 have the same pattern. Not triggered in the recorded run: gen_verdict.json reports missing_treated_as_tie 0, unknown_ids_ignored 0, duplicate_ids 0, and RUN_LOG.md line 14 says 800/800 judgments with no retry. The defect is latent. Minor severity is appropriate. One small note: the meta description and comments say \"<90% of its ids\", but the code uses an absolute 72 of 80 check, which is the same as 90% only for a batch of exactly 80 items.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "Judge key sits in the same results tree as the blinded batches",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_gen_PR-2026-11-14-01\\private\\judge_key.json",
+        "severity": "minor",
+        "claim": "Blinding depends on judges obeying the instruction 'do not open any other file'. The unblinding key is a sibling of judge/ under the same results folder, and the judge agents have Read and Glob access.",
+        "evidence": "gen_eval.py cmd_judge_items writes batches to OUT/judge and the key to OUT/private/judge_key.json, both under results/memcore_gen_PR-2026-11-14-01. judge_workflow.js line 47 relies only on the text instruction. No evidence of a breach: judgments.json has 800 ids, all matching the key.",
+        "suggested_fix": "Keep the key outside any directory the judge agents can reach, or pass the batch path in a way that cannot list the parent folder.",
+        "lens": "code",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed as a real, verifiable design weakness. gen_eval.py cmd_judge_items (lines 302-308) writes the blinded batches to OUT/judge/batch_NN.json and the unblinding key to OUT/private/judge_key.json. Both share the same OUT root (results/memcore_gen_PR-2026-11-14-01), so the key is a sibling of judge/, as claimed. judge_workflow.js line 47 relies only on the text instruction 'do not open any other file'. The script passes no tool restriction to agent() (lines 53 and 64), so the judges run with default subagent tools, which include Read and Glob. The key's location is also guessable from the batch path the script passes in (args.batchDir, line 10-11), so a judge could reach it by absolute path. I found no evidence of a breach, and the claim already says so, so severity stays minor. Caveat: the claim that judges have Read and Glob is inferred from default subagent tooling, not from an explicit tool allowlist in the repo.",
+          "corrected_severity": "minor"
+        }
+      }
+    ],
+    "unverified_low_priority": [
+      {
+        "title": "Corpus-derived caches are not keyed to the text8 source; train stats cut at a byte boundary",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\gen_eval.py",
+        "severity": "minor",
+        "claim": "TrainStats.build_or_load reuses any existing gen_train_stats cache without checking which text8 file built it, and the raw read cuts at N_TRAIN bytes, which can create one partial boundary word counted as train vocabulary.",
+        "evidence": "gen_eval.py lines 147-153: `if (cache / 'ng8.npy').exists(): ... return cls(...)` with no source check, then `raw = np.fromfile(text8_path(), dtype=np.uint8, count=N_TRAIN)`. train.py get_memory (lines 48-49) builds its tag from n_train, orders, direct_max, bits and dtype, but not from the corpus path. Effect is negligible (at most one token) but a changed MEMCORE_TEXT8 would silently reuse stale stats.",
+        "suggested_fix": "Store the source path and size or hash in the cache metadata and assert it on load. Read only complete words, or drop the final partial token of the train slice.",
+        "lens": "code"
+      },
+      {
+        "title": "Primary judge criteria rank vocabulary first, the quantity the count memory directly improves",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\judge_workflow.js",
+        "severity": "minor",
+        "claim": "The pre-registered judge instruction makes 'Does it use real English words?' the first criterion, and word validity is the objective metric where MemCore leads. The gated G1/G2 wins therefore partly measure vocabulary. This is disclosed in the addendum's robustness section, not a code bug.",
+        "evidence": "judge_workflow.js lines 40-42: 'Judge, in this order of importance: 1. Does it use real English words? 2. Are its word sequences grammatical? 3. ...'. The addendum reports validity-matched G2 win share 0.50 (6-6) on 13 prompts and a coherence-only panel with G2 35-8.",
+        "suggested_fix": "Report the validity-matched and coherence-panel results alongside G2 in the verdict text, not only in exploratory notes.",
+        "lens": "code"
+      },
+      {
+        "title": "'Does not loop' is an absolute claim where the measure is relative",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Section 1 line 26-27: \"MemCore eğitim metnini insan yazarlardan az kopyalıyor ve döngüye girmiyor.\"",
+        "evidence": "gen_verdict.json objective_table: repeated_3gram_rate hybrid_8M_T0.8 = 0.00417, real = 0.01501. G4 is a relative test (MemCore minus real, upper bound 0.05). Section 12 line 560 states it correctly: \"daha az döngüye giriyor\".",
+        "suggested_fix": "Section 1 line 27 -> \"MemCore eğitim metnini insan yazarlardan az kopyalıyor ve insan metnine göre daha az döngüye giriyor (tekrarlanan 3-gram oranı 0,004'e karşı 0,015).\"",
+        "lens": "claims"
+      },
+      {
+        "title": "Judge order inconsistency and judge reliability omitted; README asserts the judges discriminate",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\README.md",
+        "severity": "minor",
+        "claim": "README line 70: \"real human text beat the Transformer@32M 79–0 (the judges discriminate)\". Neither the README nor section 12 reports how often a judge reversed its choice when the A/B order was swapped.",
+        "evidence": "Addendum judge order consistency (both orders non-tie and naming the same system): G1 43/50, G2 40/52 (12 flips, about 23%), R1 30/46, V 79/80, R2 80/80. The validity-matched G2 panel is 6–6, which shows the judges do not discriminate on that subset.",
+        "suggested_fix": "Add to README line 70 and section 12 'Kör ikili yargı': \"İki sıranın yanıtı tutarlı olma oranı: G1 43/50, G2 40/52, R1 30/46 (V 79/80, R2 80/80); yargıçlar ayırt ediyor, ancak G2 kıyasında tutarsızlık yüksek.\"",
+        "lens": "claims"
+      },
+      {
+        "title": "Numbers in the addendum and section 12 disagree for the same validity measure, with no label for the subset",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md",
+        "severity": "minor",
+        "claim": "Addendum (line 141-142 in the exploratory block): \"MemCore's word validity (0.993) is higher than TF@8M's (0.914), TF@32M's (0.955) and even real text's (0.986)\". Section 12 table (line 538-540): hybrid 8M 0,994; Transformer 8M 0,913; Transformer 32M 0,956.",
+        "evidence": "gen_verdict.json objective_table (all 160 prompts): hybrid_8M_T0.8 0.99397, tf_8M_T0.8 0.91299, tf_32M_T0.8 0.95610, real 0.98550. The addendum values (0.99373, 0.91458, 0.95557) match robustness_primary.json mean_validity_x/y, which are computed over the 80 judged prompts. The addendum does not say so, and its rounding differs from the 160-prompt table.",
+        "suggested_fix": "In the addendum exploratory bullet, add \"(on the 80 judged prompts)\" after \"word validity\" and keep the values. In section 12, add a note under the table: \"Tablo 160 istemin tamamını kapsar; keşif bölümündeki değerler 80 yargılanan istemin ortalaması.\"",
+        "lens": "claims"
+      },
+      {
+        "title": "'Uydurma kelime' (invented words) equates 'not seen twice in the training split' with invented",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Section 12 line 546-547: \"MemCore'un üstünlüğünün önemli bir kısmı uydurma kelime üretmemesinden geliyor.\" README line 73-74 says \"not inventing words\".",
+        "evidence": "Protocol §3 defines word validity as 'share of words seen at least twice in the training split'. Section 12 itself notes real text scores lower because of rare proper names (line 542-544: 'nadir özel adlar yüzünden düşük'), so the measure does not separate invented from rare-but-real words.",
+        "suggested_fix": "Replace \"uydurma kelime\" with \"eğitim bölümünde en az iki kez geçmeyen kelime\" in section 12 line 546-547, section 1 line 28, and README line 73-74 (\"not using words that are rare or absent in the training text\").",
+        "lens": "claims"
+      },
+      {
+        "title": "Pre-freeze exposure to generated samples (protocol §7) not disclosed in the report",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Section 12 line 507 says only: \"dondurma 12:16:34, SHA-256 kaydı; belge, yargıç betiği ve yedi kontrol noktası özetlendi\". README process-deviations bullet does not mention it either.",
+        "evidence": "Protocol §7: \"Before freezing, the session had seen eight continuations of two non-test prompts (\"the history of \", \"in mathematics a \") from four of these checkpoints (results/memcore_PR-2026-11-13-01/samples.md, temperature 0.7).\"",
+        "suggested_fix": "Add to section 12 after line 507: \"Dondurmadan önce, test dışı iki istemin (\"the history of \", \"in mathematics a \") 8 devamı dört kontrol noktasından görülmüştü (temperature 0,7); hiçbir test istemi sürdürülmemişti.\"",
+        "lens": "claims"
+      },
+      {
+        "title": "Protocol section 6 limits missing from README and section 1",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\README.md",
+        "severity": "minor",
+        "claim": "README generation paragraph (lines 66-74) and section 1 do not state: 'Not a guarantee'; 'one training seed per system'; 'the judges may have biases (for example favouring real words over grammar)'; 'text8 character-level only'. Only section 12 'Kapsam' lists the seed and text8 limits, and no document lists the judge-bias limit.",
+        "evidence": "Protocol §6 lists all four. The owner asked for a guarantee; INDEX line 11 says 'Not a guarantee beyond these prompts', but README does not.",
+        "suggested_fix": "Add to the README generation paragraph after line 74: \"Not a guarantee: these 80 judged prompts, this sampler, one training seed per system, small-LM judges (which may favour real words over grammar), and text8 characters only.\" Add the judge-bias limit to section 12 'Kapsam'.",
+        "lens": "claims"
+      },
+      {
+        "title": "README implies 160 prompts were judged; judging used 80",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\README.md",
+        "severity": "minor",
+        "claim": "README line 67-69: \"160 test-split prompts, 320-character continuations at temperature 0.8, blind order-swapped pairwise judging by small-LM judges (800 judgments)\".",
+        "evidence": "Protocol §3 and the addendum: judged prompts are every second prompt (80); 800 = 80 prompts x 5 comparisons x 2 orders. Section 12 line 516 says \"80 istemde\"; the README does not.",
+        "suggested_fix": "README line 68 -> \"blind order-swapped pairwise judging on 80 of these prompts by small-LM judges (800 judgments = 80 prompts × 5 comparisons × 2 orders)\".",
+        "lens": "claims"
+      },
+      {
+        "title": "kNN-LM attribution and the generation-drift claim are not verifiable in the repository",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Section 12 line 502-503: \"Bellek tabanlı modellerde ikisinin ayrışabildiği bildirilmiştir (kNN-LM, Wang ve ark. 2023)\". Protocol §0 says: \"Published work on non-parametric memory (kNN-LM; Wang et al. 2023) reports perplexity gains that do not carry over to open-ended generation\".",
+        "evidence": "No reference or DOI is given in either document. My recollection is that kNN-LM is Khandelwal et al. (ICLR 2020), so the label 'Wang ve ark. 2023' needs checking, and the claim about generation should be verified against the cited source before publication. I did not verify this (read-only, no web access).",
+        "suggested_fix": "Check the citation and what it reports. Either add the full reference with the exact claim, or change the sentence to \"kNN-LM benzeri bellek modelleri için perplexity kazançlarının açık metin üretiminde taşınmayabileceği ileri sürülmüştür (kaynak doğrulanmalı).\"",
+        "lens": "claims"
+      },
+      {
+        "title": "Protocol addendum says the verdict was computed once, but a first-computation file is kept; RUN_LOG says single computation",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md",
+        "severity": "minor",
+        "claim": "Addendum line 117-118: \"Verdict computed once by python -m memcore.gen_verdict ... first output kept as gen_verdict_first_computation.json\". RUN_LOG line 16: \"the single verdict computation\".",
+        "evidence": "Both gen_verdict.json and gen_verdict_first_computation.json exist. Their bars sections match (G1-G4 true, all_gated_bars_pass true). I did not compare the full contents, so I cannot say whether anything else changed between the two.",
+        "suggested_fix": "Rephrase to what happened: \"gen_verdict.py was run twice; both outputs are kept (gen_verdict_first_computation.json, gen_verdict.json); bars are identical.\" Or state why the first output was replaced, if it was.",
+        "lens": "claims"
+      },
+      {
+        "title": "INDEX V bar omits the 50%-decisive condition",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\INDEX.md",
+        "severity": "minor",
+        "claim": "INDEX line 11: \"V (precondition): judges prefer real text over TF@32M in >= 75% of decisive prompts.\"",
+        "evidence": "Protocol §4 V bar: \"win share ≥ 0.75 and ≥ 50% of prompts decisive\". gen_verdict.py line 119 enforces decisive_share >= 0.5. The INDEX drops that condition.",
+        "suggested_fix": "INDEX line 11 -> \"V (precondition): real text beats TF@32M with win share ≥ 0.75 and ≥ 50% of prompts decisive.\"",
+        "lens": "claims"
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Find"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "find:code",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "ae85fd3c56e23696c",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650018663,
+      "queuedAt": 1794650018323,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650202867,
+      "tokens": 152671,
+      "toolCalls": 24,
+      "durationMs": 184202,
+      "resultPreview": "{\"findings\":[{\"title\":\"Retry replaces a batch's first-attempt judgments and counts raw entries against the 72 threshold\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\memcore\\\\judge_workflow.js\",\"severity\":\"minor\",\"claim\":\"A batch is re-judged when r.judgments.length < 72, and the retry result replaces the first attempt entirely. The 72 check counts raw entries, so duplicate or unknown ids count toward it…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "find:numbers",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "ab0445566a125afab",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650018664,
+      "queuedAt": 1794650018323,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650095326,
+      "tokens": 145599,
+      "toolCalls": 18,
+      "durationMs": 76010,
+      "resultPreview": "{\"findings\":[],\"checked_ok\":[\"MEMCORE.tr.md section 12 five-bar table: V 79-0 (1 tie) CI [0,954; 1,000]; G1 71-2 (7 ties) CI [0,905; 0,997]; G2 57-11 (12 ties) CI [0,729; 0,916]; G3 -0,019 CI [-0,039; -0,005]; G4 -0,011 CI [-0,016; -0,006]. All match gen_verdict.json comparisons, ci95 and objective_gated.\",\"Section 12 'Raporlanan' line: MemCore@8M 50-13 over memory-only (R1) and real 79-1 over Mem…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "find:claims",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a43debb3f08a6befc",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650018664,
+      "queuedAt": 1794650018324,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650174348,
+      "tokens": 128682,
+      "toolCalls": 24,
+      "durationMs": 155026,
+      "resultPreview": "{\"findings\":[{\"title\":\"G1 'clearly better' claim omits the vocabulary confound the report applies to G2\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\docs\\\\MEMCORE.tr.md\",\"severity\":\"major\",\"claim\":\"Section 12 'Okuma' says: \\\"eşit gradyan tokeninde MemCore'un metni açık farkla daha iyi bulunuyor (71–2).\\\" The same passage applies the vocabulary caveat only to the 4x-token comparison. README line 69-70 an…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verify:claims:0",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "acf479fa77b8e2410",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650202931,
+      "queuedAt": 1794650202872,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed. gen_verdict.json objective_table gives hybrid_8M…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650217643,
+      "tokens": 91420,
+      "toolCalls": 7,
+      "durationMs": 14709,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed. gen_verdict.json objective_table gives hybrid_8M_T0.8 word_validity 0.99397 and tf_8M_T0.8 0.91299, a gap of 0.081 (the gap to tf_32M_T0.8 at 0.95610 is 0.038, as stated). robustness_primary.json validity_matched.G1 has prompts = 2 (2-0, CI [0.158, 1.0]), while G2 has 13 prompts. MEMCORE.tr.md section 12 line 557 (\\\"Okuma\\\") states \\\"eşit gradyan tokeninde …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:claims:1",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "acbe456d6bf9f8b3d",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650202932,
+      "queuedAt": 1794650202872,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed by reading the cited files. README.md lines 72-74…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650213928,
+      "tokens": 85508,
+      "toolCalls": 7,
+      "durationMs": 10293,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed by reading the cited files. README.md lines 72-74 read \\\"*Caveat (post-hoc, exploratory):* on the 13 prompts where the Transformer@32M used as many real words as MemCore, the judges split 6–6, so the edge over the 4×-token Transformer is mostly about not inventing words\\\". INDEX.md line 11 reads \\\"on the 13 prompts where TF@32M used as many real words as Mem…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:claims:2",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a15cf9ddb3cec260e",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650202932,
+      "queuedAt": 1794650202873,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The core observation is confirmed. Section 1 (MEMCORE.tr.md…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650216934,
+      "tokens": 80181,
+      "toolCalls": 3,
+      "durationMs": 13295,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The core observation is confirmed. Section 1 (MEMCORE.tr.md lines 25-32) states \\\"4 kat tokenli Transformer'a karşı üstünlük çoğunlukla 'uydurma kelime üretmemek'ten geliyor\\\" and \\\"gösterilen ... yoğun Transformer'ı açık farkla geçtiği\\\" without the \\\"ön-kayıt dışı\\\" label, the 13-prompt 6–6 result, or the 2–2 second-panel result. Section 12 (lines 546-552) labels th…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:claims:3",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a1a5cdc969a09e27e",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650202933,
+      "queuedAt": 1794650202873,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "minor",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650223563,
+      "tokens": 92261,
+      "toolCalls": 11,
+      "durationMs": 19921,
+      "resultPreview": "{\"refuted\":false,\"corrected_severity\":\"minor\",\"reasoning\":\"Partly confirmed, partly a misreading. The section 12 part is real: MEMCORE.tr.md line 522 reads \\\"**Sonuç: beş eşiğin beşi de geçti.**\\\" and section 12 (which runs from line 499 to the end of the section) never contains \\\"ANALYZED\\\" or \\\"CLAIMED\\\"; the only \\\"commit\\\" mentions in the file are at lines 36-37 (section 1) and 170-171 (sectio…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:code:4",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a4c10b7e0b1b94f1f",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650202933,
+      "queuedAt": 1794650202873,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed as a real, latent defect in the code as written. …",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650213685,
+      "tokens": 83296,
+      "toolCalls": 5,
+      "durationMs": 10037,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed as a real, latent defect in the code as written. judge_workflow.js line 63 tests `r.judgments.length >= 72` on raw entries, so duplicate or unknown ids count toward the threshold. Lines 64-66 return only the retry result (`judgments: (r2 && r2.judgments) || []`) and discard the first attempt entirely, so a retry that returns fewer valid ids than the first at…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:code:5",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a39394087faf63e6a",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794650202933,
+      "queuedAt": 1794650202873,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed as a real, verifiable design weakness. gen_eval.p…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-14-01 (protocol C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-14-memcore-generation-quality.md; its last section is an OUTCOME addendum added after the run) tests the GENERATED TEXT of character-level language models on text8: Transformer baselines (tf_2M, tf_8M, tf_32M), a count-memory-only model (m…",
+      "promptFramed": true,
+      "lastProgressAt": 1794650214041,
+      "tokens": 81348,
+      "toolCalls": 5,
+      "durationMs": 10389,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed as a real, verifiable design weakness. gen_eval.py cmd_judge_items (lines 302-308) writes the blinded batches to OUT/judge/batch_NN.json and the unblinding key to OUT/private/judge_key.json. Both share the same OUT root (results/memcore_gen_PR-2026-11-14-01), so the key is a sibling of judge/, as claimed. judge_workflow.js line 47 relies only on the text ins…"
+    }
+  ],
+  "totalTokens": 940966,
+  "totalToolCalls": 104
+}

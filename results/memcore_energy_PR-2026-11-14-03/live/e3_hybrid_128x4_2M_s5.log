@@ -1,0 +1,63 @@
+# 2026-11-14T17:05:53 -m memcore.train_energy_v3 --threads 4 --name e3_hybrid_128x4_2M_s5 -- --arm hybrid --lr 1e-3 --lr_mem 0.03 --tokens 2000000 --seed 5 --d 128 --layers 4 --batch 8 --val_chars 50000 --final_val_chars 200000 --test_chars 1000000 --orders 1-8 --bits 22
+[e3_hybrid_128x4_2M_s5] step 61/976 tok 0.12M train 1.6979 val 1.6823 t 11s
+[e3_hybrid_128x4_2M_s5] step 122/976 tok 0.25M train 1.5271 val 1.6605 t 21s
+[e3_hybrid_128x4_2M_s5] step 244/976 tok 0.50M train 1.7060 val 1.6461 t 40s
+[e3_hybrid_128x4_2M_s5] step 488/976 tok 1.00M train 1.6054 val 1.6322 t 79s
+[e3_hybrid_128x4_2M_s5] step 732/976 tok 1.50M train 1.4803 val 1.6303 t 118s
+[e3_hybrid_128x4_2M_s5] step 976/976 tok 2.00M train 1.6390 val 1.6265 t 157s
+[e3_hybrid_128x4_2M_s5] DONE params 805160 tokens 2.00M train 157s (12719 tok/s) val 1.5929 test 1.6532
+{
+ "name": "e3_hybrid_128x4_2M_s5",
+ "threads": 4,
+ "cores": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "train_argv": [
+  "--arm",
+  "hybrid",
+  "--lr",
+  "1e-3",
+  "--lr_mem",
+  "0.03",
+  "--tokens",
+  "2000000",
+  "--seed",
+  "5",
+  "--d",
+  "128",
+  "--layers",
+  "4",
+  "--batch",
+  "8",
+  "--val_chars",
+  "50000",
+  "--final_val_chars",
+  "200000",
+  "--test_chars",
+  "1000000",
+  "--orders",
+  "1-8",
+  "--bits",
+  "22"
+ ],
+ "background_pkg_W": 58.53926794106863,
+ "idle_before_W": 58.87019574021299,
+ "idle_after_W": 58.20832911118148,
+ "whole_run_seconds": 249.477,
+ "whole_run_incremental_J": 1690.3187168660206,
+ "eval_calls": 8,
+ "eval_seconds": 89.66300000000001,
+ "eval_incremental_J": 540.3202135951633,
+ "train_phase_seconds": 159.814,
+ "incremental_pkg_J": 1149.9985032708591,
+ "incremental_pkg_W": 7.195855827842737,
+ "test_bpc": 1.653197360612268,
+ "val_bpc": 1.5929106390798462,
+ "tokens": 1998848,
+ "train_seconds_reported_by_run": 157.14974889988662,
+ "run_json": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_energy_PR-2026-11-14-03\\live\\runs\\e3_hybrid_128x4_2M_s5.json",
+ "when": "2026-11-14T17:12:05"
+}

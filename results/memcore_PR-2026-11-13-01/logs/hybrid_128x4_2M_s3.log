@@ -1,0 +1,11 @@
+[hybrid_128x4_2M_s3] step 61/976 tok 0.12M train 1.4218 val 1.6853 t 115s
+[hybrid_128x4_2M_s3] step 122/976 tok 0.25M train 1.5549 val 1.6537 t 186s
+[hybrid_128x4_2M_s3] step 244/976 tok 0.50M train 1.5164 val 1.6499 t 335s
+[hybrid_128x4_2M_s3] step 488/976 tok 1.00M train 1.5479 val 1.6385 t 728s
+[hybrid_128x4_2M_s3] step 61/976 tok 0.12M train 1.4218 val 1.6853 t 41s
+[hybrid_128x4_2M_s3] step 122/976 tok 0.25M train 1.5549 val 1.6537 t 76s
+[hybrid_128x4_2M_s3] step 244/976 tok 0.50M train 1.5164 val 1.6499 t 154s
+[hybrid_128x4_2M_s3] step 488/976 tok 1.00M train 1.5479 val 1.6385 t 284s
+[hybrid_128x4_2M_s3] step 732/976 tok 1.50M train 1.6341 val 1.6301 t 399s
+[hybrid_128x4_2M_s3] step 976/976 tok 2.00M train 1.5063 val 1.6271 t 526s
+[hybrid_128x4_2M_s3] DONE params 805160 tokens 2.00M train 526s (3803 tok/s) val 1.5937 test 1.6526

@@ -1,0 +1,13 @@
+{
+    "cpu":  "AMD Ryzen 7 PRO 5750G with Radeon Graphics",
+    "physical_cores":  8,
+    "logical_processors":  16,
+    "ram_gb":  29.9,
+    "os":  "Microsoft Windows 11 Pro 10.0.26300",
+    "gpu_used":  "none (CPU only)",
+    "python":  "3.12.10",
+    "torch":  "2.14.0+cpu",
+    "numpy":  "2.5.2",
+    "recorded_at":  "2026-11-14T01:07:59",
+    "note":  "Shared desktop machine; other applications were running during the experiment."
+}

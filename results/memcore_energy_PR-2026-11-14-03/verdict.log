@@ -1,0 +1,58 @@
+# 2026-11-14T17:21:03 -m memcore.energy_verdict_v3 --calibration C:\Users\Kullanıcı\Prizma\results\exploratory\energy_2026-11-14\calibration_v3.json
+{
+ "claims": {
+  "claim1_memcore_half_energy": "FAIL",
+  "claim2_memory_tenth_energy": "FAIL"
+ },
+ "primary": {
+  "rule": "min_energy",
+  "threads": {
+   "hybrid_128x4": 4,
+   "tf_128x4": 8,
+   "memory_only": 2
+  },
+  "median_J_per_Mtoken": {
+   "hybrid_128x4": 884.4376653013267,
+   "tf_128x4": 657.4128058808396,
+   "memory_only": 85.79497347556267
+  },
+  "inc_W": {
+   "hybrid_128x4": 14.945748867354439,
+   "tf_128x4": 8.152015024212403,
+   "memory_only": 10.916238675589213
+  },
+  "any_over_20W": false,
+  "E_tf_8M_J": 3096.5983666819666,
+  "E1": {
+   "E_memcore_2M_J": 2173.7536740273363,
+   "ratio": 0.7019811472536986,
+   "pass": false
+  },
+  "E2": {
+   "E_memory_only_J": 629.7467503516615,
+   "ratio": 0.20336726813766323,
+   "pass": false
+  }
+ },
+ "live_bars": {
+  "E_tf_8M_J_live": 4438.91765465183,
+  "E1_live": {
+   "E_memcore_2M_J_live": 1473.8137289078254,
+   "ratio": 0.3320209662739114,
+   "pass": true
+  },
+  "E2_live": {
+   "E_memory_only_J_live": 628.5834584027693,
+   "ratio": 0.14160737082924615,
+   "pass": false
+  }
+ }
+}
+hybrid_128x4 {"present": true, "threads": 4, "tokens": 1998848, "measured_J": 1149.9985032708591, "predicted_J": 1767.8564584122262, "incremental_W": 7.195855827842737, "test_bpc": 1.653197360612268, "band": [1.6428, 1.6668], "built": [{"model": "MemCoreLM", "port": "FastSmoother"}], "whole_run_incremental_J": 1690.3187168660206, "checks": {"threads_match_rule": true, "port_as_registered": true, "power_le_20W": true, "energy_within_30pct": false, "bpc_in_band": true}, "pass": false}
+tf_128x4 {"present": true, "threads": 8, "tokens": 1998848, "measured_J": 1109.0902095206875, "predicted_J": 1314.0682722093045, "incremental_W": 6.977648236356865, "test_bpc": 2.3251275415053727, "band": [2.2403, 2.3402999999999996], "built": [{"model": "MemCoreLM", "port": null}], "whole_run_incremental_J": 1534.6969235617507, "checks": {"threads_match_rule": true, "port_as_registered": true, "power_le_20W": true, "energy_within_30pct": true, "bpc_in_band": true}, "pass": true}
+memory_only {"present": true, "threads": 2, "tokens": 2998272, "measured_J": 305.255085401614, "predicted_J": 257.2366667125222, "incremental_W": 8.055074028963848, "test_bpc": 1.6782746055033941, "band": [1.6733, 1.6832999999999998], "built": [{"model": "MemoryOnlyLM", "port": "Smoother"}], "whole_run_incremental_J": 460.4787620184766, "checks": {"threads_match_rule": true, "port_as_registered": true, "power_le_20W": true, "energy_within_30pct": true, "bpc_in_band": true}, "pass": true}
+fastest_rule {'hybrid_128x4': 4, 'tf_128x4': 4, 'memory_only': 4} {'E1': 0.628, 'E2': 0.174} 
+all_at_1_threads {'hybrid_128x4': 1, 'tf_128x4': 1, 'memory_only': 1} {'E1': 0.392, 'E2': 0.076} 
+all_at_2_threads {'hybrid_128x4': 2, 'tf_128x4': 2, 'memory_only': 2} {'E1': 0.325, 'E2': 0.075} 
+all_at_4_threads {'hybrid_128x4': 4, 'tf_128x4': 4, 'memory_only': 4} {'E1': 0.628, 'E2': 0.174} 
+all_at_8_threads {'hybrid_128x4': 8, 'tf_128x4': 8, 'memory_only': 8} {'E1': 1.856, 'E2': 0.413} 

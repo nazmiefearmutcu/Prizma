@@ -1,0 +1,8 @@
+/usr/bin/python3 -u -m memcore.train_gpu --arm tf --tokens 2000000 --seed 2 --lr 2e-3 --d 128 --layers 4 --heads 4 --batch 8 --val_chars 50000 --final_val_chars 200000 --orders 1-8 --bits 22 --test_chars 1000000 --name S_tf_2M_s2 --device cuda --out_dir /content/drive/MyDrive/prizma_scale_PR-2026-11-29-01/runs --threads 2
+[S_tf_2M_s2] step 61/976 tok 0.12M train 3.5533 val 3.5107 t 2s
+[S_tf_2M_s2] step 122/976 tok 0.25M train 3.1019 val 3.1552 t 3s
+[S_tf_2M_s2] step 244/976 tok 0.50M train 2.8794 val 2.8436 t 6s
+[S_tf_2M_s2] step 488/976 tok 1.00M train 2.6007 val 2.5708 t 13s
+[S_tf_2M_s2] step 732/976 tok 1.50M train 2.4966 val 2.3753 t 20s
+[S_tf_2M_s2] step 976/976 tok 2.00M train 2.3656 val 2.2959 t 26s
+[S_tf_2M_s2] DONE params 795136 tokens 2.00M train 26s (76203 tok/s) val 2.2647 test 2.2913

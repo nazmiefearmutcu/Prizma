@@ -1,0 +1,7 @@
+[memory_only_s3] step 23/366 tok 0.19M train 1.8367 val 1.8574 t 5s
+[memory_only_s3] step 46/366 tok 0.38M train 1.7390 val 1.7678 t 10s
+[memory_only_s3] step 92/366 tok 0.75M train 1.6584 val 1.6658 t 20s
+[memory_only_s3] step 183/366 tok 1.50M train 1.5960 val 1.6483 t 41s
+[memory_only_s3] step 274/366 tok 2.24M train 1.6508 val 1.6470 t 64s
+[memory_only_s3] step 366/366 tok 3.00M train 1.6565 val 1.6468 t 87s
+[memory_only_s3] DONE params 40 tokens 3.00M train 87s (34600 tok/s) val 1.6150 test 1.6780
