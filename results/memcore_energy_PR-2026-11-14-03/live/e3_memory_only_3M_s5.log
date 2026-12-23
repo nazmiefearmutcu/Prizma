@@ -1,0 +1,59 @@
+# 2026-11-14T17:18:00 -m memcore.train_energy_v3 --threads 2 --name e3_memory_only_3M_s5 -- --arm memory --tokens 3000000 --lr 0.03 --wd 0 --warmup 20 --seed 5 --batch 32 --val_chars 50000 --final_val_chars 200000 --test_chars 1000000 --orders 1-8 --bits 22
+[e3_memory_only_3M_s5] step 23/366 tok 0.19M train 1.9122 val 1.8571 t 2s
+[e3_memory_only_3M_s5] step 46/366 tok 0.38M train 1.6549 val 1.7687 t 5s
+[e3_memory_only_3M_s5] step 92/366 tok 0.75M train 1.6567 val 1.6662 t 9s
+[e3_memory_only_3M_s5] step 183/366 tok 1.50M train 1.6123 val 1.6477 t 18s
+[e3_memory_only_3M_s5] step 274/366 tok 2.24M train 1.6717 val 1.6473 t 26s
+[e3_memory_only_3M_s5] step 366/366 tok 3.00M train 1.5947 val 1.6469 t 35s
+[e3_memory_only_3M_s5] DONE params 40 tokens 3.00M train 35s (85000 tok/s) val 1.6152 test 1.6783
+{
+ "name": "e3_memory_only_3M_s5",
+ "threads": 2,
+ "cores": [
+  4,
+  5
+ ],
+ "train_argv": [
+  "--arm",
+  "memory",
+  "--tokens",
+  "3000000",
+  "--lr",
+  "0.03",
+  "--wd",
+  "0",
+  "--warmup",
+  "20",
+  "--seed",
+  "5",
+  "--batch",
+  "32",
+  "--val_chars",
+  "50000",
+  "--final_val_chars",
+  "200000",
+  "--test_chars",
+  "1000000",
+  "--orders",
+  "1-8",
+  "--bits",
+  "22"
+ ],
+ "background_pkg_W": 57.981854010776495,
+ "idle_before_W": 58.156188480192,
+ "idle_after_W": 57.80751954136098,
+ "whole_run_seconds": 58.936,
+ "whole_run_incremental_J": 460.4787620184766,
+ "eval_calls": 8,
+ "eval_seconds": 21.04,
+ "eval_incremental_J": 155.22367661686258,
+ "train_phase_seconds": 37.896,
+ "incremental_pkg_J": 305.255085401614,
+ "incremental_pkg_W": 8.055074028963848,
+ "test_bpc": 1.6782746055033941,
+ "val_bpc": 1.6151812625215434,
+ "tokens": 2998272,
+ "train_seconds_reported_by_run": 35.27367110011983,
+ "run_json": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_energy_PR-2026-11-14-03\\live\\runs\\e3_memory_only_3M_s5.json",
+ "when": "2026-11-14T17:21:02"
+}

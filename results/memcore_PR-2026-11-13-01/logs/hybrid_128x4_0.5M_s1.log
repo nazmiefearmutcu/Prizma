@@ -1,0 +1,7 @@
+[hybrid_128x4_0.5M_s1] step 15/244 tok 0.03M train 1.8810 val 1.9060 t 8s
+[hybrid_128x4_0.5M_s1] step 30/244 tok 0.06M train 1.9357 val 1.7979 t 16s
+[hybrid_128x4_0.5M_s1] step 61/244 tok 0.12M train 1.5934 val 1.6571 t 31s
+[hybrid_128x4_0.5M_s1] step 122/244 tok 0.25M train 1.7952 val 1.6555 t 63s
+[hybrid_128x4_0.5M_s1] step 183/244 tok 0.37M train 1.6229 val 1.6508 t 95s
+[hybrid_128x4_0.5M_s1] step 244/244 tok 0.50M train 1.7517 val 1.6461 t 125s
+[hybrid_128x4_0.5M_s1] DONE params 805160 tokens 0.50M train 125s (3986 tok/s) val 1.6138 test 1.6762

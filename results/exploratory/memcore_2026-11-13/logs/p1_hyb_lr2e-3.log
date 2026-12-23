@@ -1,0 +1,4 @@
+[p1_hyb_lr2e-3] step 15/244 tok 0.12M train 1.8910 val 1.8166 t 26s
+[p1_hyb_lr2e-3] step 30/244 tok 0.25M train 1.6843 val 1.6589 t 49s
+[p1_hyb_lr2e-3] step 61/244 tok 0.50M train 1.5813 val 1.6282 t 95s
+[p1_hyb_lr2e-3] step 122/244 tok 1.00M train 1.6126 val 1.6264 t 229s

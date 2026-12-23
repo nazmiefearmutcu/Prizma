@@ -1,0 +1,81 @@
+{
+ "registry_id": "PR-2026-11-14-02",
+ "computed_at": "2026-11-14T14:59:19",
+ "cap_W": 20.0,
+ "memory_build_J": 201.3460219870335,
+ "bars": {
+  "E1": false,
+  "E2": false,
+  "E3": true
+ },
+ "config_hybrid_128x4": {
+  "threads": 4,
+  "inc_pkg_W": 16.914812359186428,
+  "steps_per_s": 8.250715283784682,
+  "J_per_step_pkg": 2.078588798767452,
+  "tokens_per_step": 2048
+ },
+ "config_tf_128x4": {
+  "threads": 8,
+  "inc_pkg_W": 9.96948945532835,
+  "steps_per_s": 10.076153104319776,
+  "J_per_step_pkg": 0.9688795092022989,
+  "tokens_per_step": 2048
+ },
+ "config_memory_only": {
+  "threads": 4,
+  "inc_pkg_W": 17.57588795090114,
+  "steps_per_s": 22.45095100096599,
+  "J_per_step_pkg": 0.7827789384423597,
+  "tokens_per_step": 8192
+ },
+ "E1": {
+  "E_memcore_2M_J": 2350.7044729349686,
+  "E_tf_8M_J": 3586.8990743012923,
+  "ratio": 0.6553584096571975
+ },
+ "E2": {
+  "E_memory_only_J": 513.1984295665063,
+  "E_tf_8M_J": 3586.8990743012923,
+  "ratio": 0.14307579302784662
+ },
+ "E3": {
+  "hybrid_128x4": {
+   "present": true,
+   "threads": 4,
+   "measured_J": 2055.5978689258855,
+   "predicted_J": 2028.7026675970333,
+   "incremental_W": 16.305727705534288,
+   "test_bpc": 1.6527026291686133,
+   "band": [
+    1.6428,
+    1.6668
+   ],
+   "checks": {
+    "power_le_20W": true,
+    "energy_within_30pct": true,
+    "bpc_in_band": true
+   },
+   "pass": true
+  },
+  "tf_128x4": {
+   "present": true,
+   "threads": 8,
+   "measured_J": 974.6803525878204,
+   "predicted_J": 945.6264009814438,
+   "incremental_W": 9.360765554414163,
+   "test_bpc": 2.2741652616539088,
+   "band": [
+    2.2403,
+    2.3402999999999996
+   ],
+   "checks": {
+    "power_le_20W": true,
+    "energy_within_30pct": true,
+    "bpc_in_band": true
+   },
+   "pass": true
+  }
+ },
+ "all_pass": false
+}

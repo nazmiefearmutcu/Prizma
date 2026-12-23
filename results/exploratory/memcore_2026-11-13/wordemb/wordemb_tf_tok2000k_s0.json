@@ -1,0 +1,26 @@
+{
+ "lane": "EXPLORATORY",
+ "what": "hashed word-vocabulary embeddings for the core",
+ "arm": "tf",
+ "words": true,
+ "emb_orders": [
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "emb_bits": 16,
+ "n_emb_tables": 8,
+ "core": "128x4",
+ "batch": 8,
+ "lr": 0.002,
+ "emb_lr": 0.01,
+ "tokens": 1998848,
+ "val_bpc": 1.8842266570578787,
+ "val_chars": 500000,
+ "train_seconds": 429.7262957002531,
+ "tok_per_s": 4651.444465931068,
+ "seed": 0,
+ "when": "2026-11-14T00:58:33"
+}

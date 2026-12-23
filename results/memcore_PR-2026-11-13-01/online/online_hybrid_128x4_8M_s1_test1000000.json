@@ -1,0 +1,34 @@
+{
+ "ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\hybrid_128x4_8M_s1.pt",
+ "arm": "hybrid",
+ "split": "test",
+ "chars": 1000000,
+ "update_every_chars": 2048,
+ "static_bpc": 1.64149817829155,
+ "online_bpc": 1.6262344639737008,
+ "gain_bpc": 0.015263714317849342,
+ "online_eval_seconds": 37.25385169999208,
+ "counting_seconds": 0.7174152998632053,
+ "gradient_steps_used_for_adaptation": 0,
+ "events_counted_online": 999936,
+ "online_updates": 489,
+ "memory_ranges_first3_and_last": [
+  [
+   0,
+   90000000
+  ],
+  [
+   95000000,
+   95002048
+  ],
+  [
+   95002048,
+   95004096
+  ],
+  [
+   95999424,
+   95999936
+  ]
+ ],
+ "when": "2026-11-14T01:59:28"
+}

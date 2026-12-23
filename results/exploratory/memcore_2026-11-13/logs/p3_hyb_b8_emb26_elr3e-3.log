@@ -1,0 +1,4 @@
+[p3_hyb_b8_emb26_elr3e-3] step 61/976 tok 0.12M train 1.5681 val 1.6848 t 28s
+[p3_hyb_b8_emb26_elr3e-3] step 122/976 tok 0.25M train 1.5576 val 1.6535 t 58s
+[p3_hyb_b8_emb26_elr3e-3] step 244/976 tok 0.50M train 1.6123 val 1.6446 t 101s
+[p3_hyb_b8_emb26_elr3e-3] step 488/976 tok 1.00M train 1.5858 val 1.6414 t 166s

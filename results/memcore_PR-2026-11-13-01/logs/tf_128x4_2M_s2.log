@@ -1,0 +1,7 @@
+[tf_128x4_2M_s2] step 61/976 tok 0.12M train 3.5533 val 3.5107 t 44s
+[tf_128x4_2M_s2] step 122/976 tok 0.25M train 3.1019 val 3.1552 t 82s
+[tf_128x4_2M_s2] step 244/976 tok 0.50M train 2.8795 val 2.8434 t 169s
+[tf_128x4_2M_s2] step 488/976 tok 1.00M train 2.6072 val 2.5681 t 347s
+[tf_128x4_2M_s2] step 732/976 tok 1.50M train 2.4973 val 2.3738 t 512s
+[tf_128x4_2M_s2] step 976/976 tok 2.00M train 2.3582 val 2.2882 t 675s
+[tf_128x4_2M_s2] DONE params 795136 tokens 2.00M train 675s (2963 tok/s) val 2.2584 test 2.2878

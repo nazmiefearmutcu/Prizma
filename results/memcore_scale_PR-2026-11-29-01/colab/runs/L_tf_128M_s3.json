@@ -1,0 +1,105 @@
+{
+ "name": "L_tf_128M_s3",
+ "arm": "tf",
+ "seed": 3,
+ "config": {
+  "arm": "tf",
+  "name": "L_tf_128M_s3",
+  "d": 384,
+  "layers": 6,
+  "heads": 6,
+  "T": 256,
+  "batch": 8,
+  "tokens": 128000000,
+  "lr": 0.00025,
+  "lr_mem": null,
+  "save_ckpt": false,
+  "emb_orders": "",
+  "emb_bits": 16,
+  "emb_lr": null,
+  "wd": 0.1,
+  "clip": 1.0,
+  "warmup": 100,
+  "seed": 3,
+  "threads": 2,
+  "orders": "1-8",
+  "bits": 22,
+  "count_dtype": "uint16",
+  "val_chars": 50000,
+  "final_val_chars": 200000,
+  "test_chars": 1000000,
+  "out_dir": "/content/drive/MyDrive/prizma_scale_PR-2026-11-29-01/runs",
+  "no_save": false,
+  "quiet": false,
+  "device": "cuda"
+ },
+ "n_params": 10632192,
+ "n_steps": 62500,
+ "tokens": 128000000,
+ "orders": [],
+ "flops": {
+  "core_fwd": 22434048.0,
+  "mem_extra_fwd": 0.0,
+  "total_fwd": 22434048.0,
+  "train_est": 67302144.0,
+  "mem_reads": 0
+ },
+ "port": null,
+ "device": "cuda",
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "curve": [
+  {
+   "step": 3906,
+   "tokens": 7999488,
+   "train_s": 380.46,
+   "train_loss_bpc": 1.9478359476624723,
+   "val_bpc": 1.9514654087314864
+  },
+  {
+   "step": 7812,
+   "tokens": 15998976,
+   "train_s": 762.33,
+   "train_loss_bpc": 1.751244643253006,
+   "val_bpc": 1.8483680880361302
+  },
+  {
+   "step": 15625,
+   "tokens": 32000000,
+   "train_s": 1526.21,
+   "train_loss_bpc": 1.6948811130510395,
+   "val_bpc": 1.7557516733190763
+  },
+  {
+   "step": 31250,
+   "tokens": 64000000,
+   "train_s": 3054.0,
+   "train_loss_bpc": 1.51972899391548,
+   "val_bpc": 1.6442253510426124
+  },
+  {
+   "step": 46875,
+   "tokens": 96000000,
+   "train_s": 4582.77,
+   "train_loss_bpc": 1.5413456652850774,
+   "val_bpc": 1.55490298650001
+  },
+  {
+   "step": 62500,
+   "tokens": 128000000,
+   "train_s": 6041.33,
+   "train_loss_bpc": 1.516648956621178,
+   "val_bpc": 1.5181090523579308
+  }
+ ],
+ "torch": "2.14.1+cu130",
+ "started": "2026-11-29T13:22:30",
+ "train_seconds": 6041.331667785,
+ "tok_per_s": 21187.381696414966,
+ "val_bpc": 1.4269946037666361,
+ "test_bpc": 1.4488090475829087,
+ "val_chars": 200000,
+ "test_chars": 1000000,
+ "val_scored": 199936,
+ "test_scored": 999936,
+ "finished": "2026-11-29T15:03:34"
+}

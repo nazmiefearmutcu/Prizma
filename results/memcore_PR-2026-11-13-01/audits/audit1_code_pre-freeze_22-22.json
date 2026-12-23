@@ -1,0 +1,443 @@
+{
+  "summary": "MemCore deney kodunun bagimsiz denetimi: sizinti, baseline adaleti, matematik, olcum gecerliligi (bul -> curutmeye calis)",
+  "agentCount": 10,
+  "logs": [
+    "11 bulgu; 6 dogrulanacak; 5 dogrulanmadan birakildi (dusuk oncelik)"
+  ],
+  "result": {
+    "checked_ok": [
+      {
+        "lens": "leakage",
+        "ok": [
+          "memory.py:110-121 rows_at: context for event pos reads x[pos-j] for j>=1 only, so the context never touches x[pos] or any later symbol; the target is read only inside counts_at under loo=True (memory.py:165).",
+          "memory.py:95-108 rows_stream: the negative-index padding (o[n-b:] = x[0:b]) maps context x[t-j] correctly for train events, and it is cross-checked against rows_at by test_stream_rows_equal_gather_rows.",
+          "memory.py:36-65 _rows_from_prev: prefix hashes and direct indices for order k use only j<=k, so an order-k row depends only on x[t-1..t-k].",
+          "memory.py:152-169 counts_at: with loo=False the function never reads x[pos]. With loo=True it subtracts exactly the own (context -> x[pos]) cell, and every train event pos < 90M was counted (get_memory builds ranges [(0,n_train)]), so the subtraction is exact apart from saturation.",
+          "train.py:45-61 get_memory: the memory is built only from add_stream(x, 0, n_train); the assert on ranges == [(0, n_train)] and the assert not covers(N_TRAIN, N_TRAIN+N_VAL+N_TEST) hold. covers() (memory.py:171-173) correctly returns False for (0,90M) against [90M,100M), and the same check runs after the cache load.",
+          "train.py:151-154 training positions: pos0 < N_TRAIN-T-1 gives max target index N_TRAIN-2, so no training target or input lies in the held-out region. Inputs idx=x[tpos-1] and targets y=x[tpos] are aligned so that position i sees only symbols before its target.",
+          "train.py:65-72 eval_starts: for lo=N_TRAIN, the first window's scored targets begin exactly at N_TRAIN (start = N_TRAIN - S - 1), and scored targets tile [lo, lo+n_chars) with no gap or overlap (also covered by test_eval_windows_tile_the_range_exactly). The last window stays inside the stream.",
+          "train.py:86-97 evaluate: idx=x[tpos-1] and y=x[tpos[:, T-S:]]; logits[:, T-S:] predict those targets, and counts_at is called with loo=False, so no LOO path or train position is reachable from evaluate. The unscored leading targets of the first window fall in the train region but are causally upstream of the scored ones and are never scored.",
+          "model.py:94-109 forward: counts are consumed per position (Smoother reduces only over the V axis, and the feature and mixing are per position), and attention uses is_causal=True (via seq/transformer.py:79). Position i therefore cannot see counts or inputs at positions >= i. test_heldout_logits_are_causal exercises this path in both hybrid and memory arms.",
+          "model.py:123-125 MemoryOnlyLM: the prediction uses only counts and per-position smoothing, so no cross-position leakage.",
+          "Train-time LOO (memory.py:9-12, train.py:157) can only make the learned features distributionally different from held-out features. Any label shortcut it creates cannot transfer to held-out targets, so it can only lower held-out scores, not inflate them. This is a conservative effect for the headline claim, not a leak. Not reported as a finding."
+        ]
+      },
+      {
+        "lens": "baseline-fairness",
+        "ok": [
+          "MemCoreLM with K=0 matches seq.transformer.Transformer: same module creation order (tok, blocks, nf, head, tied weight, then self.apply(_init)) in model.py lines 66-72 vs transformer.py lines 140-147. Forward is identical (model.py 95-105 vs transformer.py 159-164). Test test_baseline_arm_is_exactly_the_repo_transformer (test_memcore.py 144-157) checks strict state_dict load, output equality, and same-seed init.",
+          "Batch sampling is arm-independent: rng = np.random.default_rng(a.seed*1000+7) (train.py 112) is used only for pos0 (line 151), and torch.manual_seed(a.seed) is set before model construction. Both arms see the same batch sequence for the same seed. Dropout is 0, so no torch RNG draws differ during training.",
+          "Optimizer, weight-decay grouping (ndim>=2 vs ndim<2, train.py 129-132), betas, LR schedule (lr_at, warmup, cosine to 0.1x), and gradient clipping (line 165-166) are identical code paths for both arms. named_parameters() deduplicates the tied embedding/head, so the tied weight is not double-decayed.",
+          "Sequence length T, batch B, and TFConfig (including rope=True, d_ff default) are the same for tf and hybrid (train.py 123). The hybrid's extra parameters are about 10k (feat_in 70x128, mix_w, and the smoother's 32 scalars), roughly 1% of the core, so they are not a material capacity advantage beyond the memory itself.",
+          "The evaluation protocol is shared: evaluate() (train.py 75-99) is called for both arms. The scored targets are the last T/2 of each window, so every scored target has at least T/2 inputs in both arms. The memory's orders are at most 8, far below T/2=128. Windows tile [lo, lo+n) exactly (eval_starts, tested at test_memcore.py 207-213). Logit/target alignment is correct (logits[:, T-S:] vs tpos[:, T-S:]).",
+          "Leave-one-out is correct: counts_at subtracts the event's own (context->x[pos]) count from every order (memory.py 163-168). This is verified against a rebuild-without-event (test 77-91), and the own count is at least 1 for exact tables (test line 97). The Smoother's n and u are computed from the LOO counts, so they are consistent.",
+          "No held-out leakage: get_memory asserts ranges == [(0, n_train)] and that no held-out events are covered (train.py 60-61). Val and test lookups use loo=False and only read contexts from x; the successor (target) events counted are train-only. Training targets satisfy tpos < N_TRAIN (train.py 151-152). The causality test (test 161-188) confirms no look-ahead through the memory or core.",
+          "Hybrid init gives the memory a strong prior: mix_w.weight is zeroed and the bias is -5 except the top order (softplus_inv(1)), so at step 0 the logits are head(h) plus the top-order log-probs (model.py 79-83). The early-curve advantage therefore comes from the memory's design, not from an unfair baseline setup. The tf arm lacks this prior, but it is part of the memory arm's design rather than a fairness defect.",
+          "Token budget is computed identically across arms in code (train.py 134, 141); only the memory's counting cost is outside it (see the first finding)."
+        ]
+      },
+      {
+        "lens": "math-indexing",
+        "ok": [
+          "_rows_from_prev direct rows: did accumulates c_j*V^(j-1) for j<=direct_max and out[j] is copied only at j in orders, so row = base-V integer of x[t-1..t-k], in [0, V^k).",
+          "_rows_from_prev hashed rows: h accumulates (c_j+1)*P^j over j=1..kmax, so at j=k it hashes exactly the length-k context; salt j*C separates orders; shift 64-bits yields [0, 2^bits) = n_rows.",
+          "rows_stream prev() padding: for a=lo-j<0, o[n-b:] = x[0:b] with n-b = -a maps event lo+i to x[lo+i-j] for i>=-a and zero before, exactly matching x[t-j] with zero padding for t-j<0; b<=0 gives all zeros correctly.",
+          "rows_at prev(): x[max(q,0)] with where(q<0,0,.) gives the same padding as rows_stream, so the stream and gather paths agree including near position 0.",
+          "add_stream: each event t in [lo,hi) contributes once per order via flat = rows[k]*V + y, the chunk loop uses rows_stream(x, a, b) on the full stream so chunk boundaries have correct context; bincount minlength equals table size; np.unique path uses unique indices so fancy assignment is correct.",
+          "add_stream saturation: acc is computed in int64, clamped with np.minimum to the dtype max and then cast back, so counts saturate rather than wrap.",
+          "counts_at loo=True removes exactly one count at [event, order, x[pos]] for every order (y = x[pos] is the same for all K channels, and the fancy index has no duplicate triples), and the memory test confirms equality with a rebuild for non-saturated cells.",
+          "Smoother.forward normalisation: sum_y p_k = (n - D)/(n+lam) + gamma = 1 with gamma = (lam + D)/(n+lam), exactly, given sum p_{k-1} = 1 and the uniform base p_0.",
+          "Smoother non-negativity: c-disc is 0 for c=0, 1-d0>0 for c=1, 2-d1>0 for c=2, and c-d2>0 for c>=3, since d in (0,1) via sigmoid; D <= n so gamma <= 1, and the clamp_min(1e-30) is only a guard.",
+          "Smoother channel order: counts channel i corresponds to self.orders[i] (sorted ascending in CountMemory.__init__), and the recursion runs low->high over k, so logp[..., -1, :] is the highest order and feat_mid=min(K-1,3) is a valid index for every K>=1.",
+          "MemCoreLM.forward shapes: logp [B,T,K,V]; feat concatenation gives 2V+2K = n_feat; w = softplus(mix_w(h)) is [B,T,K] and (w.unsqueeze(-1)*logp).sum(-2) gives [B,T,V] added to logits [B,T,V].",
+          "MemoryOnlyLM: softplus(w_raw).view(K,1) broadcasts over [...,K,V] and sums to [...,V]. Init bias places weight 1 on the top order.",
+          "Target/context alignment in training: idx = x[tpos-1] and y = x[tpos] with counts at tpos (context x[tpos-j]), so logits at position j predict x[tpos_j] using only earlier symbols; tpos < N_TRAIN always since pos0 <= N_TRAIN-T-2.",
+          "Evaluation windows: eval_starts gives scored targets exactly [lo + w*S, lo+(w+1)*S) (verified against the start formula), inputs are causal, memory lookups use loo=False, and the memory asserts ranges == [(0, N_TRAIN)] and no coverage of held-out events.",
+          "bpc conversion in evaluate: nats summed over scored targets, divided by count and by ln 2, is correct.",
+          "analytic_flops_per_token: attention 2*(2*(T/2)*d) = 2Td FLOPs per token matches QK^T plus AV at average context T/2; QKV+proj, SwiGLU 3 matmuls, and the head are all counted with the factor 2 per MAC. Internal arithmetic is consistent; the 12*K*V smoothing term is an estimate rather than a bug."
+        ]
+      },
+      {
+        "lens": "measurement",
+        "ok": [
+          "BPC: evaluate sums -log_softmax (float64) over scored targets and returns tot / cnt / LN2 (train.py:95-99), which is nats to bits over exactly the scored count.",
+          "Target alignment: idx = x[tpos-1] and y = x[tpos[:, T-S:]], so logits[:, T-S:] predicts the right targets; the training loss uses the same convention (train.py:151-162).",
+          "Window arithmetic: for start s = lo + w*S - T + S - 1 the scored targets are [lo+w*S, lo+(w+1)*S), so consecutive windows tile without overlap or gap (train.py:65-72). Inputs never index past lo+n_win*S-1, which stays inside the file.",
+          "Splits: train [0,90M), val [90M,95M), test [95M,100M) (data.py:9-12, 35-41, train.py:138). Training targets are sampled only from positions below N_TRAIN, and their inputs are also in train (train.py:151-154). Held-out windows reach into the train region only for context, and those positions are unscored.",
+          "Memory content: add_stream counts only events in [0, N_TRAIN), and contexts are causal (x[t-j], with pre-stream positions as 0) in both rows_stream and rows_at (memory.py:95-121). The LOO path subtracts exactly the own (context -> x[pos]) cell (memory.py:163-168), and test_leave_one_out_equals_rebuild checks this against a rebuild without the event.",
+          "Held-out lookups use loo=False (train.py:93), and the memory is train-only (asserted in get_memory, lines 60-61). I found no held-out label leakage through the memory or the counts.",
+          "Causality of the model: held-out logits at position j depend only on earlier symbols (test_heldout_logits_are_causal). The memory features at each position use only that position's counts, so no future held-out symbol reaches an earlier prediction.",
+          "Timed region: t0 is set at the start of each step and t_train is accumulated (lines 148, 168) before the periodic evaluate (line 170-171). The final val/test evaluation runs after tok_per_s is computed (lines 178-181), so evaluation is excluded and batch construction and memory lookups are included, as the docstring says.",
+          "tokens = n_steps*B*T is the true number of gradient targets processed per arm, and tok_per_s = that count / train_seconds (line 179).",
+          "Final val/test are computed on the final weights, with no checkpoint selection on val or test (lines 180-181).",
+          "model.train()/eval(): evaluate sets eval mode and restores train mode (lines 80, 98). Dropout is 0.0 in TFConfig and is not overridden in run (cfg, line 123), and the attention dropout uses self.drop, so the mode switch has no numerical effect here. Evaluation uses no_grad and draws no RNG (the numpy rng is untouched), so it does not perturb the training sequence.",
+          "Seed reproducibility: torch.manual_seed(a.seed), rng = default_rng(seed*1000+7), the memory build is deterministic (bincount/unique), and threads are fixed and recorded (line 110, res['threads']). Results are reproducible for the same thread count and torch version, which both are recorded.",
+          "Append-only naming (train.py:191-196) prevents overwriting an existing finished result by the same name; the outcome of a single run cannot silently replace a previous one."
+        ]
+      }
+    ],
+    "verified": [
+      {
+        "title": "Equal-token-budget claim omits the memory's 90M-char counting pass",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "major",
+        "claim": "The budget is defined as `n_steps = max(1, a.tokens // (B * T))` (line 134) and reported as `res[\"tokens\"] = n_steps * B * T` (line 141). For the hybrid arm, `mem = get_memory(x, orders, a.bits, a.count_dtype)` (line 118) runs `mem.add_stream(x, 0, n_train)` (line 54 of get_memory), a counting pass over all 90,000,000 train characters, before `t0` is taken in the loop (line 148). Its cost lands in `build_seconds` and is excluded from `train_seconds` and `cpu_seconds`. The tf arm has no equivalent pass, and when the cache exists the build is skipped entirely.",
+        "failure_scenario": "A run with --tokens 2000000 reports hybrid 'tokens 2.00M' and 'train Xs', but the hybrid model has read 90M train characters through the count tables, about 45x the tf arm's 2M. A headline 'at equal training-token budget hybrid reaches much lower bpc' is therefore not an equal-data comparison. Part of the gap is data access, not architecture. Compute accounting is also incomplete: the tf arm's wall time has no build cost to compare against.",
+        "direction": "favors_hybrid",
+        "lens": "baseline-fairness",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The scenario occurs as described. train.py:118 calls get_memory(...) before the loop, and get_memory (train.py:54) runs mem.add_stream(x, 0, n_train) with n_train = N_TRAIN = 90M (memory.py:124-149 counts every event in [lo, hi)). The timer t0 is taken at train.py:148 inside the loop, so the build is outside train_seconds (line 178) and cpu_seconds (line 178 uses c_train, which also starts at line 148). The budget n_steps = max(1, a.tokens // (B*T)) (line 134) and res[\"tokens\"] = n_steps*B*T (line 141) count only gradient tokens. With defaults B=32, T=256, --tokens 2000000 gives n_steps=244 and about 2.0M tokens, so the 90M-character counting pass is not in the reported budget. The tf arm has no such pass (train.py:119-121 sets mem=None), and tf samples random windows from train (train.py:151), so it sees roughly 2M of the 90M train characters while the hybrid memory has counted all 90M. The data-exposure asymmetry is therefore real and favors hybrid. Mitigating facts: the build time is not hidden, since build_seconds and ranges are written into the result via mem.meta() (train.py:143; memory.py:179-183). The cache-hit path also skips the build (train.py:50-51), so the omission is not consistent across runs. The code's math and indexing are not at fault. The defect is a confound in the equal-budget accounting, which matters for the headline. Severity is major because the headline is explicitly about equal budget, although the disclosure in the JSON softens it somewhat.",
+          "corrected_severity": "major"
+        }
+      },
+      {
+        "title": "Memory counting pass over 90M train events is outside the reported token budget and timed region",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "major",
+        "claim": "get_memory() runs mem.add_stream(x, 0, n_train) (line 54) before the timed loop, and res[\"tokens\"] = int(n_steps * B * T) (line 141) counts only gradient targets. The 90M-event counting pass is not in tokens, train_seconds, tok_per_s (line 179), or analytic FLOPs (line 142). It appears only as res[\"memory\"][\"build_seconds\"] (memory.py:149, 179-183).",
+        "failure_scenario": "The hybrid arm is reported at an 'equal 2M-token budget', but it also consumes all 90M train events as statistics, while the tf arm sees only 2M targets (default tokens=2_000_000, line 213). A reader comparing tokens, tok_per_s, or FLOPs across arms gets a budget that is not equal in data exposure or compute, and the hybrid's throughput is overstated if the build is ignored.",
+        "direction": "favors_hybrid",
+        "lens": "measurement",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The factual claims hold. get_memory() calls mem.add_stream(x, 0, n_train) at train.py:54 (or loads a cache at :51), and that happens in run() at :118, before the timed loop starts at :147-148 (t0 = time.perf_counter() inside the loop). res[\"tokens\"] = int(n_steps * B * T) at :141 counts only gradient targets. tok_per_s at :179 is n_steps*B*T / t_train, and t_train excludes the counting pass. The FLOP figure at :142 is analytic_flops_per_token(cfg, T, K), which has no counting term. The default --tokens is 2_000_000 at :213, while the memory is built over 90M train events (N_TRAIN, data.py). So the hybrid arm's data exposure (90M events of counts) and the tf arm's (2M targets) are not matched by the reported token field. The build cost does appear only in res[\"memory\"][\"build_seconds\"] via memory.py:149 and :179-183, and it is restored from meta.json on cache load (memory.py:201), so it is recorded but not folded into tokens, train_seconds, or tok_per_s. Counter-points: the build is recorded in the result JSON with ranges and n_events, so this is a disclosure and accounting gap rather than a hidden number. No BPC value is computed incorrectly by it, and the asymmetry is inherent to a one-pass count memory. Severity is therefore minor, not major. The throughput overstatement for hybrid is real if the build is ignored.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "Count saturation at uint16 distorts frequent-context predictions, and LOO is inconsistent on clamped cells",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\memory.py",
+        "severity": "major",
+        "claim": "add_stream clamps each cell at cmax = iinfo(uint16).max = 65535 (lines 135, 140, 145), and the default count_dtype is uint16 (train.py:222). Hashed orders 5-8 share 2**22 buckets (line 69). counts_at then subtracts 1 from the clamped cell for LOO and clamps at zero (lines 167-168).",
+        "failure_scenario": "For frequent contexts (order 5-8, with 10^5 to 10^6 occurrences across 90M events), the successor cells stop at 65535, so the ratios between successors and the Smoother's n are wrong. This happens in both the hybrid and memory arms. Training LOO also subtracts 1 from a saturated cell, so the training feature (65534) differs from the eval-time feature for the same cell (65535). The test test_saturation_is_clamped_not_wrapped (test_memcore.py:118-124) checks only the clamped value, not train/eval consistency. Reported memory-arm numbers are therefore biased, and the bias works against the memory, so the headline is conservative on this point.",
+        "direction": "favors_baseline",
+        "lens": "measurement",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The saturation mechanism is real, but its magnitude and the LOO part of the claim are weaker than reported.\n\nConfirmed from source:\n- The hashed orders use the compact count dtype. `_dtype` (memory.py:86-88) returns uint32 only for k <= direct_max, otherwise `self.dtype`. Orders 5-8 with default direct_max=4 therefore use uint16. The default is confirmed at train.py:222 (`--count_dtype` default \"uint16\") and memory.py:69.\n- Clamping at cmax = 65535 is real: `np.minimum(acc, cmax, ...)` at memory.py:140 and :145, with cmax from iinfo at :135.\n- Hashed orders share 2**22 rows (train.py:221 default bits=22; memory.py:84 n_rows). Hash collisions add to the same cells, so saturation can occur.\n- Saturation flattens successor ratios and under-reports n. `Smoother.forward` (model.py:43, 51-52) uses `n = counts.sum(-1)` and `(c - disc)/denom`, so a clamped dominant cell distorts p_k. `log1p(n)` (model.py:100) is also fed a clamped n. Both arms use the same table, so the distortion is shared.\n\nWhere the claim is weaker:\n- Magnitude: saturation can only affect contexts whose single successor cell reaches about 65k. That means the top few frequent hashed contexts, not the broad distribution. The claimed 10^5-10^6 occurrences for order 5-8 contexts is not established; for order 8 it is implausible. The defect gives no quantification of the bpc effect, so \"major\" is not supported.\n- LOO: model.py/memory.py:167-168 subtracts 1 from the clamped cell and floors at 0. For a saturated cell the true LOO count is at least 65534, so the training feature 65534 is a valid lower bound and differs from the eval value 65535 by one count out of about 65k. That mismatch is immaterial and is not a train/eval leakage or bias of the kind claimed.\n- Train/eval consistency: training and eval both read the same clamped table with no held-out events in it, so there is no train/eval distribution mismatch caused by saturation beyond the one-count LOO difference.\n- Test: tests/test_memcore.py:118-124 asserts the clamped and LOO-adjusted values explicitly for uint8 and documents the intended behaviour, so calling it \"checks only the clamped value\" is partly inaccurate.\n- Direction: losing resolution on dominant successors plausibly hurts both arms, which would make the reported hybrid advantage conservative. That is consistent with the claimed direction but unmeasured.\n\nVerdict: the defect is real and substantiated in the source, but its impact is limited to the most frequent hashed cells and is unquantified, and the LOO part is a one-count artifact. Severity is minor, not major.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "Hashed orders 5-8 at default bits=22 are likely heavily collided, inflating counts",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\memory.py",
+        "severity": "minor",
+        "claim": "Orders above direct_max=4 are hashed into 2**bits rows: `def n_rows(self, k): return self.V ** k if k <= self.direct_max else (1 << self.bits)` (line 84), with default `bits: int = 22` (line 69) and the CLI default `--bits` of 22 (train.py line 221). Hashed rows are built as `out[j] = (z >> np.uint64(64 - bits)).astype(np.int64)` (line 64). Collisions merge contexts, and the table comment says 'collisions merge contexts' (line 41). Collisions can only add counts (the test at line 71 asserts `>=`).",
+        "failure_scenario": "text8 has far more than 4.2M distinct 6-8 character contexts across 90M train events. Each bucket therefore pools many unrelated contexts, so high-order successor counts are inflated and blurred. The memory's high-order predictions are weaker than the nominal order-8 model, which handicaps the hybrid arm (it makes the reported gain conservative). The test at line 74 only checks 97% exactness on a tiny synthetic stream and does not establish this at full scale. This is a reasoned concern from the code and default constants, not a measured one.",
+        "direction": "favors_baseline",
+        "lens": "baseline-fairness",
+        "verdict": {
+          "refuted": true,
+          "reasoning": "The mechanism is real but it is a documented capacity tradeoff, not a code defect that can corrupt the headline. Verified in C:\\Users\\Kullanıcı\\Prizma\\memcore\\memory.py: line 84 `return self.V ** k if k <= self.direct_max else (1 << self.bits)` gives 2**22 rows for orders 5-8, and line 64 `out[j] = (z >> np.uint64(64 - bits)).astype(np.int64)` hashes contexts into those rows. Line 40 explicitly documents \"collisions merge contexts\", so the behavior is intentional and stated. Collisions only add counts from unrelated contexts into a shared successor histogram, which blurs high-order predictions. That lowers the hybrid's achievable quality, so any effect runs against the hybrid arm and cannot create a false or inflated held-out gain. The leakage path is unaffected: LOO at lines 163-168 subtracts exactly the event's own increment from the bucket it was counted into (same hash path via rows_at and rows_stream), and the held-out asserts at train.py lines 60-61 still hold. The claimed magnitude (text8 having far more than 4.2M distinct 6-8 char contexts) is a data property I cannot confirm from source, and the reporter itself labels it a reasoned concern, not a measurement. Under the rules this is a speculative performance concern, not a substantiated defect, so it is refuted.",
+          "corrected_severity": "none"
+        }
+      },
+      {
+        "title": "LOO on saturated hashed cells leaves train features off by one count from eval",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\memory.py",
+        "severity": "minor",
+        "claim": "In counts_at, `flat[...] -= 1.0` followed by `np.maximum(flat, 0.0, out=flat)` (lines 167-168) is applied to cells that were already clamped at cmax=65535 (uint16). For a train event whose own (context, target) cell is saturated, LOO reports 65534 while the same cell read at held-out time (loo=False) reports 65535. The clamp never actually bites (the own event is always present, so the value is >= 1), contrary to the comment 'only bites on saturated cells'.",
+        "failure_scenario": "A hashed order-5..8 bucket for a very frequent context (e.g. a common 5-gram) reaches 65535 on some successor y. Training event at a position whose target is y sees 65534 with loo=True; an identical held-out context sees 65535 with loo=False. The train/eval feature mismatch is a 1-count shift on capped cells only, so the effect is negligible and does not favour either arm in a meaningful way.",
+        "direction": "neutral_or_unknown",
+        "lens": "math-indexing",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The defect is real as a code-level observation but its impact is negligible. Line 152-169 of C:\\Users\\Kullanıcı\\Prizma\\memcore\\memory.py: `out[..., i, :] = self.tables[k][rows[k]]` reads the uint16 table, which clamps at cmax=65535 in add_stream (lines 139-141 `np.minimum(acc, cmax, out=acc)`, 145). With loo=True, line 167 `flat[...] -= 1.0` is applied unconditionally to the own (context, x[pos]) cell. If that cell is saturated at 65535, the train-time value becomes 65534, while loo=False (held-out) reads 65535 for the same cell. So the claimed mismatch exists. Line 168 `np.maximum(flat, 0.0, out=flat)` never bites for valid use, because any event passed with loo=True was counted into its own cell (so the stored value is at least 1), which confirms the claim's point that the comment \"only bites on saturated cells\" is inaccurate. The correct LOO analog of a saturated cell would be min(N-1, 65535) = 65535, so the code is off by one count only on saturated cells. Saturation requires a hashed bucket above 65535 occurrences, which is plausible for common order 5-8 contexts over 90M training events, so the scenario can occur. The effect is a 1-count shift on a value of about 65535 (roughly 0.0015 percent), which is far below the distortion saturation itself already causes and is symmetric across both arms. Severity is therefore minor at most, and the reported direction is neutral.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "Evaluation scores fewer targets than the stated range when n_chars is not a multiple of T/2, and the scored count is not recorded",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "minor",
+        "claim": "eval_starts uses n_win = n_chars // S (line 69), so only n_win*S targets are scored, while evaluate's docstring and the return divide by the actual cnt (lines 84, 97, 99). With final_val_chars=500000 and S=128 that is 3906 windows and 499,968 scored targets. With test_chars=1000000 it is 999,936. The scored count cnt is never written to res (lines 178-183 store only val_chars/test_chars). The intermediate curve uses val_chars=200000 (line 171) while the final point uses 500000 (line 180), so the last curve point is not the same measurement as the final val_bpc.",
+        "failure_scenario": "The reported val/test bpc is over a slightly different target set than the one named by the config, and a reader cannot recover the exact scored count from the JSON. The unit test test_eval_windows_tile_the_range_exactly (test_memcore.py:207-212) uses n=3200, which is divisible by S=32, so it does not catch the truncation. Its last assertion (line 213) is also always true for S=T//2 and does not test the claimed property.",
+        "direction": "neutral_or_unknown",
+        "lens": "measurement",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The defect is real as described, though its impact is negligible.\n\n1. Truncation (train.py:68-69, 82-84, 97, 99): S = T//2 and n_win = n_chars // S, so only n_win*S targets are scored. With n_chars=500000, S=128: n_win=3906, scored=499,968. With n_chars=1000000: n_win=7812, scored=999,936. The evaluate() return divides by the actual cnt (line 99), so the bpc is a correct mean over the scored targets. Only the stated range [lo, lo+n_chars) in the docstring (line 77-78) is inexact.\n\n2. Count not recorded (train.py:182, 180-181): res stores \"val_chars\": a.final_val_chars and \"test_chars\": a.test_chars, which are the requested values, not the scored counts. The actual cnt returned by evaluate() is discarded, so the JSON cannot show the true scored count.\n\n3. Curve vs final mismatch (train.py:171 vs 180): the intermediate evaluation uses a.val_chars (default 200000, which gives 1562 windows, 199,936 targets), while the final point uses a.final_val_chars (500000). eval_at includes n_steps (line 136, fraction 1.0), so the last curve point and the final val_bpc are evaluated on the same weights but over different target sets. The claim holds.\n\n4. Test (test_memcore.py:207-213): n=3200 with S=32 gives exactly 100 windows, so the truncation is not exercised. The final assertion at line 213 reduces to T-S >= S, i.e. S >= S, which is always true. The claim holds.\n\nLeakage and fairness are not affected: windows are contiguous, stay inside [lo, lo+n_chars), and all arms are scored with the same evaluate() call and the same n_chars, so the comparison is unbiased. The gap is at most S-1 = 127 targets per split (about 0.03% of 500k), so this is a labeling/traceability issue, not a result-changing one.",
+          "corrected_severity": "minor"
+        }
+      }
+    ],
+    "unverified_low_priority": [
+      {
+        "title": "Default reported test range covers only 1M of the 5M-char test split",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "minor",
+        "claim": "The default --test_chars is 1_000_000 (line 225), while data.py defines N_TEST = 5_000_000 (line 12) and the standard test split is [95M, 100M). The default evaluation therefore scores only [95M, 96M). The val default is 500000 of 5M (line 224).",
+        "failure_scenario": "A test_bpc reported as 'held-out test' with default settings covers 20% of the test split, from one contiguous prefix. If the claim is worded against the full split, it overstates the coverage. The field test_chars is recorded (line 182), so this is transparent but easy to miss.",
+        "direction": "neutral_or_unknown",
+        "lens": "measurement"
+      },
+      {
+        "title": "run() skips the leakage assertions for a caller-supplied memory",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "minor",
+        "claim": "run(a, x, mem) uses the passed mem directly: 'if use_mem and mem is None: mem = get_memory(...)' (lines 117-118). The only checks that the memory holds train events only and does not cover held-out events (lines 60-61: assert mem.ranges == [(0, n_train)] and not mem.covers(N_TRAIN, ...)) run inside get_memory, so a caller-supplied memory bypasses them.",
+        "failure_scenario": "If any caller builds a memory over a wider range, for example [0, 95M), and passes it to run(), held-out val/test labels are counted and the hybrid's held-out bpc is inflated with no error raised. The guard exists but does not cover this path.",
+        "direction": "favors_hybrid",
+        "lens": "measurement"
+      },
+      {
+        "title": "Memory cache key does not identify the corpus",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "minor",
+        "claim": "The cache tag is f\"text8v2_n{n_train}_o...{dtype}\" (line 48), and the cache directory is CACHE_DIR / tag (line 49). The corpus path comes from the MEMCORE_TEXT8 environment variable or a default (data.py:18-20) and is not part of the key. If meta.json exists, the cached memory is loaded without rebuilding (line 50-51).",
+        "failure_scenario": "If the text8 file is replaced by another 100,000,000-byte corpus, or MEMCORE_TEXT8 is pointed elsewhere, get_memory reuses the stale count tables. The range assertions (lines 60-61) still pass, so no error is raised and the held-out numbers come from the wrong corpus.",
+        "direction": "neutral_or_unknown",
+        "lens": "measurement"
+      },
+      {
+        "title": "Hybrid tok_per_s includes mmap page-fault time from the memory tables",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\memory.py",
+        "severity": "minor",
+        "claim": "load() maps tables with mmap_mode=\"r\" when mmap=True (line 198), and train.py defaults to mmap=True (line 45, get_memory). The lookups in counts_at (line 162) run inside the timed step (lines 156-158, and t_train at line 168).",
+        "failure_scenario": "On a cold page cache, first-touch reads of multi-hundred-MB tables are counted in train_seconds and tok_per_s, so the hybrid's throughput depends on OS cache state and differs between runs with the same seed. Throughput comparisons are not reproducible, and the hybrid is slower in a way that does not reflect its compute cost.",
+        "direction": "favors_baseline",
+        "lens": "measurement"
+      },
+      {
+        "title": "Results are written non-atomically with a check-then-write name choice",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\memcore\\train.py",
+        "severity": "minor",
+        "claim": "The output path is chosen by a while p.exists() loop (lines 191-194) and written with p.write_text(...) (line 195) directly to the final name. The result is written only once, after all training and evaluation (lines 187-196).",
+        "failure_scenario": "A crash or kill during write_text leaves a truncated <name>.json at the canonical name. The next identical run sees it as taken and writes <name>.r1.json, so the truncated file persists and can be picked up by a glob over the results directory. Two concurrent runs with the same name can also both pass the exists() check and overwrite each other.",
+        "direction": "neutral_or_unknown",
+        "lens": "measurement"
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Find"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "find:leakage",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a71d3dd906bcbb6a4",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597541912,
+      "queuedAt": 1794597541499,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597622812,
+      "tokens": 102817,
+      "toolCalls": 7,
+      "durationMs": 80892,
+      "resultPreview": "{\"findings\":[],\"checked_ok\":[\"memory.py:110-121 rows_at: context for event pos reads x[pos-j] for j>=1 only, so the context never touches x[pos] or any later symbol; the target is read only inside counts_at under loo=True (memory.py:165).\",\"memory.py:95-108 rows_stream: the negative-index padding (o[n-b:] = x[0:b]) maps context x[t-j] correctly for train events, and it is cross-checked against row…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "find:baseline-fairness",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a244d680b64e06815",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597541914,
+      "queuedAt": 1794597541500,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597612441,
+      "tokens": 102848,
+      "toolCalls": 7,
+      "durationMs": 69206,
+      "resultPreview": "{\"findings\":[{\"title\":\"Equal-token-budget claim omits the memory's 90M-char counting pass\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\memcore\\\\train.py\",\"severity\":\"major\",\"claim\":\"The budget is defined as `n_steps = max(1, a.tokens // (B * T))` (line 134) and reported as `res[\\\"tokens\\\"] = n_steps * B * T` (line 141). For the hybrid arm, `mem = get_memory(x, orders, a.bits, a.count_dtype)` (line 118) …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "find:math-indexing",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "af53956ba695f656e",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597541917,
+      "queuedAt": 1794597541500,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597631951,
+      "tokens": 102906,
+      "toolCalls": 7,
+      "durationMs": 88714,
+      "resultPreview": "{\"findings\":[{\"title\":\"LOO on saturated hashed cells leaves train features off by one count from eval\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\memcore\\\\memory.py\",\"severity\":\"minor\",\"claim\":\"In counts_at, `flat[...] -= 1.0` followed by `np.maximum(flat, 0.0, out=flat)` (lines 167-168) is applied to cells that were already clamped at cmax=65535 (uint16). For a train event whose own (context, target) …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "find:measurement",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a3187d5cc29061c4d",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597541918,
+      "queuedAt": 1794597541501,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597674587,
+      "tokens": 102815,
+      "toolCalls": 7,
+      "durationMs": 131347,
+      "resultPreview": "{\"findings\":[{\"title\":\"Memory counting pass over 90M train events is outside the reported token budget and timed region\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\memcore\\\\train.py\",\"severity\":\"major\",\"claim\":\"get_memory() runs mem.add_stream(x, 0, n_train) (line 54) before the timed loop, and res[\\\"tokens\\\"] = int(n_steps * B * T) (line 141) counts only gradient targets. The 90M-event counting pass i…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:baseline-fairness:0",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a9e9d2ffc58c9bbd9",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597674718,
+      "queuedAt": 1794597674612,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The scenario occurs as described. train.py:118 calls get_me…",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597693545,
+      "tokens": 90667,
+      "toolCalls": 3,
+      "durationMs": 18822,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The scenario occurs as described. train.py:118 calls get_memory(...) before the loop, and get_memory (train.py:54) runs mem.add_stream(x, 0, n_train) with n_train = N_TRAIN = 90M (memory.py:124-149 counts every event in [lo, hi)). The timer t0 is taken at train.py:148 inside the loop, so the build is outside train_seconds (line 178) and cpu_seconds (line 178 uses c_tr…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:measurement:1",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a3e7089a3822dd96c",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597674719,
+      "queuedAt": 1794597674613,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The factual claims hold. get_memory() calls mem.add_stream(…",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597689511,
+      "tokens": 90523,
+      "toolCalls": 3,
+      "durationMs": 13707,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The factual claims hold. get_memory() calls mem.add_stream(x, 0, n_train) at train.py:54 (or loads a cache at :51), and that happens in run() at :118, before the timed loop starts at :147-148 (t0 = time.perf_counter() inside the loop). res[\\\"tokens\\\"] = int(n_steps * B * T) at :141 counts only gradient targets. tok_per_s at :179 is n_steps*B*T / t_train, and t_train e…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:measurement:2",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "aa633634792e0c59c",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597674720,
+      "queuedAt": 1794597674614,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The saturation mechanism is real, but its magnitude and the…",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597711790,
+      "tokens": 100910,
+      "toolCalls": 5,
+      "durationMs": 35980,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The saturation mechanism is real, but its magnitude and the LOO part of the claim are weaker than reported.\\n\\nConfirmed from source:\\n- The hashed orders use the compact count dtype. `_dtype` (memory.py:86-88) returns uint32 only for k <= direct_max, otherwise `self.dtype`. Orders 5-8 with default direct_max=4 therefore use uint16. The default is confirmed at train.p…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:baseline-fairness:3",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a0311423ebd58df50",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597674721,
+      "queuedAt": 1794597674614,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The mechanism is real but it is a documented capacity trade…",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597691663,
+      "tokens": 90599,
+      "toolCalls": 3,
+      "durationMs": 15848,
+      "resultPreview": "{\"refuted\":true,\"reasoning\":\"The mechanism is real but it is a documented capacity tradeoff, not a code defect that can corrupt the headline. Verified in C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\memcore\\\\memory.py: line 84 `return self.V ** k if k <= self.direct_max else (1 << self.bits)` gives 2**22 rows for orders 5-8, and line 64 `out[j] = (z >> np.uint64(64 - bits)).astype(np.int64)` hashes contexts into…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:math-indexing:4",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a80464948473e1627",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597674722,
+      "queuedAt": 1794597674614,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The defect is real as a code-level observation but its impa…",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597691633,
+      "tokens": 84985,
+      "toolCalls": 2,
+      "durationMs": 15815,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The defect is real as a code-level observation but its impact is negligible. Line 152-169 of C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\memcore\\\\memory.py: `out[..., i, :] = self.tables[k][rows[k]]` reads the uint16 table, which clamps at cmax=65535 in add_stream (lines 139-141 `np.minimum(acc, cmax, out=acc)`, 145). With loo=True, line 167 `flat[...] -= 1.0` is applied unconditio…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 10,
+      "label": "verify:measurement:5",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a84137ef49e6387d7",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794597674723,
+      "queuedAt": 1794597674614,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The defect is real as described, though its impact is negli…",
+      "promptPreview": "CONTEXT. A research experiment compares two language-model arms on the text8 character corpus (100M chars, split train [0,90M), val [90M,95M), test [95M,100M)):\n - arm \"tf\": a small decoder-only Transformer (the repository's standing baseline).\n - arm \"hybrid\": the SAME Transformer core plus a count-based memory: hashed n-gram successor-count tables built by one counting pass over the TRAIN split.…",
+      "promptFramed": true,
+      "lastProgressAt": 1794597691217,
+      "tokens": 91099,
+      "toolCalls": 3,
+      "durationMs": 15397,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The defect is real as described, though its impact is negligible.\\n\\n1. Truncation (train.py:68-69, 82-84, 97, 99): S = T//2 and n_win = n_chars // S, so only n_win*S targets are scored. With n_chars=500000, S=128: n_win=3906, scored=499,968. With n_chars=1000000: n_win=7812, scored=999,936. The evaluate() return divides by the actual cnt (line 99), so the bpc is a co…"
+    }
+  ],
+  "totalTokens": 960169,
+  "totalToolCalls": 47
+}

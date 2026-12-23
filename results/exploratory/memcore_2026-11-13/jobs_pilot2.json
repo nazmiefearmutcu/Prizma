@@ -1,0 +1,10 @@
+[
+ {"name": "p2_tf_b8_lr2e-3", "args": ["--arm", "tf", "--batch", "8", "--tokens", "2000000", "--lr", "2e-3", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_hyb_b8_lr1e-3_m", "args": ["--arm", "hybrid", "--batch", "8", "--tokens", "2000000", "--lr", "1e-3", "--lr_mem", "0.03", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_tf_b8_lr1e-3", "args": ["--arm", "tf", "--batch", "8", "--tokens", "2000000", "--lr", "1e-3", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_hyb_b32_lr2e-3_m", "args": ["--arm", "hybrid", "--batch", "32", "--tokens", "2000000", "--lr", "2e-3", "--lr_mem", "0.03", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_tf_b8_lr4e-3", "args": ["--arm", "tf", "--batch", "8", "--tokens", "2000000", "--lr", "4e-3", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_hybS_b32_lr2e-3_m", "args": ["--arm", "hybrid", "--d", "64", "--layers", "2", "--batch", "32", "--tokens", "2000000", "--lr", "2e-3", "--lr_mem", "0.03", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_tf_b16_lr2e-3", "args": ["--arm", "tf", "--batch", "16", "--tokens", "2000000", "--lr", "2e-3", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p2_hyb_b8_lr2e-3_m", "args": ["--arm", "hybrid", "--batch", "8", "--tokens", "2000000", "--lr", "2e-3", "--lr_mem", "0.03", "--threads", "4", "--val_chars", "50000", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]}
+]

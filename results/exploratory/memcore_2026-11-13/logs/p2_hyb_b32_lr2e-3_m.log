@@ -1,0 +1,5 @@
+[p2_hyb_b32_lr2e-3_m] step 15/244 tok 0.12M train 1.8868 val 1.8565 t 35s
+[p2_hyb_b32_lr2e-3_m] step 30/244 tok 0.25M train 1.6799 val 1.6902 t 73s
+[p2_hyb_b32_lr2e-3_m] step 61/244 tok 0.50M train 1.5781 val 1.6556 t 129s
+[p2_hyb_b32_lr2e-3_m] step 122/244 tok 1.00M train 1.6062 val 1.6533 t 226s
+[p2_hyb_b32_lr2e-3_m] step 183/244 tok 1.50M train 1.6000 val 1.6360 t 342s
