@@ -9,7 +9,7 @@
 
 ## 0. THE ONE-PARAGRAPH PICTURE
 A 4-session honest-science campaign (recall-gate / char-LM / ablation / latency) is RUNNING on Colab as
-**foreground notebook cells** (idle-safe) on account `nazmiefearmutcu@gmail.com` (Colab Pro+). S2 (recall)
+**foreground notebook cells** (idle-safe) under the owner's Google account (Colab Pro+). S2 (recall)
 is on an **A100** and ~3–5 h from completing; S1 (char-LM) and S3 (ablation) are on **L4** GPUs (A100s were
 scarce at launch) and are **TOO SLOW to finish within Colab's ~24 h max** at L4 speed. The plan: when S2
 completes and frees its A100, **migrate S1 onto it** (lossless, crash-safe JSON resume) so the char-LM
@@ -23,7 +23,7 @@ exfiltrate each result JSON when its cell COMPLETES).
 ## 1. REGAIN CONTROL OF THE BROWSER (do this first in a new session)
 The campaign runs in Chrome via the **claude-in-chrome** extension. Tab IDs are session-specific and will
 NOT carry over. To reconnect:
-1. `list_connected_browsers` → if the owner's Chrome ("here!" = the `nazmiefearmutcu@gmail.com` account) is
+1. `list_connected_browsers` → if the owner's Chrome ("here!" = the owner's Google account) is
    listed, `select_browser` its deviceId; else `switch_browser` (broadcasts a Connect prompt; owner clicks
    Connect in the correct-account Chrome). MANDATORY: present the browser list via AskUserQuestion first.
 2. `tabs_context_mcp` to get the current tab IDs, then open/identify the three campaign notebooks by their

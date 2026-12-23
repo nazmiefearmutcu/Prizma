@@ -3,7 +3,7 @@
 **Read this fully before doing your task. You share NO conversation context; everything you need is here.**
 
 ## 0. The mission (from the project owner)
-Take the existing Prizma project (at `/Users/nazmi/Desktop/Projeler/proje/Prizma`) and push it to a
+Take the existing Prizma project (at `/Users/owner/Desktop/Projeler/proje/Prizma`) and push it to a
 **realistic point where it is a genuine alternative to the Transformer architecture**. The owner's
 explicit success floor: *"Prizma can stand in for the Transformer."* A rigorous committee loops,
 improving the method and the report, and **stops only when the committee agrees Prizma is a credible

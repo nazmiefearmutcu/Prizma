@@ -350,8 +350,8 @@ These are the highest-probability failure modes, each with its mitigation and it
 ---
 
 ### Files referenced
-- Brief: `/Users/nazmi/Desktop/Projeler/proje/Prizma/docs/TRANSFORMER_ALTERNATIVE_BRIEF.md`
-- Prizma writeup: `/Users/nazmi/Desktop/Projeler/proje/Prizma/docs/Prizma.md`
-- Numpy ancestor (no workspace dynamics / token mixing / position — NOT the perf substrate): `/Users/nazmi/Desktop/Projeler/proje/Prizma/src/prizma.py`
-- Existing harness (reuse): `/Users/nazmi/Desktop/Projeler/proje/Prizma/seq/common.py`, `seq/tasks.py`, `seq/transformer.py`
-- Build target (new): `/Users/nazmi/Desktop/Projeler/proje/Prizma/seq/prizma_seq.py` + per-bar driver scripts
+- Brief: `/Users/owner/Desktop/Projeler/proje/Prizma/docs/TRANSFORMER_ALTERNATIVE_BRIEF.md`
+- Prizma writeup: `/Users/owner/Desktop/Projeler/proje/Prizma/docs/Prizma.md`
+- Numpy ancestor (no workspace dynamics / token mixing / position — NOT the perf substrate): `/Users/owner/Desktop/Projeler/proje/Prizma/src/prizma.py`
+- Existing harness (reuse): `/Users/owner/Desktop/Projeler/proje/Prizma/seq/common.py`, `seq/tasks.py`, `seq/transformer.py`
+- Build target (new): `/Users/owner/Desktop/Projeler/proje/Prizma/seq/prizma_seq.py` + per-bar driver scripts

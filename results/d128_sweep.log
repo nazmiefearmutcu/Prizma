@@ -48,4 +48,4 @@ device=mps MixedMQAR(V=512,pairs=1-128,q=128,gap=0) eval@D=128 seq=384 protocol=
     step 40000  loss 0.1385  acc 0.3688  lr 1.00e-04
 >>> Prizma-none       best@D128=0.369 plateau@40000 (8712.1s, 131400p)
 
-saved -> /Users/nazmi/Desktop/Projeler/proje/Prizma/results/d128_sweep.json
+saved -> /Users/owner/Desktop/Projeler/proje/Prizma/results/d128_sweep.json

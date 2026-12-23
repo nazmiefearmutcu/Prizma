@@ -8,7 +8,7 @@
 ---
 
 ## 0. EXACTLY WHERE I STOPPED (your green light)
-All 4 campaign sessions are running across **3 A100 notebooks** on Colab account **`nazmiefearmutcu@gmail.com`**
+All 4 campaign sessions are running across **3 A100 notebooks** on Colab under the owner's Google account
 (Pro+, 596 compute units at launch, burn ≈ 6.8 units/hr each ⇒ ~20/hr total ⇒ >24h headroom). The
 **claude-in-chrome** browser is connected (the owner named it **"here!"**). Last health poll (VM clock
 ~22:36, 2026-06-07 — the VM clock runs a few hours behind real time) showed all three GPU-busy and alive,

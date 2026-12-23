@@ -42,7 +42,7 @@ Each leg is **longer than Colab's ~10h session limit**, so it MUST resume across
 ```
 PRIZMA_RESULTS=/content/drive/MyDrive/PrizmaCampaign/landscape_results python3 -u -m seq.landscape --charlm ...
 ```
-BUT `drive.mount()` opens an OAuth **account-chooser in a separate browser window that is OUTSIDE Chrome-MCP's tab group** — automation physically cannot click it (verified: `ValueError: mount failed`). **The user must mount Drive manually** (📁 Files pane → "Mount Drive" → pick the Colab account `nazmiefearmutcu@gmail.com` → Allow). THEN relaunch Drive-backed:
+BUT `drive.mount()` opens an OAuth **account-chooser in a separate browser window that is OUTSIDE Chrome-MCP's tab group** — automation physically cannot click it (verified: `ValueError: mount failed`). **The user must mount Drive manually** (📁 Files pane → "Mount Drive" → pick the owner's Google account → Allow). THEN relaunch Drive-backed:
 ```
 !mkdir -p /content/drive/MyDrive/PrizmaCampaign/landscape_results && cd /content/prizma \
  && cp -n results/gpu_landscape*.json /content/drive/MyDrive/PrizmaCampaign/landscape_results/ 2>/dev/null \

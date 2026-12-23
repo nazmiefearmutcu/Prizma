@@ -40,7 +40,7 @@
 ## 2. Environment & how to run
 - **Local (Mac):** use system Python `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13`
   (torch 2.12 + MPS). The project `.venv` LOST torch — do NOT use it. Always run with
-  `PYTHONPATH=/Users/nazmi/Desktop/Projeler/proje/Prizma`. Prizma is ~4–5× slower than the TF per step on MPS.
+  `PYTHONPATH=/Users/owner/Desktop/Projeler/proje/Prizma`. Prizma is ~4–5× slower than the TF per step on MPS.
 - **GPU (Colab):** owner has credits for hours of A100/L4. The benchmark targets CUDA via `gpu_bench.py`.
 - **Browser/Colab automation:** `chrome-devtools` and `playwright` MCPs both launch an *isolated*
   automation browser → **Google blocks login** ("browser may not be secure"). To drive Colab you need
@@ -118,7 +118,7 @@ self-tests, the FLOP ledger, then all phases; saves to `Drive/MyDrive/prizma_res
 prints a `===RESULTS_JSON===` block. Regenerate with `python3.13 build_notebook.py`.
 
 **To run on Colab:** owner opens it in their logged-in Chrome → File→Upload notebook →
-`/Users/nazmi/Desktop/Projeler/proje/Prizma/PRIZMA_D128_GPU.ipynb` → Runtime=A100/L4 → Run all → approve
+`/Users/owner/Desktop/Projeler/proje/Prizma/PRIZMA_D128_GPU.ipynb` → Runtime=A100/L4 → Run all → approve
 Drive mount. (If the session has the "Claude for Chrome" extension, the assistant can drive this directly.)
 
 ## 8. Read results back (assistant, autonomously)
@@ -152,4 +152,4 @@ ledger; disclose the O(1) state-constant growth (d_h·d_φ floats) but note it's
 TF's O(t) KV-cache; keep the step==forward<1e-6 O(1) guard green before reporting any accuracy; multi-seed
 + solve-rate; pre-register D* per new arm; verify BOTH sides of any contrast; never say "attention fails"
 (say "did not learn under recipe R at this scale"); quad2 novelty = framing not kernel; persist crash-safe
-checkpoints. Memory file: `~/.claude/projects/-Users-nazmi/memory/prizma-seq-transformer-alternative.md`.
+checkpoints. Memory file: `~/.claude/projects/-Users-owner/memory/prizma-seq-transformer-alternative.md`.

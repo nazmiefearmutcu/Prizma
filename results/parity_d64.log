@@ -21,4 +21,4 @@ device=mps MixedMQAR(V=256,pairs=1-64,q=128,gap=0) eval@D=64 seq=256 protocol=ge
     step 30000  loss 0.0104  acc 0.9310  lr 1.00e-04
 >>> Prizma-none   best@D64=0.931 plateau@30000 (5155.1s, 115016p) vs TF=1.000
 
-saved -> /Users/nazmi/Desktop/Projeler/proje/Prizma/results/parity_d64.json
+saved -> /Users/owner/Desktop/Projeler/proje/Prizma/results/parity_d64.json

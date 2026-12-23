@@ -43,4 +43,4 @@ E5  IMPOSSIBLE-REGIME CONTROL (rotating-checkerboard, ambiguous)
   Prizma final ACC = 0.570   backprop final ACC = 0.694
   => Prizma does NOT exceed the ceiling: honest boundary confirmed (OK)
 
-Saved -> /Users/nazmi/Desktop/Projeler/proje/Prizma/experiments/../results/results.json   (total 70.6s)
+Saved -> /Users/owner/Desktop/Projeler/proje/Prizma/experiments/../results/results.json   (total 70.6s)
