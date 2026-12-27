@@ -1,0 +1,7 @@
+[p2_hyb_b8_lr1e-3_m] step 61/976 tok 0.12M train 1.5671 val 1.6853 t 39s
+[p2_hyb_b8_lr1e-3_m] step 122/976 tok 0.25M train 1.5577 val 1.6539 t 81s
+[p2_hyb_b8_lr1e-3_m] step 244/976 tok 0.50M train 1.6126 val 1.6474 t 147s
+[p2_hyb_b8_lr1e-3_m] step 488/976 tok 1.00M train 1.5857 val 1.6421 t 304s
+[p2_hyb_b8_lr1e-3_m] step 732/976 tok 1.50M train 1.6562 val 1.6291 t 450s
+[p2_hyb_b8_lr1e-3_m] step 976/976 tok 2.00M train 1.6103 val 1.6271 t 615s
+[p2_hyb_b8_lr1e-3_m] DONE params 805160 tokens 2.00M train 615s (3250 tok/s) val 1.6220 test skipped

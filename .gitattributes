@@ -1,0 +1,12 @@
+# MemCore pre-registrations freeze files by the SHA-256 of their exact bytes (REGISTRATION.json).
+# Keep those bytes unchanged in git and on checkout: no line-ending conversion for these paths.
+memcore/** -text
+tests/test_memcore*.py -text
+tools/build_scale_notebook.py -text
+notebooks/** -text
+docs/preregistry/2026-11-13-*.md -text
+docs/preregistry/2026-11-14-*.md -text
+docs/preregistry/2026-11-29-*.md -text
+results/memcore_*/** -text
+results/exploratory/memcore_2026-11-13/** -text
+results/exploratory/energy_2026-11-14/** -text

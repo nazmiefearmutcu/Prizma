@@ -1,0 +1,12 @@
+{
+ "model": "memory",
+ "ckpt": "memory_only_s1.pt",
+ "arm": "memory",
+ "temperature": 0.8,
+ "seed": 20261114,
+ "n_prompts": 160,
+ "g_len": 320,
+ "seconds": 93.2168348999985,
+ "threads": 3,
+ "when": "2026-11-14T12:18:27"
+}

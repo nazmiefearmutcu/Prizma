@@ -1,0 +1,10 @@
+{
+ "ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\hybrid_128x4_8M_s1.pt",
+ "arm": "hybrid",
+ "split": "test",
+ "chars": 5000000,
+ "scored": 4999936,
+ "bpc": 1.6287442266981897,
+ "eval_seconds": 219.51238939999894,
+ "when": "2026-11-14T02:09:09"
+}

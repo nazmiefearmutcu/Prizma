@@ -1,0 +1,31 @@
+{
+ "id": "PR-2026-11-13-01",
+ "registered_at": "2026-11-13T22:55:13",
+ "git_head": "8df8b6b407455ec6acc8f151f2d989682a5d73b9",
+ "working_tree_uncommitted": [
+  " M docs/preregistry/INDEX.md",
+  "?? docs/MEMCORE.tr.md",
+  "?? docs/preregistry/2026-11-13-memcore-equal-compute.md",
+  "?? memcore/",
+  "?? results/exploratory/memcore_2026-11-13/",
+  "?? results/memcore_PR-2026-11-13-01/",
+  "?? tests/test_memcore.py",
+  "?? tests/test_memcore_exploratory.py"
+ ],
+ "note": "Commits are owner-gated in this session, so the freeze is evidenced by these hashes (protocol + executed code) taken before the first claim cell started.",
+ "sha256": {
+  "docs/preregistry/2026-11-13-memcore-equal-compute.md": "016ba2044f7217400d5441547f1352a38250a7f0331cb7e44e8eab458d508cf1",
+  "memcore/data.py": "5c8ab5694188b1d832bba8e9dc473435435eafedbd4e9905698903791b16852c",
+  "memcore/memory.py": "f3468a4df365ea7fafd79a7e0b0ff5d2bbf015f057a8a2ac41734a80451a9554",
+  "memcore/model.py": "bd68d245fad4708d03b0daaafd1fb12ecfcdc6a021c591bd9cdfaaf91a4b89d4",
+  "memcore/train.py": "7e2547dda38f80d08a0d8922f8d54f92c04b5bfe1897e7a910dcacc21ca0b81b",
+  "memcore/jobs.py": "fd79be0a86f49215b7248cad511768d7768ebbc354c1c13aed7dde21dbc7ff7c",
+  "memcore/make_ladder.py": "f42a57274f6171138bf95b45d1cdeb3fb4acea792cfc8d710b04c3f07f5e8893",
+  "memcore/verdict.py": "5bed7100ec8239745dc9bc843423ab864446b7054af41f02ceab2733000ef7bf",
+  "seq/transformer.py": "d2616fe57aad21060791253861fac3c2fde9a795eb0dc70fe4ca6a55aaa71fd6",
+  "seq/stats.py": "b3923702b82bf68dd30c7439b57e0cb0150cd3bba51d8dbb491d38c26ba62031",
+  "tests/test_memcore.py": "69e08484e8cd5677967dcfaab4681e5814c82ccb919044df4d72e45669052f29",
+  "results/memcore_PR-2026-11-13-01/jobs.json": "ee20c6a8f39fd5b3eb75ce3a7a2e6f23e763dfd2b35cd6a195f0b604138404a0",
+  "docs/preregistry/INDEX.md": "159332c7ac3667427aee5ba0967dec88f53efcd2c1a36795a79ab9906b7459c7"
+ }
+}

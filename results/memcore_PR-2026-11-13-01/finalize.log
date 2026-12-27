@@ -1,0 +1,23 @@
+23:13:45 finalize armed: 28 cells, deadline 03:15, hard stop 03:40
+23:33:00 finalize armed: 28 cells, deadline 06:00, hard stop 07:30
+23:41:03 finalize armed: 28 cells, deadline 08:00, hard stop 09:30
+01:55:46 all cells present
+01:55:46 OK   verdict (0s) :: missing cells: [] | unexpected/duplicate files: [] [] | ALL GATED BARS PASS: True | complete: True
+01:55:46 OK   tables (0s) ::  | ### Çevrimiçi (gradyansız) öğrenme | - `online_memory_only_s1_test1000000.json`: {"ckpt": "results\\memcore_PR-2026-11-13-01\\ckpt\\memory_only_s1.pt", "arm": "memory", "split": "test", "chars": 1000000, "update_every_chars": 2048, "static_bpc": 1.6782407353640665, "online_bpc": 1.6621055144886063, "gain_bpc": 0.016135220875460154, "online_eval_seconds": 57.18906499999866, "counting_seconds": 1.2012031999620376, "gradient_steps_used_for_adaptation": 0, "when": "2026-11-13T23:04:04"}
+01:55:48 OK   figure (2s) :: wrote results\memcore_PR-2026-11-13-01\frontier.png
+01:55:48 OK   register-verify (0s) ::   "docs/preregistry/INDEX.md" |  ] | }
+01:56:47 OK   bench-b8 (59s) ::  "eval_ratio_hybrid_over_tf": 1.2948503684034531, |  "when": "2026-11-14T01:56:46" | }
+01:57:47 OK   bench-b32 (60s) ::  "eval_ratio_hybrid_over_tf": 1.25707900132987, |  "when": "2026-11-14T01:57:46" | }
+01:58:06 OK   online-memory_only_s1 (19s) ::  ], |  "when": "2026-11-14T01:58:06" | }
+01:59:28 OK   online-hybrid_128x4_8M_s1 (82s) ::  ], |  "when": "2026-11-14T01:59:28" | }
+02:00:56 OK   online-hybrid_128x4_32M_s1 (88s) ::  ], |  "when": "2026-11-14T02:00:56" | }
+02:01:40 OK   samples (8)
+02:02:25 OK   fulltest-memory_only_s1 (45s) :: {"ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\memory_only_s1.pt", "arm": "memory", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.6665713166641636, "eval_seconds": 40.914962800001376, "when": "2026-11-14T02:02:24"}
+02:05:27 OK   fulltest-tf_128x4_8M_s1 (182s) :: {"ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\tf_128x4_8M_s1.pt", "arm": "tf", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.9784741035101288, "eval_seconds": 178.95187760000408, "when": "2026-11-14T02:05:26"}
+02:09:09 OK   fulltest-hybrid_128x4_8M_s1 (223s) :: {"ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\hybrid_128x4_8M_s1.pt", "arm": "hybrid", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.6287442266981897, "eval_seconds": 219.51238939999894, "when": "2026-11-14T02:09:09"}
+02:12:02 OK   fulltest-tf_128x4_32M_s1 (173s) :: {"ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\tf_128x4_32M_s1.pt", "arm": "tf", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.8087123910410536, "eval_seconds": 169.79612189999898, "when": "2026-11-14T02:12:02"}
+02:16:18 OK   fulltest-hybrid_128x4_32M_s1 (256s) :: {"ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\hybrid_128x4_32M_s1.pt", "arm": "hybrid", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.5950199145270842, "eval_seconds": 252.66433870000765, "when": "2026-11-14T02:16:17"}
+02:16:18 OK   verdict (0s) :: missing cells: [] | unexpected/duplicate files: [] [] | ALL GATED BARS PASS: True | complete: True
+02:16:18 OK   tables (0s) :: - `memory_only_s1_test5000000.json`: {"ckpt": "C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\memory_only_s1.pt", "arm": "memory", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.6665713166641636, "eval_seconds": 40.914962800001376, "when": "2026-11-14T02:02:24"} | - `tf_128x4_32M_s1_test5000000.json`: {"ckpt": "C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\tf_128x4_32M_s1.pt", "arm": "tf", "split": "test", "chars": 5000000, "scored": 4999936, "bpc": 1.8087123910410536, "eval_seconds": 169.79612189999898, "when": "2026-11-14T02:12
+02:16:21 OK   figure (2s) :: wrote results\memcore_PR-2026-11-13-01\frontier.png
+02:16:21 finalize done

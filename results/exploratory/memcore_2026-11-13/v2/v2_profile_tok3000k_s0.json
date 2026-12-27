@@ -1,0 +1,28 @@
+{
+ "lane": "EXPLORATORY",
+ "what": "MemCore v2 probe: word-aware count memory + attention-free mixer",
+ "kind": "profile",
+ "orders": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  101,
+  102
+ ],
+ "bits": 22,
+ "n_params": 1052,
+ "tokens": 2998272,
+ "val_bpc": 1.599676851059902,
+ "val_chars": 500000,
+ "fit_seconds": 150.3847347999981,
+ "memory_build_seconds": 87.58240549999755,
+ "word_rows_seconds": 2.1316779000044335,
+ "ram_mb": 1352.8418884277344,
+ "seed": 0,
+ "when": "2026-11-13T23:09:16"
+}

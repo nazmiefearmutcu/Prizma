@@ -1,0 +1,43 @@
+{
+ "id": "PR-2026-11-14-01",
+ "registered_at": "2026-11-14T12:16:34",
+ "git_head": "8df8b6b407455ec6acc8f151f2d989682a5d73b9",
+ "working_tree_uncommitted": [
+  " M RALPH.md",
+  " M README.md",
+  " M committee/campaign_2026-09-11/CONTRACT.md",
+  " M docs/preregistry/INDEX.md",
+  "?? docs/MEMCORE.tr.md",
+  "?? docs/preregistry/2026-11-13-memcore-equal-compute.md",
+  "?? docs/preregistry/2026-11-14-memcore-generation-quality.md",
+  "?? memcore/",
+  "?? results/exploratory/memcore_2026-11-13/",
+  "?? results/memcore_PR-2026-11-13-01/",
+  "?? tests/test_memcore.py",
+  "?? tests/test_memcore_exploratory.py",
+  "?? tests/test_memcore_gen.py",
+  "?? tests/test_memcore_verdict.py"
+ ],
+ "note": "Commits are owner-gated in this session, so the freeze is evidenced by these hashes (protocol + executed code) taken before the first claim cell started.",
+ "sha256": {
+  "docs/preregistry/2026-11-14-memcore-generation-quality.md": "c63c17ecffca8f2cff46f53278b28a7810fd5e1518b709b73bf3913d823872d4",
+  "memcore/gen_eval.py": "fb9a88c6e53bf2af71bef03bc3385135c36ce2a6cfd32221fefba2497f8b9e0e",
+  "memcore/gen_verdict.py": "5bbdee74cfdb6915aedadf0108e5f0e758ae988619f82e60a30b71bcb85c2ca8",
+  "memcore/judge_workflow.js": "7497ffbab05a0306b32b2fddaa9832332a0bd4b17da5bb5a056fab798a4d9143",
+  "memcore/evalckpt.py": "0370e0dd4b5fda37978895211a4360cd680ee8135202815cc8261b9e2f73dd01",
+  "memcore/memory.py": "f3468a4df365ea7fafd79a7e0b0ff5d2bbf015f057a8a2ac41734a80451a9554",
+  "memcore/model.py": "bd68d245fad4708d03b0daaafd1fb12ecfcdc6a021c591bd9cdfaaf91a4b89d4",
+  "memcore/data.py": "5c8ab5694188b1d832bba8e9dc473435435eafedbd4e9905698903791b16852c",
+  "memcore/train.py": "7e2547dda38f80d08a0d8922f8d54f92c04b5bfe1897e7a910dcacc21ca0b81b",
+  "seq/stats.py": "b3923702b82bf68dd30c7439b57e0cb0150cd3bba51d8dbb491d38c26ba62031",
+  "seq/transformer.py": "d2616fe57aad21060791253861fac3c2fde9a795eb0dc70fe4ca6a55aaa71fd6",
+  "tests/test_memcore_gen.py": "8756696984bd78e31075cdc8dae9809d3742678d3390363cba047f33af09e030",
+  "results/memcore_PR-2026-11-13-01/ckpt/tf_128x4_2M_s1.pt": "b1ca8661fb7f0d707b39bfc09908fadeec05362c71555ac52f61ddc1d0edf0b2",
+  "results/memcore_PR-2026-11-13-01/ckpt/tf_128x4_8M_s1.pt": "d8e817929625982298ad039985b4dda8ba49a9c1189b77cdfa8256d7d49f4732",
+  "results/memcore_PR-2026-11-13-01/ckpt/tf_128x4_32M_s1.pt": "b09c90dd1c030768dcf07afa93715a18476a929c55dcb4a6a0be13d363e859ed",
+  "results/memcore_PR-2026-11-13-01/ckpt/memory_only_s1.pt": "9a2c8d106ed1d7eda950558d3c7c656fc0d480abf4fd05287dea059cd303339c",
+  "results/memcore_PR-2026-11-13-01/ckpt/hybrid_128x4_2M_s1.pt": "d4d7491e11d626d4c8bad58b2e382d6daf95bb4da9b95d1abe4825c219999588",
+  "results/memcore_PR-2026-11-13-01/ckpt/hybrid_128x4_8M_s1.pt": "404a4b523d31b771974da41398553f2009d94dee3ef7089f709381d21c0919d0",
+  "results/memcore_PR-2026-11-13-01/ckpt/hybrid_128x4_32M_s1.pt": "8e2e3b12cb84fa3e14263d4b4f04dffde4749c4ea4d44c086045cdc24058e71b"
+ }
+}

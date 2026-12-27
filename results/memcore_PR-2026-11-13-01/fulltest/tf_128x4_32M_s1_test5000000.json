@@ -1,0 +1,10 @@
+{
+ "ckpt": "C:\\Users\\Kullan\u0131c\u0131\\Prizma\\results\\memcore_PR-2026-11-13-01\\ckpt\\tf_128x4_32M_s1.pt",
+ "arm": "tf",
+ "split": "test",
+ "chars": 5000000,
+ "scored": 4999936,
+ "bpc": 1.8087123910410536,
+ "eval_seconds": 169.79612189999898,
+ "when": "2026-11-14T02:12:02"
+}

@@ -1,0 +1,43 @@
+﻿thr 4 tf_128x4      r0: +13.3 W, 8.83 steps/s, ours 3.89 CPUs, background 4.15 -> 4.90 CPUs (idle after 3.99)
+thr 4 hybrid_128x4  r0: +11.7 W, 7.39 steps/s, ours 3.94 CPUs, background 4.15 -> 4.57 CPUs (idle after 4.19)
+thr 4 hybrid_128x4  r1: +11.4 W, 7.31 steps/s, ours 3.88 CPUs, background 4.27 -> 4.84 CPUs (idle after 4.34)
+thr 4 tf_128x4      r1: +14.4 W, 8.53 steps/s, ours 3.90 CPUs, background 4.17 -> 5.10 CPUs (idle after 4.10)
+thr 4 tf_128x4      r2: +12.5 W, 8.68 steps/s, ours 3.91 CPUs, background 4.64 -> 4.93 CPUs (idle after 5.26)
+thr 4 hybrid_128x4  r2: +13.3 W, 7.23 steps/s, ours 3.92 CPUs, background 3.94 -> 4.40 CPUs (idle after 4.10)
+thr 8 tf_128x4      r0: +7.0 W, 9.10 steps/s, ours 7.54 CPUs, background 3.98 -> 4.80 CPUs (idle after 3.88)
+thr 8 hybrid_128x4  r0: +9.1 W, 6.60 steps/s, ours 7.53 CPUs, background 4.40 -> 4.72 CPUs (idle after 3.98)
+thr 8 hybrid_128x4  r1: +10.7 W, 5.94 steps/s, ours 7.09 CPUs, background 4.36 -> 5.63 CPUs (idle after 4.58)
+thr 8 tf_128x4      r1: +7.8 W, 8.89 steps/s, ours 7.42 CPUs, background 4.04 -> 4.87 CPUs (idle after 3.58)
+thr 8 tf_128x4      r2: +8.9 W, 9.81 steps/s, ours 7.63 CPUs, background 3.56 -> 4.40 CPUs (idle after 3.62)
+thr 8 hybrid_128x4  r2: +10.3 W, 7.91 steps/s, ours 7.69 CPUs, background 3.45 -> 4.21 CPUs (idle after 3.18)
+{
+ "tf_128x4@4": {
+  "inc_pkg_W": 13.269811195325182,
+  "J_per_step_inc": 1.5026934496623148,
+  "background_cpus_idle": 4.17479466881438,
+  "background_cpus_work": 4.933011634881057,
+  "background_cpus_drop": -0.7476045698911813
+ },
+ "tf_128x4@8": {
+  "inc_pkg_W": 7.780411242848984,
+  "J_per_step_inc": 0.875106854059917,
+  "background_cpus_idle": 3.976242244762161,
+  "background_cpus_work": 4.795875117481776,
+  "background_cpus_drop": -0.8296953500073538
+ },
+ "hybrid_128x4@4": {
+  "inc_pkg_W": 11.711966761289546,
+  "J_per_step_inc": 1.5855470677648467,
+  "background_cpus_idle": 4.149436688995991,
+  "background_cpus_work": 4.568921153679636,
+  "background_cpus_drop": -0.4549780845227396
+ },
+ "hybrid_128x4@8": {
+  "inc_pkg_W": 10.306290307822124,
+  "J_per_step_inc": 1.3782673413889661,
+  "background_cpus_idle": 4.361458317432492,
+  "background_cpus_work": 4.722588981329735,
+  "background_cpus_drop": -0.7665229784211753
+ }
+}
+wrote C:\Users\Kullanıcı\Prizma\results\exploratory\energy_2026-11-14\displacement.json

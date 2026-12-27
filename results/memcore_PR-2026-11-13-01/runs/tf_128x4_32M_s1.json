@@ -1,0 +1,120 @@
+{
+ "name": "tf_128x4_32M_s1",
+ "arm": "tf",
+ "seed": 1,
+ "config": {
+  "arm": "tf",
+  "name": "tf_128x4_32M_s1",
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "T": 256,
+  "batch": 8,
+  "tokens": 32000000,
+  "lr": 0.002,
+  "lr_mem": null,
+  "save_ckpt": true,
+  "emb_orders": "",
+  "emb_bits": 16,
+  "emb_lr": null,
+  "wd": 0.1,
+  "clip": 1.0,
+  "warmup": 100,
+  "seed": 1,
+  "threads": 4,
+  "orders": "1-8",
+  "bits": 22,
+  "count_dtype": "uint16",
+  "val_chars": 50000,
+  "final_val_chars": 200000,
+  "test_chars": 1000000,
+  "out_dir": "results/memcore_PR-2026-11-13-01/runs",
+  "no_save": false,
+  "quiet": false
+ },
+ "n_params": 795136,
+ "n_steps": 15625,
+ "tokens": 32000000,
+ "orders": [],
+ "flops": {
+  "core_fwd": 1850112.0,
+  "mem_extra_fwd": 0.0,
+  "total_fwd": 1850112.0,
+  "train_est": 5550336.0,
+  "mem_reads": 0
+ },
+ "memory": null,
+ "curve": [
+  {
+   "step": 977,
+   "tokens": 2000896,
+   "train_s": 367.61,
+   "cpu_s": 921.27,
+   "train_loss_bpc": 2.3665897969249414,
+   "val_bpc": 2.3892410123667096
+  },
+  {
+   "step": 1953,
+   "tokens": 3999744,
+   "train_s": 732.19,
+   "cpu_s": 1821.92,
+   "train_loss_bpc": 2.2480717367011556,
+   "val_bpc": 2.224199541829429
+  },
+  {
+   "step": 3906,
+   "tokens": 7999488,
+   "train_s": 1471.14,
+   "cpu_s": 3605.48,
+   "train_loss_bpc": 2.0976981899713065,
+   "val_bpc": 2.1018554094890214
+  },
+  {
+   "step": 7812,
+   "tokens": 15998976,
+   "train_s": 3094.53,
+   "cpu_s": 7209.25,
+   "train_loss_bpc": 2.0374279018723405,
+   "val_bpc": 1.9908609924046872
+  },
+  {
+   "step": 11719,
+   "tokens": 24000512,
+   "train_s": 4247.11,
+   "cpu_s": 10607.89,
+   "train_loss_bpc": 1.700101818400631,
+   "val_bpc": 1.912190302201422
+  },
+  {
+   "step": 15625,
+   "tokens": 32000000,
+   "train_s": 5022.58,
+   "cpu_s": 13450.34,
+   "train_loss_bpc": 1.6300070213711269,
+   "val_bpc": 1.853230407185632
+  }
+ ],
+ "torch": "2.14.0+cpu",
+ "threads": 4,
+ "started": "2026-11-14T00:17:43",
+ "train_seconds": 5022.578809900602,
+ "cpu_seconds": 13450.34375,
+ "mem_lookup_seconds": 0.0,
+ "tok_per_s": 6371.2290461069515,
+ "val_bpc": 1.7672963105057184,
+ "test_bpc": 1.8241967314864684,
+ "val_chars": 200000,
+ "test_chars": 1000000,
+ "val_scored": 199936,
+ "test_scored": 999936,
+ "val_range": [
+  90000000,
+  90199936
+ ],
+ "test_range": [
+  95000000,
+  95999936
+ ],
+ "finished": "2026-11-14T01:42:59",
+ "ckpt": "results\\memcore_PR-2026-11-13-01\\ckpt\\tf_128x4_32M_s1.pt"
+}

@@ -1,0 +1,388 @@
+.............................................                            [100%]
+=============================== warnings summary ===============================
+tests/test_memcore_gpu.py::test_hybrid_run_tracks_registered_trainer[small]
+  /content/prizma/memcore/train_gpu.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+    self.rows = [torch.from_numpy(np.ascontiguousarray(rows[k])).to(self.device) for k in self.orders]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+___________________ test_tune_edge_rule_runs_one_extra_point ___________________
+----------------------------- Captured stdout call -----------------------------
+edge rule: running ['tune_L_tf_lr0.000125', 'tune_L_hybrid_lr0.008']
+tuning choice: {"tf": 0.000125, "hybrid": 0.004}
+__________________________ test_verdict_partial_fail ___________________________
+----------------------------- Captured stdout call -----------------------------
+{
+ "claim_status": "FAIL (holds through S2 only)",
+ "gate_pass": true,
+ "bars": [
+  {
+   "bar": "S1",
+   "tf_minus_memcore": 0.16000000000000014,
+   "ci95": [
+    0.15773304206447286,
+    0.16226695793552742
+   ],
+   "p_holm": 6.1024561317222545e-09,
+   "reading": "pass"
+  },
+  {
+   "bar": "S2",
+   "tf_minus_memcore": 0.010000000000000009,
+   "ci95": [
+    0.007733042064472739,
+    0.012266957935527279
+   ],
+   "p_holm": 0.0002552167494418162,
+   "reading": "pass"
+  },
+  {
+   "bar": "S3",
+   "tf_minus_memcore": -0.050000000000000044,
+   "ci95": [
+    -0.05226695793552731,
+    -0.04773304206447278
+   ],
+   "p_holm": 0.9999997870453956,
+   "reading": "reversed"
+  }
+ ],
+ "gaps": {
+  "S/2M": 0.6354999999999997,
+  "S/8M": 0.3381000000000003,
+  "L/2M": 0.4600000000000002,
+  "L/8M": 0.22999999999999998,
+  "L/32M": 0.08000000000000007,
+  "L/128M": 0.009999999999999787
+ },
+ "multiplier": {
+  "S/2M": 4.0,
+  "S/8M": 1.0,
+  "S/32M": null,
+  "L/2M": 10.962807877761007,
+  "L/8M": 4.450125904385946,
+  "L/32M": 2.3469209200092513,
+  "L/128M": 1.0
+ },
+ "unexpected": []
+}
+____________________ test_verdict_gate_failure_blocks_claim ____________________
+----------------------------- Captured stdout call -----------------------------
+{
+ "claim_status": "NOT-ESTABLISHED (GPU replication gate failed)",
+ "gate_pass": false,
+ "bars": [
+  {
+   "bar": "S1",
+   "tf_minus_memcore": 0.5,
+   "ci95": [
+    0.4977330420644727,
+    0.5022669579355272
+   ],
+   "p_holm": 6.39988622381228e-11,
+   "reading": "pass"
+  },
+  {
+   "bar": "S2",
+   "tf_minus_memcore": 0.5,
+   "ci95": [
+    0.4977330420644727,
+    0.5022669579355272
+   ],
+   "p_holm": 6.39988622381228e-11,
+   "reading": "pass"
+  },
+  {
+   "bar": "S3",
+   "tf_minus_memcore": 0.5,
+   "ci95": [
+    0.4977330420644727,
+    0.5022669579355272
+   ],
+   "p_holm": 6.39988622381228e-11,
+   "reading": "pass"
+  }
+ ],
+ "gaps": {
+  "S/2M": 0.6354999999999997,
+  "S/8M": 0.3172666666666668,
+  "L/2M": 0.5,
+  "L/8M": 0.5,
+  "L/32M": 0.5,
+  "L/128M": 0.5
+ },
+ "multiplier": {
+  "S/2M": 4.0,
+  "S/8M": 1.0,
+  "S/32M": null,
+  "L/2M": 64.0,
+  "L/8M": 16.0,
+  "L/32M": 4.0,
+  "L/128M": 1.0
+ },
+ "unexpected": []
+}
+___________ test_missing_gate_cell_is_incomplete_not_a_gate_failure ____________
+----------------------------- Captured stdout call -----------------------------
+{
+ "claim_status": "INCOMPLETE",
+ "gate_pass": false,
+ "bars": [
+  {
+   "bar": "S1",
+   "tf_minus_memcore": 0.16000000000000014,
+   "ci95": [
+    0.15773304206447286,
+    0.16226695793552742
+   ],
+   "p_holm": 6.1024561317222545e-09,
+   "reading": "pass"
+  },
+  {
+   "bar": "S2",
+   "tf_minus_memcore": 0.010000000000000009,
+   "ci95": [
+    0.007733042064472739,
+    0.012266957935527279
+   ],
+   "p_holm": 0.0002552167494418162,
+   "reading": "pass"
+  },
+  {
+   "bar": "S3",
+   "tf_minus_memcore": -0.050000000000000044,
+   "ci95": [
+    -0.05226695793552731,
+    -0.04773304206447278
+   ],
+   "p_holm": 0.9999997870453956,
+   "reading": "reversed"
+  }
+ ],
+ "gaps": {
+  "S/8M": 0.3381000000000003,
+  "L/2M": 0.4600000000000002,
+  "L/8M": 0.22999999999999998,
+  "L/32M": 0.08000000000000007,
+  "L/128M": 0.009999999999999787
+ },
+ "multiplier": {
+  "S/2M": null,
+  "S/8M": null,
+  "S/32M": null,
+  "L/2M": 10.962807877761007,
+  "L/8M": 4.450125904385946,
+  "L/32M": 2.3469209200092513,
+  "L/128M": 1.0
+ },
+ "unexpected": []
+}
+___________________ test_stray_files_are_ignored_and_listed ____________________
+----------------------------- Captured stdout call -----------------------------
+{
+ "claim_status": "FAIL (holds through S2 only)",
+ "gate_pass": true,
+ "bars": [
+  {
+   "bar": "S1",
+   "tf_minus_memcore": 0.16000000000000014,
+   "ci95": [
+    0.15773304206447286,
+    0.16226695793552742
+   ],
+   "p_holm": 6.1024561317222545e-09,
+   "reading": "pass"
+  },
+  {
+   "bar": "S2",
+   "tf_minus_memcore": 0.010000000000000009,
+   "ci95": [
+    0.007733042064472739,
+    0.012266957935527279
+   ],
+   "p_holm": 0.0002552167494418162,
+   "reading": "pass"
+  },
+  {
+   "bar": "S3",
+   "tf_minus_memcore": -0.050000000000000044,
+   "ci95": [
+    -0.05226695793552731,
+    -0.04773304206447278
+   ],
+   "p_holm": 0.9999997870453956,
+   "reading": "reversed"
+  }
+ ],
+ "gaps": {
+  "S/2M": 0.6354999999999997,
+  "S/8M": 0.3381000000000003,
+  "L/2M": 0.4600000000000002,
+  "L/8M": 0.22999999999999998,
+  "L/32M": 0.08000000000000007,
+  "L/128M": 0.009999999999999787
+ },
+ "multiplier": {
+  "S/2M": 4.0,
+  "S/8M": 1.0,
+  "S/32M": null,
+  "L/2M": 10.962807877761007,
+  "L/8M": 4.450125904385946,
+  "L/32M": 2.3469209200092513,
+  "L/128M": 1.0
+ },
+ "unexpected": [
+  "L_tf_8M_s0.json",
+  "L_tf_8M_s1.r1.json"
+ ]
+}
+_____________________ test_smoke_manifest_is_never_scored ______________________
+----------------------------- Captured stdout call -----------------------------
+{
+ "claim_status": "SMOKE (not a result)",
+ "gate_pass": true,
+ "bars": [
+  {
+   "bar": "S1",
+   "tf_minus_memcore": 0.16000000000000014,
+   "ci95": [
+    0.15773304206447286,
+    0.16226695793552742
+   ],
+   "p_holm": 6.1024561317222545e-09,
+   "reading": "pass"
+  },
+  {
+   "bar": "S2",
+   "tf_minus_memcore": 0.010000000000000009,
+   "ci95": [
+    0.007733042064472739,
+    0.012266957935527279
+   ],
+   "p_holm": 0.0002552167494418162,
+   "reading": "pass"
+  },
+  {
+   "bar": "S3",
+   "tf_minus_memcore": -0.050000000000000044,
+   "ci95": [
+    -0.05226695793552731,
+    -0.04773304206447278
+   ],
+   "p_holm": 0.9999997870453956,
+   "reading": "reversed"
+  }
+ ],
+ "gaps": {
+  "S/2M": 0.6354999999999997,
+  "S/8M": 0.3381000000000003,
+  "L/2M": 0.4600000000000002,
+  "L/8M": 0.22999999999999998,
+  "L/32M": 0.08000000000000007,
+  "L/128M": 0.009999999999999787
+ },
+ "multiplier": {
+  "S/2M": 4.0,
+  "S/8M": 1.0,
+  "S/32M": null,
+  "L/2M": 10.962807877761007,
+  "L/8M": 4.450125904385946,
+  "L/32M": 2.3469209200092513,
+  "L/128M": 1.0
+ },
+ "unexpected": []
+}
+___________________________ test_verdict_incomplete ____________________________
+----------------------------- Captured stdout call -----------------------------
+{
+ "claim_status": "INCOMPLETE",
+ "gate_pass": true,
+ "bars": [
+  {
+   "bar": "S1",
+   "tf_minus_memcore": 0.19999999999999973,
+   "ci95": [
+    0.19773304206447245,
+    0.20226695793552701
+   ],
+   "p_holm": 8.332407488415811e-10,
+   "reading": "pass"
+  },
+  {
+   "bar": "S2",
+   "tf_minus_memcore": null,
+   "ci95": null,
+   "p_holm": null,
+   "reading": null
+  },
+  {
+   "bar": "S3",
+   "tf_minus_memcore": null,
+   "ci95": null,
+   "p_holm": null,
+   "reading": null
+  }
+ ],
+ "gaps": {
+  "S/2M": 0.6354999999999997,
+  "S/8M": 0.3381000000000003
+ },
+ "multiplier": {
+  "S/2M": 4.0,
+  "S/8M": 1.0,
+  "S/32M": null,
+  "L/2M": null,
+  "L/8M": null,
+  "L/32M": null,
+  "L/128M": null
+ },
+ "unexpected": []
+}
+=========================== short test summary info ============================
+PASSED tests/test_memcore.py::test_stream_rows_equal_gather_rows
+PASSED tests/test_memcore.py::test_counts_match_bruteforce
+PASSED tests/test_memcore.py::test_leave_one_out_equals_rebuild_without_the_event
+PASSED tests/test_memcore.py::test_online_small_updates_equal_one_batch_build
+PASSED tests/test_memcore.py::test_loo_mask_subtracts_only_where_asked
+PASSED tests/test_memcore.py::test_memory_tracks_ranges_and_refuses_heldout_overlap
+PASSED tests/test_memcore.py::test_save_load_roundtrip
+PASSED tests/test_memcore.py::test_saturation_is_clamped_not_wrapped
+PASSED tests/test_memcore.py::test_smoother_is_normalised_and_finite
+PASSED tests/test_memcore.py::test_baseline_arm_is_exactly_the_repo_transformer
+PASSED tests/test_memcore.py::test_heldout_logits_are_causal[hybrid]
+PASSED tests/test_memcore.py::test_heldout_logits_are_causal[memory]
+PASSED tests/test_memcore.py::test_context_embeddings_start_as_identity_and_stay_causal
+PASSED tests/test_memcore.py::test_hybrid_starts_at_the_memory_prediction
+PASSED tests/test_memcore.py::test_eval_windows_tile_the_range_exactly
+PASSED tests/test_memcore_fastport.py::test_same_parameters_and_state_dict_keys
+PASSED tests/test_memcore_fastport.py::test_forward_outputs_match[0]
+PASSED tests/test_memcore_fastport.py::test_forward_outputs_match[1]
+PASSED tests/test_memcore_fastport.py::test_forward_outputs_match[2]
+PASSED tests/test_memcore_fastport.py::test_gradients_match[0]
+PASSED tests/test_memcore_fastport.py::test_gradients_match[1]
+PASSED tests/test_memcore_fastport.py::test_full_model_logits_and_grads_match[hybrid]
+PASSED tests/test_memcore_fastport.py::test_full_model_logits_and_grads_match[memory]
+PASSED tests/test_memcore_fastport.py::test_real_memory_counts_match
+PASSED tests/test_memcore_fastport.py::test_handwritten_backward_passes_gradcheck_in_float64
+PASSED tests/test_memcore_fastport.py::test_non_integer_counts_follow_the_registered_rule
+PASSED tests/test_memcore_fastport.py::test_install_and_uninstall_restore_the_registered_class
+PASSED tests/test_memcore_scale.py::test_cell_lists
+PASSED tests/test_memcore_scale.py::test_choose_lr_ties_and_edges
+PASSED tests/test_memcore_scale.py::test_tune_edge_rule_runs_one_extra_point
+PASSED tests/test_memcore_scale.py::test_smoke_never_touches_test_split
+PASSED tests/test_memcore_scale.py::test_verdict_partial_fail
+PASSED tests/test_memcore_scale.py::test_verdict_gate_failure_blocks_claim
+PASSED tests/test_memcore_scale.py::test_missing_gate_cell_is_incomplete_not_a_gate_failure
+PASSED tests/test_memcore_scale.py::test_stray_files_are_ignored_and_listed
+PASSED tests/test_memcore_scale.py::test_smoke_manifest_is_never_scored
+PASSED tests/test_memcore_scale.py::test_verdict_incomplete
+PASSED tests/test_memcore_gpu.py::test_build_rows_equal_gather_rows
+PASSED tests/test_memcore_gpu.py::test_fused_port_gradients_on_device
+PASSED tests/test_memcore_gpu.py::test_device_counts_equal_countmemory[False]
+PASSED tests/test_memcore_gpu.py::test_device_counts_equal_countmemory[True]
+PASSED tests/test_memcore_gpu.py::test_tf_run_reproduces_registered_trainer[small]
+PASSED tests/test_memcore_gpu.py::test_tf_run_reproduces_registered_trainer[large]
+PASSED tests/test_memcore_gpu.py::test_hybrid_run_tracks_registered_trainer[small]
+PASSED tests/test_memcore_gpu.py::test_hybrid_run_tracks_registered_trainer[large]
+45 passed, 1 warning in 43.46s
+# exit 0

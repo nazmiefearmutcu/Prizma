@@ -1,0 +1,511 @@
+{
+  "summary": "Son rapor denetimi: esik disi hucreler, zamanlama, cevrimici ogrenme, tam test, ornekler ve kesif satirlari kaynak JSONlarla eslesiyor mu; asiri iddia kaldi mi",
+  "agentCount": 9,
+  "logs": [
+    "23 bulgu; 6 dogrulanacak; 17 dogrulanmadan birakildi"
+  ],
+  "result": {
+    "checked_ok": [
+      {
+        "lens": "numbers-6.1-6.2",
+        "ok": [
+          "6.1 main table means, SDs and seed values for TF 2M/8M, memory-only, MemCore 0,5M/2M/8M, and TF lr 4e-3 match the run JSONs and verdict.json",
+          "6.1 gate table (B1, B2, B3 deltas, CIs, p-values) matches verdict.json",
+          "6.1 out-of-threshold table: TF 32M 1,8242; MemCore 32M 1,6079; MemCore-S 8M 1,6431 +/- 0,0017 with 104360 params; TF+EMB 1,9338/1,7914; MemCore+EMB 1,6608/1,6340 all match",
+          "6.1 gaps 0,635 / 0,338 / 0,216; TF 0,314 -> 0,152; 0,169 and 0,148; core contributions 0,002 / 0,024 / 0,040 / 0,070; 2,290 -> 1,934; 1,977 -> 1,791; 0,11 and 0,11 gaps; 7,7x params (total 805160/104360); 88% retained (0,0352/0,0399) all match",
+          "6.1 MemCore+EMB 2M 0,006 worse (vs 3-seed mean) matches",
+          "6.1 robustness table first-1M values match runs; full-test values match fulltest JSONs at shown precision",
+          "6.2 benchmark table (101,4 / 131,0 ms; 20.195 / 15.639 chars/s; 61.978 / 47.865 chars/s; 1,29x; 4,6 ms; 3,5%) matches bench_d128L4_b8_thr8.json",
+          "6.2 derived times 82, 178, 99, 396, 561, 2.096 (and 1.584 within 1 s) match steps x median step time plus 49,7 s",
+          "6.2 statements 0,30 BPC, ~4,8x, 0,15 BPC, ~19x, 2,2x match",
+          "README Reported-only paragraph: 1.824, 1.608, 1.643 +/- 0.002 (n=3), 1.934/1.791, 1.661/1.634, 1.29x, 131 vs 101 ms, 3.5% all match"
+        ]
+      },
+      {
+        "lens": "numbers-6.3-7-8",
+        "ok": [
+          "6.3 parameter counts all match their sources: 795136 (795 bin), 848 (mixer_profile), 6896 (mixer_ctx), 26579 (mixer_bias), 40 (memory-only), 1052 (v2_profile), 8612 (v2_ctx), 805160 (hybrid 805 bin), 805938 (v2core, 806 bin).",
+          "6.3 validation BPC values all match their sources at the precision shown: 2,2795; 2,2789; 2,5115 (best of the B=32 pilots: lr 4e-3 2.5115 vs lr 2e-3 2.5468 vs lr 1e-3 2.7195); 1,9120; 1,6500; 1,6312; 1,6301 (both ctx and bias rows); 1,6275; 1,5997; 1,5982; 1,6220; 1,6229; 1,8842; 1,6194; 1,5860.",
+          "6.3 derived notes check out: −0,37 (2.2795−1.9120=0.3675); −0,028 (1.9120−1.8842); −0,042 (1.6275−1.5860=0.0416); +432 MiB and 921→1.353 MiB (ram_mb 1352.84 vs ram_bytes 965572704 ≈ 920.9 MiB); kelime kovaları 34 s (word_rows_seconds 33.7); v2 probe 88 s + 150 s + 34 s ≈ 4.5 min.",
+          "6.4 numbers check out: 0,028 (1.6500−1.6220); 0,019 (1.6500−1.6312=0.0189); about two-thirds (0.019/0.028); 0,023 (1.650036−1.627521=0.022515); 1,600 (1.5997); 2,28→1,91 (2.2795, 1.9120); 1,6220→1,6229.",
+          "6.4 item 1 and section 10 values check out: 1,628 (1.627521); 1,586 (1.585964).",
+          "Section 7 table: all three rows match the online JSONs. Memory-only: static 1.6782, online 1.6621, gain 0.0161, counting 0.65 s (0.6465), 999,936 events, 489 updates. MemCore 8M: 1.6415, 1.6262, 0.0153, 0.72 s (0.7174). MemCore 32M: 1.6079, 1.5934, 0.0144, 0.78 s (0.7818).",
+          "Section 7 claim that the first measurement took 1,2 s is correct: online_memory_only_s1_test1000000.json has counting_seconds 1.2012 and the same BPC values, and it has no events_counted_online field, which matches the report's explanation.",
+          "Section 8: all four quoted excerpts are exact prefixes of the matching lines in samples.md (tf_128x4_2M_s1, hybrid_128x4_2M_s1, tf_128x4_32M_s1, hybrid_128x4_32M_s1, prompt 'the history of ').",
+          "Section 8 non-words: wrottel, follectrad and euchyor are not English words. colleged is not a standard dictionary word either, but it is borderline. The MemCore excerpts quoted (2M and 32M) contain only real English words (for example eucharistic, revelation, presidents)."
+        ]
+      },
+      {
+        "lens": "final-overclaim",
+        "ok": [
+          "All 28 cells are present and match jobs.json; integrity fields are clean (verdict.json: missing_cells [], duplicate_cells [], unexpected_or_duplicate_files []).",
+          "Section 6.1 mean and SD values, and seed-level values, match verdict.json for every arm (TF 2M 2,2903/0,0167; TF 8M 1,9766/0,0134; memory 1,6783/0,0004; hybrid 0,5M 1,6765/0,0008; hybrid 2M 1,6548/0,0034; hybrid 8M 1,6385/0,0026; TF lr4e-3 1,9900).",
+          "Gated bars in section 6.1 match verdict.json: B1 2M 0,6354 CI [0,596; 0,675] Holm p 0,0003; B1 8M 0,3381 CI [0,306; 0,370] Holm p 0,0012; B2 0,3217 CI [0,291; 0,353] p 0,00014; B3 0,0399 CI [0,034; 0,046] p 0,0025. README matches.",
+          "Descriptive extensions are labelled as descriptive in section 6.1 (16x, 64x). Section 6.1 notes the registered 32M cells are single seed, but see the bullet findings above.",
+          "Section 6.1 full-test values match fulltest/*.json (1,6666; 1,9785; 1,6287; 1,8087; 1,5950), and the range 0,011–0,016 is correct. The section labels the full-test analysis as outside the registration.",
+          "Section 7 online values match online/*.json (static, online, gain, counting seconds, 489 updates, 999.936 events). The section labels it as outside the registration (ön-kayıtlı değildir), and the memory-only r1 file is cited correctly.",
+          "Section 6.2 arithmetic checks out: 2048 tokens per step; 0,5M → 82 s; 2M → 178 s (MemCore) and 99 s (TF); 8M → 561 s and 396 s; 32M → 2096 s and 1584 s; ratios 4,8x, 19x, 2,2x are correctly derived; each time figure includes the 49,7 s build, is labelled 'hesapla türetilmiştir', and is called a lower bound.",
+          "Section 6.2 step-time table (101,4 / 131,0 ms; 1,29x; 20.195 vs 15.639 chars/s; 61.978 vs 47.865 chars/s) matches bench/bench_d128L4_b8_thr8.json.",
+          "Section 1 final sentences state plainly that 'Bugünkü büyük modelleri az donanımla geçmek' is not shown. Section 9 and section 10 item 2 say the same. README 'nothing is claimed about large models' is consistent.",
+          "Section 8 quoted sample text matches samples.md character for character for the four excerpts shown.",
+          "921 MiB is consistent: verdict.json memory_ram_mb 920.84 is MiB, since ram_bytes 965572704 / 2^20 = 920.84. The field name 'memory_ram_mb' is misleading but the report's unit is correct.",
+          "Every cited path exists: frontier.png, REGISTRATION_VERIFY.json, REGISTRATION.json, jobs.json, jobs_resume.json, HARDWARE.json, samples.md, tables.md, verdict.json, bench/bench_d128L4_b8_thr8.json, online/*.r1.json, fulltest/*.json, audits/RUN_LOG.md, audits/verdict_as_registered_22-55.py, audits/verdict_first_computation_2026-11-14_00-47-44.json, audits/audit1–4, memcore/verdict.py and other memcore modules, tests/test_memcore.py, test_memcore_verdict.py, test_memcore_exploratory.py, seq/stats.py, docs/RETENTION.md, results/flop_ledger_v2.txt, results/exploratory/memcore_2026-11-13/ (pilots, v2, wordctx, mixer, wordemb, v2core), docs/preregistry/INDEX.md.",
+          "Exploratory section 6.3 numbers are consistent with section 7 pilot values (TF 2,2795; hybrid 1,6220/1,6229; memory 1,6500; TF+EMB 1,9120; hybrid+EMB 1,6229) and with the 1,6852 test-printing pilot disclosure.",
+          "Section 10 K3 numbers (1,650 → 1,628; 1,586) match section 6.3; K4 range 0,014–0,016 matches section 7 (0,0161, 0,0153, 0,0144); K6 is honestly labelled 'denenmedi'.",
+          "Section 5 pilot and killed-run lists match prereg addendum A3, and the 28-cell and 15-gated-cell counts match the registration.",
+          "Prereg addenda: verdict computed at 00:47:44 matches INDEX; 'the two 32M cells given higher priority' and the 23:38 interruption match the run log and section 5."
+        ]
+      }
+    ],
+    "verified": [
+      {
+        "title": "'Neredeyse bedavaya' contradicts measured memory cost",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 10, line 443)",
+        "severity": "major",
+        "claim": "Section 10 says: \"Bellek, kolay kısmı (yerel istatistik) neredeyse bedavaya getiriyor\". Section 6.2 measures a +29% training-step overhead (101,4 ms vs 131,0 ms), 921 MiB of RAM and a 49,7 s build; section 9 says \"bedeli RAM'dir\".",
+        "evidence": "verdict.json bench: train_step_ratio_hybrid_over_tf 1.2914; memory build_seconds 49.69; memory_ram_mb 920.84 (ram_bytes 965572704 = 920.84 MiB).",
+        "suggested_fix": "Replace with: \"Bellek, kolay kısmı (yerel istatistik) 921 MiB RAM, 49,7 s tek seferlik kurulum ve adım süresinde yaklaşık %29 ek yük karşılığında getiriyor.\"",
+        "lens": "final-overclaim",
+        "verdict": {
+          "refuted": false,
+          "corrected_severity": "minor",
+          "reasoning": "Confirmed the quoted text and the source values. MEMCORE.tr.md line 443 reads \"Bellek, kolay kısmı (yerel istatistik) neredeyse bedavaya getiriyor\", inside the \"İki dürüst uyarı\" caveats. The same document reports the costs that contradict \"neredeyse bedavaya\": line 17 and line 90 give 921 MiB RAM; line 282 gives a training step of 101,4 ms vs 131,0 ms, ratio 1,29x (+29%); line 292 gives a 49,7 s one-time build; line 414 says the cost is RAM. Source values match: verdict.json bench.train_ms_per_step tf 101.41 and hybrid 130.96, train_step_ratio_hybrid_over_tf 1.29135 (checked: 130.957/101.411 = 1.2914); memory build_seconds 49.6905; ram_bytes 965572704 = 920.84 MiB (965572704/1048576 = 920.84). The arithmetic is correct. The reported problem is real, though it is a single overstated phrase in a caveats list, not a wrong result, and the costs are disclosed elsewhere in the same document. Severity is therefore minor rather than major. The suggested replacement is consistent with the measured values."
+        }
+      },
+      {
+        "title": "Step-time breakdown stated as fact, not measured",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.2 lines 287-289; section 10 item 5 line 462-463)",
+        "severity": "major",
+        "claim": "Section 6.2: \"büyük kısmı okunan sayımların düzleştirilip karıştırılması\" and section 10: \"Adımın %29 yavaşlamasının çoğu düzleştiriciden geliyor\". The benchmark measures only the table lookup (4,6 ms, 3,5% of the step). The remaining ~26 ms is not decomposed, and section 6.2 itself says the efficient smoother was \"ölçülmedi\".",
+        "evidence": "bench: hybrid_mem_lookup_ms 4.6397, hybrid_mem_lookup_share 0.0354, train_ms_per_step hybrid 130.96 vs tf 101.41.",
+        "suggested_fix": "Section 6.2: \"Tablo okuması adımın yalnızca %3,5'i (4,6 ms). Kalan ~26 ms'nin kaynağı (düzleştirici, karıştırma ya da başka bellek trafiği) ölçülmedi.\" Section 10 item 5: \"Adım yavaşlamasının kaynağı ölçülmedi; düzleştirici hipotezi bir profil koşusuyla sınanmalı.\"",
+        "lens": "final-overclaim",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed. The bench JSON (bench_d128L4_b8_thr8.json) measures only the table lookup: hybrid_mem_lookup_ms 4.6397, share 0.03543, train_ms_per_step hybrid 130.957 vs tf 101.411 (ratio 1.2914, so the 29% slowdown is correct). No file under results/ times the smoother or mixing step. The only other profile-type file found (exploratory/mixer/mixer_profile_tok3000k_s0.json) holds val_bpc and train_seconds, not a per-step breakdown. Yet MEMCORE.tr.md line 287-288 states as fact that \"büyük kısmı ... düzleştirilip karıştırılması\", and section 10 line 462 states \"Adımın %29 yavaşlamasının çoğu düzleştiriciden geliyor\" with no hedge. The \"ölçülmedi\" hedge at line 290 applies only to an efficient smoother, not to the attribution. Minor arithmetic note: the unexplained remainder is 130.957 - 4.640 - 101.411 = 24.9 ms, not \"~26 ms\" as the report implies. Severity is minor rather than major: the measured numbers are reported correctly, and the error is an unsupported causal attribution in prose, not a wrong result or verdict.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "ANALYZED status framed as owner's choice; frozen rule gives CLAIMED",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 1, lines 27-29); C:\\Users\\Kullanıcı\\Prizma\\README.md (line 20)",
+        "severity": "major",
+        "claim": "Section 1: \"kayıt satırındaki statü 'ANALYZED' — 'CLAIMED' kararı sahibine bırakıldı.\" The frozen protocol (section 4) says \"Verdict: CLAIMED iff B1, B2 and B3 all pass.\" All three pass. The INDEX row says CLAIMED was \"deliberately NOT applied by the agent: the document was not committed before the run\", a precommitment condition that was not met (addendum A3). The report omits both the rule and the actual reason.",
+        "evidence": "docs/preregistry/2026-11-13-memcore-equal-compute.md section 4 and section 6 'Honest limits'; docs/preregistry/INDEX.md row PR-2026-11-13-01 ('CLAIMED status deliberately NOT applied by the agent ... commit is owner-gated'); addendum A3 ('This is a deviation').",
+        "suggested_fix": "Section 1: \"Ön-kayıt §4 kuralına göre üç kapı geçtiğinde verdict CLAIMED olur. Kayıt satırında CLAIMED uygulanmadı, çünkü belge koşudan önce commit edilmedi (ön-kayıt koşulu karşılanmadı; A3); statü ANALYZED olarak kaldı.\"",
+        "lens": "final-overclaim",
+        "verdict": {
+          "refuted": true,
+          "reasoning": "The quoted text in MEMCORE.tr.md section 1 (lines 27-29) matches the source: it says the status is \"ANALYZED\" and the \"CLAIMED\" decision is left to the owner. INDEX.md row PR-2026-11-13-01 says the same thing (\"CLAIMED status deliberately NOT applied by the agent ... the owner decides\"), so the sentence is not a misreading. README.md line 20 is also consistent with the INDEX (status ANALYZED, all three bars pass).\n\nThe claim that the report omits the reason is wrong. MEMCORE.tr.md lines 159-160 disclose the registration-gate deviation: the protocol says the document must be committed before the run, commit was left to the owner, and a SHA-256 record was used instead. The report does not restate the §4 rule (\"CLAIMED iff B1, B2 and B3 all pass\") in section 1, but that is an omission of a restatement, not a false statement, and the status framing matches the register. The reported problem overstates the issue as a major misrepresentation. Nothing in the document contradicts the sources.",
+          "corrected_severity": "none"
+        }
+      },
+      {
+        "title": "Headline says memory replaces compute",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (line 1); C:\\Users\\Kullanıcı\\Prizma\\README.md (lines 20 and 24)",
+        "severity": "major",
+        "claim": "Report title: \"# Prizma-MemCore — hesaplama yerine bellek\". README heading: \"## Prizma-MemCore — memory instead of compute\"; README table: \"cut the gradient compute needed\". Addendum A2 requires the title's \"equal compute\" to be read as \"equal gradient tokens, with the measured overhead and the memory's counting pass reported\". The headline states neither qualifier, and section 6.2 shows +29% per-step cost and 921 MiB RAM.",
+        "evidence": "Prereg addendum 2026-11-13 23:42/01:10 A2 bullet 'The bars are stated in gradient tokens ... must be read as \"equal gradient tokens, with the measured overhead and the memory's counting pass reported\"'.",
+        "suggested_fix": "Report title: \"# Prizma-MemCore — eşit gradyan tokeninde sayım belleği\". README heading: \"## Prizma-MemCore — counted memory at equal gradient tokens\"; README table: \"cut the gradient tokens needed\".",
+        "lens": "final-overclaim",
+        "verdict": {
+          "refuted": true,
+          "reasoning": "The report rests on a misreading of Addendum A2. A2's sentence (\"Equal compute\" in this document's title must be read as \"equal gradient tokens, with the measured overhead and the memory's counting pass reported\") refers to the title of the pre-registration document (docs/preregistry/2026-11-13-memcore-equal-compute.md), not to the write-up headline or README heading. It does not bind MEMCORE.tr.md line 1 (\"# Prizma-MemCore — hesaplama yerine bellek\") or README line 24, which contain no \"equal compute\" phrase to qualify.\n\nThe numbers the report cites are accurate: section 6.2 of MEMCORE.tr.md shows the training step ratio 1,29x (101,4 ms vs 131,0 ms, i.e. +29%), and 921 MiB tables appear at lines 17, 90, 294. The qualifiers the report says are missing are present in the body and README: MEMCORE.tr.md lines 13-22 state \"eşit gradyan tokeninde ... eşit RAM'de değil\" and \"kazancın neredeyse tamamı bellekten geliyor\", and line 410-413 discloses the overhead. README line 20 (verdict column) says \"at equal gradient tokens\" and \"the price is 921 MiB of RAM\", and the README table's \"cut the gradient compute needed\" sits in the question column with the qualified verdict in the same row. The headline framing is at most a wording judgment, not a verifiable conflict with the source, so no concrete problem survives.",
+          "corrected_severity": "none"
+        }
+      },
+      {
+        "title": "Section 1 omits that the comparator is the plain Transformer; catch-up claim unmeasured",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 1, lines 13-15; section 6.4 item 1)",
+        "severity": "major",
+        "claim": "Section 1: \"Eşit gradyan tokeninde bellekli sistem 2M'de 0,64, 8M'de 0,34 bit/karakter daha iyi\" and \"Transformer'ın ona yetişmesi için 4 kattan fazla gradyan tokeni gerekiyor\". Neither says the bars compare against the plain, embedding-free Transformer. The report's own data show the strongest registered baseline (TF+EMB, 8M) at 1,791, and the plain Transformer at 32M (16x, single seed) still at 1,824, worse than MemCore at 2M (1,655). So the 'catch-up' point is not measured; only the lower bound >4x is.",
+        "evidence": "Prereg section 4 'Eşiklerin kapsamı' (B1 and B2 are against the plain Transformer); README line 76 'The bars are against the *plain* Transformer'; MEMCORE 6.1 table: TF 32M 1,8242 (n=1), TF+emb 8M 1,7914 (n=1).",
+        "suggested_fix": "Section 1: \"Düz (gömmesiz) Transformer'a karşı, eşit gradyan tokeninde: bellekli sistem 2M'de 0,64, 8M'de 0,34 BPC daha iyi. 2M tokenle eğitilen bellekli sistem, 8M tokenle eğitilen düz Transformer'dan iyi (alt sınır: en az 4 kat). 32M'de (16 kat, tek tohum) Transformer hâlâ 1,824'te; yetişme noktası ölçülmedi.\" Apply the same 'plain Transformer' qualifier in README line 20.",
+        "lens": "final-overclaim",
+        "verdict": {
+          "refuted": false,
+          "corrected_severity": "minor",
+          "reasoning": "Partly confirmed, with the severity and the \"catch-up\" part overstated.\n\nConfirmed: MEMCORE.tr.md section 1 (lines 13-15) says \"Transformer\" with no \"düz/gömmesiz\" qualifier, and its \"4 kattan fazla\" sentence does not name the comparator. Section 1 alone is therefore under-specified.\n\nNot supported:\n- \"Neither says ... plain\": the document does state the comparator elsewhere. Section 5 table row \"Eşiklerin kapsamı\" (line 175) says \"B1 ve B2 düz Transformer'a karşıdır\", and section 6.1 \"Kapsam\" (line 218) repeats it. The report's cited evidence \"Prereg section 4 'Eşiklerin kapsamı'\" is also wrong: the prereg file (2026-11-13-memcore-equal-compute.md, section 4 \"Bars (gated)\") has no such heading; the phrase is in MEMCORE.tr.md section 5. README line 76 quote matches.\n- \"Catch-up point not measured\": the document already says so. Section 6.2 (line 311) states \"Bunlar alt sınırdır: daha uzun eğitilen Transformer'ın MemCore'a yetiştiği nokta ölçülmedi\", and section 6.1 (line 208) calls the 4x figure \"Bu bir alt sınırdır\". Section 1's \"4 kattan fazla\" is a lower-bound statement, which is what B2 measures and what the data support (TF 8M 1,9766 vs MemCore 2M 1,6548; TF+EMB 8M 1,7914; TF 32M 1,8242 all check against tables.md). The 32M-vs-2M comparison is already disclosed in 6.1 as descriptive.\n\nSo the real defect is a missing comparator qualifier in section 1 and README line 20, which is minor, not major. The \"unmeasured catch-up\" concern is already disclosed in the document."
+        }
+      },
+      {
+        "title": "'Kapanıyor' extrapolates a narrowing gap into closure",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.1, line 204)",
+        "severity": "major",
+        "claim": "\"**B1 — eşit gradyan tokeninde fark büyük ama kapanıyor.**\" The data show narrowing (0,635 at 2M, 0,338 at 8M, 0,216 at 32M with one seed), not closure. The same bullet then says \"fark **daralıyor**\".",
+        "evidence": "verdict.json bars.B1: delta 0.6354 (2M), 0.3381 (8M); bars.B1.32000000 delta_tf_minus_hybrid 0.2163, complete false, descriptive_only.",
+        "suggested_fix": "\"**B1 — eşit gradyan tokeninde fark büyük ve 2M'den 8M'e daralıyor.**\"",
+        "lens": "final-overclaim",
+        "verdict": {
+          "refuted": true,
+          "reasoning": "The cited bullet at MEMCORE.tr.md line 204 does not claim the gap reaches zero. Its own text says \"fark daralıyor\" (the gap is narrowing) in the same bullet, and it limits the registered claim to \"≤ 8M token içindir\". The source values agree with the document: verdict.json bars.B1 gives delta 0.6354 at 2M and 0.3381 at 8M, which round to the document's 0,64 and 0,34. The 32M point (0.2163, complete false, descriptive_only) is not used in that bullet, so there is no extrapolation into closure. The Turkish verb \"kapanıyor\" is a colloquial way of saying a gap is narrowing, and the bullet's own wording confirms that reading. The arithmetic in the bullet also checks out: TF 2.2903 to 1.9766 is about 0.31, and hybrid 1.6548 to 1.6385 is about 0.016. The report's suggested rewording is a stylistic preference at most, so there is no concrete defect here.",
+          "corrected_severity": "none"
+        }
+      }
+    ],
+    "unverified_low_priority": [
+      {
+        "title": "Single-seed 32M values used in trend claims without a label",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.1, lines 236-237 and 241-242)",
+        "severity": "major",
+        "claim": "\"Transformer'ın dört kat tokenle kazancı her seferinde yarılanıyor (0,314 → 0,152).\" and \"MemCore'un yalnızca-belleğe üstünlüğü ... 32M'de 0,070.\" Both use the single TF@32M and single HYBRID@32M cells (n = 1). The table heading at line 226 notes single seeds, but these bullets do not, and the 'halving every time' pattern rests on two intervals, the second on one seed.",
+        "evidence": "verdict.json table: tf 32000000 n=1 test_bpc [1.8242]; hybrid 32000000 n=1 [1.6079]; memory mean 1.6783.",
+        "suggested_fix": "Add \"(32M: tek tohum)\" after each 32M figure. Replace \"her seferinde yarılanıyor\" with \"2M→8M'de 0,314'ten 0,152'ye (8M→32M tek tohum); iki aralıkta yaklaşık yarılanma\".",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "MemCore-S handicap omitted from 'small core nearly suffices'",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.1, lines 246-248)",
+        "severity": "major",
+        "claim": "\"Küçük çekirdek neredeyse yetiyor. Parametresi 7,7 kat az olan çekirdekle MemCore-S 1,6431; büyük çekirdek 1,6385. Çekirdeğin yalnızca-belleğe kattığı kazancın %88'i korunuyor.\" The registration marks HYBRID-S as lr/batch NOT re-tuned (a disclosed handicap); the bullet does not say so. The 7,7x is against the 805,160-parameter hybrid total; against the 795,136 core it is 7,6x.",
+        "evidence": "Prereg section 1 table ('HYBRID-S ... HYBRID's lr / batch, NOT re-tuned (disclosed handicap)'); section 4 'Reported, not gated: HYBRID-S at 8M'; verdict.json n_params 104360 and 805160.",
+        "suggested_fix": "Append: \"(MemCore-S, büyük çekirdeğin lr ve batch'iyle, yeniden ayarlanmadan koşuldu; ön-kayıtlı bir sınırlamadır.)\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Text samples: unregistered, not labelled; second prompt omitted; one draw generalised",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 8, lines 386-401)",
+        "severity": "major",
+        "claim": "\"Aynı istem (\"the history of \") ... Tamamı: results/.../samples.md.\" samples.md also contains a second prompt, 'in mathematics a ', for all four models. Section 8 is not marked as outside the registration. The sentence \"MemCore aynı bütçede gerçek sözcükler ve yerel olarak düzgün öbekler üretiyor\" generalises from one draw per model and prompt.",
+        "evidence": "samples.md lines 4, 10, 16, 22 ('prompt: 'in mathematics a '') for tf_128x4_2M_s1, hybrid_128x4_2M_s1, tf_128x4_32M_s1, hybrid_128x4_32M_s1; prereg addendum A3 lists only the online and full-test analyses as test-slice touches.",
+        "suggested_fix": "Add at section 8 start: \"Örnek üretimi ön-kayıt dışıdır; test kümesini kullanmaz. Her model ve istem için tek örnek gösterilir; samples.md iki istemi ('the history of ', 'in mathematics a ') içerir. Aşağıdaki okuma tek örneklere dayanır.\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "MemCore+EMB 8M gain stated as 0,005; sources give 0,004 (3-seed mean)",
+        "file": "C:/Users/Kullanici/Prizma/docs/MEMCORE.tr.md (lines 248-249)",
+        "severity": "minor",
+        "claim": "Report says 8M'de 0,005 iyi for MemCore+EMB vs MemCore. Using the same 3-seed MemCore mean baseline as the 2M figure (which gives 0,006 correctly), 8M gives 1,638455 minus 1,634041 = 0,004414, which rounds to 0,004. Seed-matched (seed 1 vs seed 1) the gain is 0,007457 (0,007). Neither baseline gives 0,005.",
+        "evidence": "results/memcore_PR-2026-11-13-01/verdict.json: hybrid 8M test_bpc_mean 1.638455297195926 (seeds 1.641498178, 1.636780011, 1.637087702). runs/hybrid_emb_128x4_8M_s1.json test_bpc 1.6340413373689961. runs/hybrid_128x4_8M_s1.json test_bpc 1.641498178292497.",
+        "suggested_fix": "Change 8M'de 0,005 iyi to 8M'de 0,004 iyi (3-seed mean baseline, as used for 2M), and state the baseline explicitly.",
+        "lens": "numbers-6.1-6.2"
+      },
+      {
+        "title": "Robustness range upper bound 0,016 exceeds the largest full-test shift (rounds to 0,015)",
+        "file": "C:/Users/Kullanici/Prizma/docs/MEMCORE.tr.md (line 263)",
+        "severity": "minor",
+        "claim": "Report says all five models are 0,011-0,016 lower on the whole test. The first-1M minus whole-test differences are: memory-only 0,01167; TF 8M 0,01061; MemCore 8M 0,01275; TF 32M 0,01548; MemCore 32M 0,01284. The largest, 0,015484, rounds to 0,015 at the shown precision, so the upper bound should be 0,015.",
+        "evidence": "runs/memory_only_s1.json test_bpc 1.6782407353640665 vs fulltest/memory_only_s1_test5000000.json bpc 1.6665713166641636. runs/tf_128x4_8M_s1.json test_bpc 1.989084416320514 vs fulltest/tf_128x4_8M_s1_test5000000.json bpc 1.9784741035101288. runs/hybrid_128x4_8M_s1.json test_bpc 1.641498178292497 vs fulltest/hybrid_128x4_8M_s1_test5000000.json bpc 1.6287442266981897. runs/tf_128x4_32M_s1.json test_bpc 1.8241967314864684 vs fulltest/tf_128x4_32M_s1_test5000000.json bpc 1.8087123910410536. runs/hybrid_128x4_32M_s1.json test_bpc 1.6078618537904863 vs fulltest/hybrid_128x4_32M_s1_test5000000.json bpc 1.5950199145270842.",
+        "suggested_fix": "Change 0,011-0,016 to 0,011-0,015.",
+        "lens": "numbers-6.1-6.2"
+      },
+      {
+        "title": "Benchmark table MemCore 8M test BPC shown as 1,639; source gives 1,638",
+        "file": "C:/Users/Kullanici/Prizma/docs/MEMCORE.tr.md (line 304)",
+        "severity": "minor",
+        "claim": "The derived-time table row for MemCore 8M shows test BPC 1,639. The 3-seed MemCore 8M mean is 1.638455, which rounds to 1,638 at three decimals. Section 6.1 shows the same cell as 1,6385 at four decimals, so the two tables disagree.",
+        "evidence": "results/memcore_PR-2026-11-13-01/verdict.json: hybrid 8M test_bpc_mean 1.638455297195926. Report line 193 shows 1,6385 for the same cell.",
+        "suggested_fix": "Change 1,639 to 1,638 in that row, or show 1,6385 to match section 6.1.",
+        "lens": "numbers-6.1-6.2"
+      },
+      {
+        "title": "Rounding error in 6.3 n-gram + word embeddings row (−0,003)",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Line 334 gives \"−0,003\" for MemCore + n-gram and word embeddings versus the plain hybrid at 2M tokens (1,6229).",
+        "evidence": "pilots\\p3_hyb_b8_emb26_elr1e-2.json val_bpc = 1.6229411720069917. wordemb\\wordemb_hybrid_tok2000k_s0.json val_bpc = 1.6194100058984926. Difference = 0.0035312, which rounds to 0,004 at the three decimals the report uses, not 0,003.",
+        "suggested_fix": "Change \"−0,003\" to \"−0,004\" in the notes column of the row at line 334.",
+        "lens": "numbers-6.3-7-8"
+      },
+      {
+        "title": "Unsourced scalar count for the word-context memory row",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Line 328 gives the parameter count of the word-context count memory (W1, W2) as \"yok (50 skaler)\".",
+        "evidence": "wordctx\\wordctx_o1-8_b22_s0.json has no n_params field. It lists 10 orders and a 10-element mix_w array, so 50 scalars is not stated in any source file. The earlier count-only memory row (pilots\\p1_memory_o8_b22.json) has n_params 40 and no word tables.",
+        "suggested_fix": "Add the source for the 50-scalar figure (for example the code that defines it) or drop the number from the row.",
+        "lens": "numbers-6.3-7-8"
+      },
+      {
+        "title": "Sampling temperature 0,7 and shared seed have no source in the results folder",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Line 387 states the samples use \"aynı sıcaklık (0,7), aynı rastgele tohum\".",
+        "evidence": "samples.md contains only the prompt headers and generated text. A Grep for \"temperature\", \"temp\" or \"0.7\" under C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01 returned no matches. The seed value is also not recorded in samples.md.",
+        "suggested_fix": "Cite the file or command line that sets temperature 0.7 and the seed, or state the setting without the number as a sourced fact.",
+        "lens": "numbers-6.3-7-8"
+      },
+      {
+        "title": "Audit count mismatch: three claimed, four on disk",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 5, line 120); C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md (addendum A3, 'the two later ones')",
+        "severity": "minor",
+        "claim": "Section 5: \"Üç denetim yapıldı\". The audits directory holds four audit records (22:22 pre-freeze, 23:07 exploratory code, 23:28 protocol claims, 01:05 verdict writeup). The 01:05 audit of the verdict write-up is not described in section 5, and addendum A3 mentions only 'the pre-freeze audit and the two later ones'.",
+        "evidence": "Glob results: audits/audit1_code_pre-freeze_22-22.json, audit2_exploratory_code_23-07.json, audit3_protocol_claims_23-28.json, audit4_verdict_writeup_01-05.json.",
+        "suggested_fix": "Section 5: \"Dört otomatik denetim kaydı var (22:22, 23:07, 23:28, 01:05); sonuncusu koşu-sonrası karar ve rapor metnini denetledi.\" Add the same count to A3.",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Verdict timestamp stale (01:55 vs 02:16:18)",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.1, lines 221-222; section 1, line 27)",
+        "severity": "minor",
+        "claim": "\"28 hücrenin hepsi bittikten sonra (01:55) karar yeniden üretildi\". The final verdict.json has computed_at 2026-11-14T02:16:18, and RUN_LOG records the finalize pass at 02:16:21 (tables and figure regenerated). Section 1 gives the status time as 02:15.",
+        "evidence": "verdict.json computed_at \"2026-11-14T02:16:18\"; audits/RUN_LOG.md line 25 (01:55:46) and line 31 (02:16:21).",
+        "suggested_fix": "\"Karar 01:55'te yeniden üretildi; son verdict.json 02:16:18'de finalize adımında üretildi. Eşikler ve sayılar aynıdır.\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Stale future and progressive tense in section 5",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 5, lines 145-147 and 150-151)",
+        "severity": "minor",
+        "claim": "\"...'değişti' diyecek; hücrelerin çalıştırdığı dosyalar değişmemiş çıkmalı\" and \"8M'de lr 4e-3 ile tek tohumlu bir duyarlılık hücresi koşuluyor ve B1/B2'nin yanında raporlanıyor.\" The run is complete: REGISTRATION_VERIFY.json exists, section 6.1 reports the result, and the lr 4e-3 cell is 1,9900 in verdict.json.",
+        "evidence": "verdict.json baseline_lr_sensitivity 'tf-lr0.004@8000000' sensitivity_test_bpc 1.9900080960101787; section 6.1 line 224 reports the verify result.",
+        "suggested_fix": "Change to past tense: \"Koşu-sonrası denetim üç dosyayı 'değişti' buldu (ön-kayıt ekleri, verdict.py, INDEX.md); çalıştırılan kod dosyaları değişmedi.\" and \"8M'de lr 4e-3 tek tohumlu duyarlılık hücresi koştu: 1,9900; B1/B2'nin yanında raporlandı.\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Wang et al. finding stated as shown, but cited from abstract only",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 9, lines 418-419)",
+        "severity": "minor",
+        "claim": "\"bellek kaynaklı perplexity kazançlarının açık uçlu üretime kendiliğinden taşınmadığı gösterilmiştir (Wang ve ark. 2023)\". Section 3 says the cited sources were read from abstracts and their full texts were not checked.",
+        "evidence": "MEMCORE section 3 line 65-66: \"Sayılar bu oturumda kaynak sayfalarının özetinden okundu; makalelerin tam metni satır satır denetlenmedi.\"",
+        "suggested_fix": "\"Wang ve ark. 2023'te kNN-LM için bildirildiği gibi, perplexity kazançları açık uçlu üretime kendiliğinden taşınmayabilir; bu çalışmada test edilmedi.\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Frontier caption says empty-CPU, but the 49,7 s build was measured under load",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.1 caption, lines 268-270; section 6.2, lines 292-296)",
+        "severity": "minor",
+        "claim": "Caption: \"boş CPU'da ölçülen ortanca adım süresinden hesaplanan eğitim süresine göre (MemCore'da 49,7 s bellek kurulumu dahil ...)\". The 49,7 s build was measured while the CPU was busy (section 6.2 line 292 and README line 31). The clean build figure, 29,8 s, is cited in section 6.2 but not used in the time table at line 296.",
+        "evidence": "verdict.json memory.build_seconds 49.69; section 6.2 line 293: \"CPU boşken alınan daha önceki bir kurulum 29,8 s sürmüştü\".",
+        "suggested_fix": "Caption: \"...(bellek kurulumu 49,7 s, CPU meşgulken ölçüldü; temiz ölçüm 29,8 s. Tabloda daha yüksek değer kullanıldığından çarpanlar alt sınır yönündedir.)\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Roadmap saturation estimate needs its basis stated",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 10, item 2, lines 455-457)",
+        "severity": "minor",
+        "claim": "\"Şimdiye kadarki gidiş (her dört katta kazancın yarılanması) bu küçük çekirdeğin 1,7 dolayında doyacağını düşündürüyor; ölçülmedi.\" The estimate rests on two intervals, the second on one 32M seed. It is the Transformer's plateau, not a property of the small core. The geometric remainder implies ~1,67.",
+        "evidence": "TF means 2,2903 (2M), 1,9766 (8M), 1,8242 (32M, n=1); remaining halvings sum to ~0,152, giving ~1,67.",
+        "suggested_fix": "\"2M→8M ve 8M→32M (ikincisi tek tohum) arasındaki yarılanmadan geometrik olarak türetilen ~1,67 Transformer tabanı; bu tahmin ölçülmedi.\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Unmeasured effort and hardware claims in roadmap",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 10, item 1 line 454; item 3 lines 458-459)",
+        "severity": "minor",
+        "claim": "\"Bu makinede yaklaşık bir saatlik iş.\" and \"bu makinede günler sürer; tek bir GPU koşusu yeter.\" No runtime estimate was measured, and no GPU run was attempted.",
+        "evidence": "No timing or GPU measurement in verdict.json, bench/*.json, or HARDWARE.json for these tasks.",
+        "suggested_fix": "\"Süre tahmini ölçülmedi.\" and \"Bir GPU'nun yeterli olup olmadığı denenmedi.\"",
+        "lens": "final-overclaim"
+      },
+      {
+        "title": "Full-test column header says 1M; registered metric is 999,936 characters",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 6.1, full-test table header, line 255)",
+        "severity": "minor",
+        "claim": "Header \"İlk 1M (kayıtlı ölçüt)\". The registered metric is the first 999.936 characters (line 251 says so). The values themselves match the run files.",
+        "evidence": "runs/*.json test_bpc values match; prereg section 3: \"first 999,936 characters\".",
+        "suggested_fix": "Header: \"İlk 999.936 karakter (kayıtlı ölçüt)\".",
+        "lens": "final-overclaim"
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Find"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "find:numbers-6.1-6.2",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "af2a5407f64d9507d",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794611868145,
+      "queuedAt": 1794611867713,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794611974171,
+      "tokens": 147670,
+      "toolCalls": 27,
+      "durationMs": 106024,
+      "resultPreview": "{\"findings\":[{\"title\":\"MemCore+EMB 8M gain stated as 0,005; sources give 0,004 (3-seed mean)\",\"file\":\"C:/Users/Kullanici/Prizma/docs/MEMCORE.tr.md (lines 248-249)\",\"severity\":\"minor\",\"claim\":\"Report says 8M'de 0,005 iyi for MemCore+EMB vs MemCore. Using the same 3-seed MemCore mean baseline as the 2M figure (which gives 0,006 correctly), 8M gives 1,638455 minus 1,634041 = 0,004414, which rounds to…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "find:numbers-6.3-7-8",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "aff53cb3772cccf36",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794611868146,
+      "queuedAt": 1794611867714,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794611947862,
+      "tokens": 131090,
+      "toolCalls": 31,
+      "durationMs": 78956,
+      "resultPreview": "{\"findings\":[{\"title\":\"Rounding error in 6.3 n-gram + word embeddings row (−0,003)\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\docs\\\\MEMCORE.tr.md\",\"severity\":\"minor\",\"claim\":\"Line 334 gives \\\"−0,003\\\" for MemCore + n-gram and word embeddings versus the plain hybrid at 2M tokens (1,6229).\",\"evidence\":\"pilots\\\\p3_hyb_b8_emb26_elr1e-2.json val_bpc = 1.6229411720069917. wordemb\\\\wordemb_hybrid_tok2000k_s0…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "find:final-overclaim",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a608c5b33727a4b0f",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794611868146,
+      "queuedAt": 1794611867714,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612178135,
+      "tokens": 178226,
+      "toolCalls": 24,
+      "durationMs": 309224,
+      "resultPreview": "{\"findings\":[{\"title\":\"'Neredeyse bedavaya' contradicts measured memory cost\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\docs\\\\MEMCORE.tr.md (section 10, line 443)\",\"severity\":\"major\",\"claim\":\"Section 10 says: \\\"Bellek, kolay kısmı (yerel istatistik) neredeyse bedavaya getiriyor\\\". Section 6.2 measures a +29% training-step overhead (101,4 ms vs 131,0 ms), 921 MiB of RAM and a 49,7 s build; section 9 sa…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verify:final-overclaim:0",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a4f536604419a13b5",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794612178190,
+      "queuedAt": 1794612178142,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "minor",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612189089,
+      "tokens": 90936,
+      "toolCalls": 7,
+      "durationMs": 10897,
+      "resultPreview": "{\"refuted\":false,\"corrected_severity\":\"minor\",\"reasoning\":\"Confirmed the quoted text and the source values. MEMCORE.tr.md line 443 reads \\\"Bellek, kolay kısmı (yerel istatistik) neredeyse bedavaya getiriyor\\\", inside the \\\"İki dürüst uyarı\\\" caveats. The same document reports the costs that contradict \\\"neredeyse bedavaya\\\": line 17 and line 90 give 921 MiB RAM; line 282 gives a training step of 1…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:final-overclaim:1",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "aea9c383baa452e83",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794612178190,
+      "queuedAt": 1794612178142,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed. The bench JSON (bench_d128L4_b8_thr8.json) measu…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612193838,
+      "tokens": 89183,
+      "toolCalls": 8,
+      "durationMs": 14999,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed. The bench JSON (bench_d128L4_b8_thr8.json) measures only the table lookup: hybrid_mem_lookup_ms 4.6397, share 0.03543, train_ms_per_step hybrid 130.957 vs tf 101.411 (ratio 1.2914, so the 29% slowdown is correct). No file under results/ times the smoother or mixing step. The only other profile-type file found (exploratory/mixer/mixer_profile_tok3000k_s0.jso…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:final-overclaim:2",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "ad74a437aec2a50a6",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794612178191,
+      "queuedAt": 1794612178142,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The quoted text in MEMCORE.tr.md section 1 (lines 27-29) ma…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612191008,
+      "tokens": 107611,
+      "toolCalls": 6,
+      "durationMs": 12166,
+      "resultPreview": "{\"refuted\":true,\"reasoning\":\"The quoted text in MEMCORE.tr.md section 1 (lines 27-29) matches the source: it says the status is \\\"ANALYZED\\\" and the \\\"CLAIMED\\\" decision is left to the owner. INDEX.md row PR-2026-11-13-01 says the same thing (\\\"CLAIMED status deliberately NOT applied by the agent ... the owner decides\\\"), so the sentence is not a misreading. README.md line 20 is also consistent wi…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:final-overclaim:3",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a229ee9e36a924772",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794612178191,
+      "queuedAt": 1794612178143,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The report rests on a misreading of Addendum A2. A2's sente…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612194242,
+      "tokens": 87471,
+      "toolCalls": 6,
+      "durationMs": 15398,
+      "resultPreview": "{\"refuted\":true,\"reasoning\":\"The report rests on a misreading of Addendum A2. A2's sentence (\\\"Equal compute\\\" in this document's title must be read as \\\"equal gradient tokens, with the measured overhead and the memory's counting pass reported\\\") refers to the title of the pre-registration document (docs/preregistry/2026-11-13-memcore-equal-compute.md), not to the write-up headline or README headi…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:final-overclaim:4",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a033f8c11240e3512",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794612178191,
+      "queuedAt": 1794612178143,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "minor",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612202318,
+      "tokens": 110032,
+      "toolCalls": 6,
+      "durationMs": 23472,
+      "resultPreview": "{\"refuted\":false,\"corrected_severity\":\"minor\",\"reasoning\":\"Partly confirmed, with the severity and the \\\"catch-up\\\" part overstated.\\n\\nConfirmed: MEMCORE.tr.md section 1 (lines 13-15) says \\\"Transformer\\\" with no \\\"düz/gömmesiz\\\" qualifier, and its \\\"4 kattan fazla\\\" sentence does not name the comparator. Section 1 alone is therefore under-specified.\\n\\nNot supported:\\n- \\\"Neither says ... plain\\…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:final-overclaim:5",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a72d37508793c7702",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794612178191,
+      "queuedAt": 1794612178143,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The cited bullet at MEMCORE.tr.md line 204 does not claim t…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Pre-registered experiment PR-2026-11-13-01 (protocol with three dated addenda: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md) is COMPLETE: all 28 cells are in C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\runs\\*.json (fields: arm, seed, test_bpc, val_bpc, tokens, n_steps, n_params, config{d,layer…",
+      "promptFramed": true,
+      "lastProgressAt": 1794612190173,
+      "tokens": 87997,
+      "toolCalls": 3,
+      "durationMs": 11325,
+      "resultPreview": "{\"refuted\":true,\"reasoning\":\"The cited bullet at MEMCORE.tr.md line 204 does not claim the gap reaches zero. Its own text says \\\"fark daralıyor\\\" (the gap is narrowing) in the same bullet, and it limits the registered claim to \\\"≤ 8M token içindir\\\". The source values agree with the document: verdict.json bars.B1 gives delta 0.6354 at 2M and 0.3381 at 8M, which round to the document's 0,64 and 0,3…"
+    }
+  ],
+  "totalTokens": 1030216,
+  "totalToolCalls": 118
+}

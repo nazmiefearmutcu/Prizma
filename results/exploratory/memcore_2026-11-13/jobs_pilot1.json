@@ -1,0 +1,13 @@
+[
+ {"name": "p1_memory_o8_b22", "args": ["--arm", "memory", "--orders", "1-8", "--bits", "22", "--tokens", "3000000", "--lr", "0.03", "--warmup", "20", "--wd", "0", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_tf_lr1e-3", "args": ["--arm", "tf", "--tokens", "2000000", "--lr", "1e-3", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_tf_lr2e-3", "args": ["--arm", "tf", "--tokens", "2000000", "--lr", "2e-3", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_tf_lr4e-3", "args": ["--arm", "tf", "--tokens", "2000000", "--lr", "4e-3", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_hyb_lr5e-4", "args": ["--arm", "hybrid", "--tokens", "2000000", "--lr", "5e-4", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_hyb_lr1e-3", "args": ["--arm", "hybrid", "--tokens", "2000000", "--lr", "1e-3", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_hyb_lr2e-3", "args": ["--arm", "hybrid", "--tokens", "2000000", "--lr", "2e-3", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_hyb_lr4e-3", "args": ["--arm", "hybrid", "--tokens", "2000000", "--lr", "4e-3", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_memory_o10_b22", "args": ["--arm", "memory", "--orders", "1-10", "--bits", "22", "--tokens", "3000000", "--lr", "0.03", "--warmup", "20", "--wd", "0", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_memory_o8_b24", "args": ["--arm", "memory", "--orders", "1-8", "--bits", "24", "--tokens", "3000000", "--lr", "0.03", "--warmup", "20", "--wd", "0", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]},
+ {"name": "p1_memory_o12_b22", "args": ["--arm", "memory", "--orders", "1-12", "--bits", "22", "--tokens", "3000000", "--lr", "0.03", "--warmup", "20", "--wd", "0", "--threads", "4", "--test_chars", "0", "--out_dir", "results/exploratory/memcore_2026-11-13/pilots"]}
+]

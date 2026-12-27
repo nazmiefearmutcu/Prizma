@@ -1,0 +1,12 @@
+{
+ "model": "hybrid_8M",
+ "ckpt": "hybrid_128x4_8M_s1.pt",
+ "arm": "hybrid",
+ "temperature": 1.0,
+ "seed": 20261114,
+ "n_prompts": 160,
+ "g_len": 320,
+ "seconds": 670.4273202999902,
+ "threads": 3,
+ "when": "2026-11-14T12:38:31"
+}

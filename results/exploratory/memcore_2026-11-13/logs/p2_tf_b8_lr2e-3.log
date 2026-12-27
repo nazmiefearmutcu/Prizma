@@ -1,0 +1,7 @@
+[p2_tf_b8_lr2e-3] step 61/976 tok 0.12M train 3.4496 val 3.5071 t 27s
+[p2_tf_b8_lr2e-3] step 122/976 tok 0.25M train 3.2496 val 3.2057 t 59s
+[p2_tf_b8_lr2e-3] step 244/976 tok 0.50M train 2.7806 val 2.8383 t 113s
+[p2_tf_b8_lr2e-3] step 488/976 tok 1.00M train 2.5194 val 2.5710 t 217s
+[p2_tf_b8_lr2e-3] step 732/976 tok 1.50M train 2.4750 val 2.3752 t 340s
+[p2_tf_b8_lr2e-3] step 976/976 tok 2.00M train 2.4198 val 2.3035 t 447s
+[p2_tf_b8_lr2e-3] DONE params 795136 tokens 2.00M train 447s (4467 tok/s) val 2.2795 test skipped

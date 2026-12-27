@@ -1,0 +1,549 @@
+{
+  "summary": "Karar sonrasi yazilanlarin denetimi: README, rapor ve INDEX sayilari verdict.json ile eslesiyor mu; asiri iddia; ek (addendum) tutarliligi",
+  "agentCount": 9,
+  "logs": [
+    "27 bulgu; 6 dogrulanacak; 21 dogrulanmadan birakildi"
+  ],
+  "result": {
+    "checked_ok": [
+      {
+        "lens": "numbers",
+        "ok": [
+          "verdict.json per-cell test_bpc arrays match the 18 gated run files and the 1 sensitivity file (values copied correctly to 4+ decimals).",
+          "Means recomputed from per-cell values: memory 1.6783448, TF 2M 2.2902595, TF 8M 1.9765577, hybrid 0.5M 1.6765063, hybrid 2M 1.6548142, hybrid 8M 1.6384553 - all match verdict.json and the README/MEMCORE/INDEX values (4-decimal rounding).",
+          "Sample SDs (ddof=1) recomputed: memory 0.000412 (verdict 0.00041185; README 0.0004), TF 2M 0.01669 (README 0.0167), TF 8M 0.01340 (README 0.0134), hybrid 0.5M 0.000834 (README 0.0008), hybrid 2M 0.003442 (README 0.0034), hybrid 8M 0.002640 (README 0.0026) - all consistent.",
+          "Per-seed values in MEMCORE section 6.1 table (2.3081/2.2878/2.2749, 1.9891/1.9782/1.9624, 1.6782/1.6788/1.6780, 1.6762/1.6775/1.6759, 1.6588/1.6531/1.6526, 1.6415/1.6368/1.6371) match the run files to 4 decimals.",
+          "B1 deltas and CIs: 2M delta 0.6354453, CI [0.596119, 0.674772], Holm p 0.000301; 8M delta 0.3381024, CI [0.306418, 0.369787], Holm p 0.0011543 - README, MEMCORE 6.1 and INDEX match at the shown precision. Holm p for 8M equals raw p because it is the larger of two p-values (step-down), consistent.",
+          "B2 delta 0.3217435, CI [0.290939, 0.352548], p_raw 0.00013972 - README, MEMCORE 6.1 and INDEX match.",
+          "B3 delta 0.0398895, CI [0.033539, 0.046240], p_raw 0.0024777 - README (0.040, [0.034, 0.046], p 0.0025), MEMCORE 6.1 and INDEX match.",
+          "Derived statements: TF 2M minus TF 8M = 0.3137 (\"0.31\"); hybrid 2M minus hybrid 8M = 0.0164 (\"0.016\"); memory-only minus TF 8M = 0.2982 (\"0.30 BPC\"); hybrid 0.5M vs TF 8M = 16.0x (verdict token_multiplier 16.0; \"at least 16x\" in MEMCORE 6.1 is consistent); lr 4e-3 cell 1.9900 vs registered 1.9766 - all match.",
+          "Parameter counts: TF 795,136 and hybrid 805,160 and memory 40 match n_params in the run JSONs; README/MEMCORE values match.",
+          "RAM: memory.ram_bytes 965572704 = 920.84 MiB (verdict memory_ram_mb 920.84), written as 921 MiB in README, MEMCORE section 1 and section 9 - consistent.",
+          "Build seconds 49.69 (gated runs) written as 50 s (section 1) and 49.7 s (section 6.2) - consistent.",
+          "Hybrid FLOP overhead: 22992 / 1850112 = 1.24% - matches MEMCORE section 9 (+1.24% FLOP).",
+          "Memory-only tokens and 8 table reads per token (mem_reads 8) - consistent with README.",
+          "Integrity claims: verdict.json integrity unexpected_or_duplicate_files [] and duplicate_cells [] match MEMCORE 6.1 'Bütünlük' bullet; the 9 missing cells listed in verdict.json match the README/MEMCORE 'eşik dışı 9 hücre' claim; the 15 gated cells (memory, TF 2M, TF 8M, hybrid 2M, hybrid 8M, 3 seeds each) match the 'eşikler için gereken 15 hücre' statement.",
+          "INDEX.md PR-2026-11-13-01 OUTCOME: all listed numbers (means, deltas, CIs, Holm p values, sensitivity 1.9900, B3 p 0.0025) match verdict.json; 'ALL THREE GATED BARS PASS' matches B1_pass, B2_pass, B3_pass true and all_gated_bars_pass true.",
+          "README thread row and section bullets: 0.64 / 0.34 BPC at 2M / 8M, 921 MiB, 795,136 parameters, 'nearly all of the advantage' (core 0.040) - consistent with source."
+        ]
+      },
+      {
+        "lens": "overclaim-consistency",
+        "ok": [
+          "Pre-registered bars and margins match across the registration, verdict.json, README, the report and INDEX: B1 margin 0.20 at 2M and 8M, B2 at 4x (HYBRID@2M vs TF@8M), B3 margin 0.02; seeds 1-3; budgets 2M and 8M gated.",
+          "Every number in README's MemCore table and in report section 6.1 matches verdict.json (means, sd, per-seed values, Welch differences, CIs, Holm p-values such as 0.00030 and 0.00115, the B2 p-value 0.00014, the B3 p-value 0.0025, the lr 4e-3 sensitivity 1.9900).",
+          "No document says CLAIMED for PR-2026-11-13-01; the README row and the INDEX row both say ANALYZED, and the INDEX explicitly records that CLAIMED was not applied.",
+          "README does not cite any exploratory BPC number (1.5997, 1.6220, 1.9120, 2.2795, 1.6500, 1.6229 and similar do not appear in README). The report's exploratory material (sections 6.3, 6.4, 7) is labelled as exploratory or validation-only.",
+          "The 16x comparison in the report is labelled 'betimsel' (descriptive) and is not presented as a gated bar in README or the report.",
+          "Build time is 49.69 s in every hybrid cell, consistent with one cached build reused across cells, as the report's section 6.2 states.",
+          "The memory RAM figure 921 MiB matches ram_bytes 965,572,704 in the cells.",
+          "The baseline-identity test exists (tests/test_memcore.py test_baseline_arm_is_exactly_the_repo_transformer) and the verdict-regression test file exists (tests/test_memcore_verdict.py).",
+          "Addenda A1-A4 and the registration's 'not committed' disclosure are reflected in README and the report.",
+          "The +1.24% FLOP overhead matches registration A2 (22,992 / 1,850,112 = 1.24%).",
+          "The report's section 5 disclosure of the killed pilots and the lr-tie tie-break is consistent with registration A3 apart from the naming issue above."
+        ]
+      },
+      {
+        "lens": "addenda-facts",
+        "ok": [
+          "REGISTRATION.json registered_at is 2026-11-13T22:55:13, matching ADDENDUM 'registered at 22:55'; memory_only cells first started at 22:55:31, after registration. memcore/verdict.py is in the hashed list (sha256 5bed71...). audits/verdict_as_registered_22-55.py exists; the audit records audit1_code_pre-freeze_22-22.json, audit2_exploratory_code_23-07.json and audit3_protocol_claims_23-28.json all exist. tests/test_memcore_verdict.py exists. The SHA-256 equality of verdict_as_registered_22-55.py with the registered hash could not be verified (no hashing allowed in this read-only review).",
+          "jobs_resume.json has 21 entries, the same as jobs.json (28 entries) minus the 7 cells with finished results (memory_only s1-s3, tf 2M s1-s3, hybrid 2M s1). Name and args were compared entry by entry (including --save_ckpt, --emb_* and --threads 4 on the 32M cells) and are identical; only order differs. The four killed cells (hybrid 2M s2/s3, tf 32M s1, hybrid 32M s1) are present in jobs_resume.json.",
+          "Finished timestamps of the seven pre-interruption cells are all before 23:38 (memory_only 22:57:37 to 22:57:42; tf 2M s1 23:12:02, s2 23:12:33, s3 23:37:03; hybrid 2M s1 23:21:54). Hybrid 2M s2 and s3 have started 23:40:51 in their final JSON, so they were re-run from scratch. The tf 32M s1 and hybrid 32M s1 final JSONs do not exist yet, consistent with the 'still running' statement. The logs of the killed cells contain a first attempt followed by re-run lines, as the addendum states (verified for hybrid_128x4_2M_s2.log, tf_128x4_32M_s1.log, hybrid_128x4_32M_s1.log). The first-attempt start time is not recorded, so 'killed at about 23:38' cannot be checked.",
+          "Log files: p1_hyb_lr2e-3, p1_hyb_lr4e-3, p2_hyb_b32_lr2e-3_m, p3_hyb_b8_emb26_elr3e-3 and p2_tf_b8_lr4e-3 all have logs. p2_tf_b16_lr2e-3, p2_hybS_b32_lr2e-3_m and p1_memory_o10_b22, o8_b24, o12_b22 have no logs and no pilot JSON, and are present only in jobs_pilot1/2.json, as ADDENDUM A3 says.",
+          "FLOPs: recomputed from model.py analytic_flops_per_token with d=128, L=4, d_ff=344 (TFConfig default), V=27, T=256, K=8 gives core 1,850,112 and port 22,992 (+1.24%), matching runs\\hybrid_128x4_2M_s1.json flops fields (core_fwd 1850112.0, mem_extra_fwd 22992.0, total_fwd 1873104.0, train_est 5619312.0, mem_reads 8).",
+          "verdict.json integrity: unexpected_or_duplicate_files [], duplicate_cells [], jobs_json_used true, all match the claim that only jobs.json-named files are read and no duplicates exist. Test BPC values in the verdict table match run JSONs for memory_only s1-s3, tf 2M s1-s3 and hybrid 2M s1-s3. Six cells had finished by 23:35 (tf 2M s3 finished at 23:37:03), consistent with ADDENDUM A1.",
+          "ADDENDUM A1 says the registered verdict's B1 used only budgets with >= 2 seeds; verdict_as_registered_22-55.py lines 103, 111 and 125 confirm this. The corrected verdict has baseline_lr_sensitivity, B2 gates only (HYBRID@2M, TF@8M) and B2 descriptive extensions, as claimed.",
+          "ADDENDUM A2 weight-decay and lr claims are supported: memcore/train.py lines 157-164 put smooth.* and w_raw in a group with wd 0 and base lr a.lr_mem, mix_w (nn.Linear, not under smooth.) uses the core lr, and clipping (line 207) applies to dense params excluding ctx_emb. The frozen section 1 text (lines 20-21, 26-29) matches the statements that wd applies to core weights, that the MEMORY-ONLY row omits the 20-step warm-up, and that val-selection covers lr and batch only.",
+          "Turkish report figures: 1,6852 matches runs\\pilot_memory_o8_b22.json test_bpc 1.6851664 on test_chars 1000000; 29,8 s matches its memory build_seconds 29.83; the lr tie 2,2795 / 2,2789 matches pilots p2_tf_b8_lr2e-3 and p2_tf_b8_lr4e-3 final val_bpc (2.27949 and 2.27891) at batch 8, the registered baseline batch. The default batch of 32 makes the unlabelled p1 hybrid pilots B=32, consistent with the A3 grid statements.",
+          "INDEX.md contains an AMENDED row and the 'referenced document is committed' precondition text, as A3 states."
+        ]
+      }
+    ],
+    "verified": [
+      {
+        "title": "B2 token multiplier written as \"> 4x\" but the source value is exactly 4.0",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\README.md (thread row, line 17; B2 row of bar table, line 49) and C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md (section 1, paragraph beginning \"Eşit gradyan tokeninde\")",
+        "severity": "major",
+        "claim": "README line 17 says the memory arm at 2M \"beats the Transformer at 8M (> 4× tokens, a lower bound)\"; README line 49 labels B2 \"(> 4× tokens)\"; MEMCORE section 1 says \"(çarpan > 4×, alt sınır)\". The source gives the multiplier as exactly 4.0: 8M/2M gradient tokens = 4 with no extra term, so the strict \"> 4x\" wording and the \"lower bound\" framing are not supported by verdict.json.",
+        "evidence": "verdict.json bars.B2.\"8000000\" (B2 block): \"tf_budget\": 8000000, \"hybrid_budget\": 2000000, \"token_multiplier\": 4.0. Also bars.B2_descriptive_extensions \"hybrid@500000 vs tf@8000000\" token_multiplier 16.0 (this one matches the \"16x\" text). Arithmetic: 8,000,000 / 2,000,000 = 4.0. The write-ups in section 6.1 say \"çarpan en az 4×\" (at least 4x), which is consistent with 4.0; the README and section 1 wording is the strict version.",
+        "suggested_fix": "Change \"> 4×\" to \"4× (exactly 4 gradient tokens; the memory counting pass is not included in this multiplier)\" in README line 17 and line 49 and in MEMCORE section 1, or justify the extra term explicitly in the write-up and in verdict.json. Remove \"lower bound\" if the multiplier is exactly 4.",
+        "lens": "numbers",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed as a wording inconsistency, though not major. verdict.json bars.B2 has \"tf_budget\": 8000000, \"hybrid_budget\": 2000000, \"token_multiplier\": 4.0, which is exactly 8M/2M. The text still says \"> 4×\" with \"lower bound\" framing: README.md line 17 (\"> 4× tokens, a lower bound\") and line 49 (\"B2 (> 4× tokens)\"), and MEMCORE.tr.md line 14 (\"çarpan > 4×, alt sınır\") and line 170 (\"çarpan > 4×, alt sınır\"). The paragraph at MEMCORE.tr.md line 13 is explicitly about \"Eşit gradyan tokeninde\", where the source multiplier is exactly 4.0, so the strict \">\" is not supported by the source. The write-up does discuss an unbooked memory counting pass (line 122 and lines 298-300), which could justify a compute-based lower bound, but no document or verdict.json field states that term, and line 6.1 says \"en az 4×\" (at least 4x), so the sections disagree with each other. The 2M-vs-8M result and the PASS verdict are not affected, so severity is minor rather than major.",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "Report claims 1M characters were counted into memory; stored ranges show 4,096",
+        "file": "docs/MEMCORE.tr.md (section 7)",
+        "severity": "major",
+        "claim": "Section 7 says: \"Kazanç küçük: bellekte 90M karakter varken üstüne 1M yeni karakter sayıldı.\" The online result it cites was evaluated on 1,000,000 characters, but its stored memory ranges show only 4,096 added characters.",
+        "evidence": "results/memcore_PR-2026-11-13-01/online/online_memory_only_s1_test1000000.json: \"chars\": 1000000, \"counting_seconds\": 1.2012, \"memory_ranges_after\": [[0,90000000],[95000000,95002048],[95002048,95004096]]. audit3_protocol_claims_23-28.json (line ~160, severity major) raised the same point; the sentence is still in the report. The section 7 table row 'Sayım süresi (1M karakter) | 1,2 s' rests on the same run.",
+        "suggested_fix": "Either reconcile the counting bookkeeping and then state the true count, or write: 'the memory_ranges record after the run lists only [95,000,000, 95,004,096) (4,096 characters) although 1,000,000 characters were evaluated; the 1M-character counting claim is unconfirmed.' Keep the whole section labelled exploratory.",
+        "lens": "overclaim-consistency",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed by direct reading. docs/MEMCORE.tr.md lines 281-282 state that 1M new characters were counted on top of 90M (\"üstüne 1M yeni karakter sayıldı\") and the table row at line 277-279 reports \"Sayım süresi (1M karakter)\" as 1,2 s. The source file results/memcore_PR-2026-11-13-01/online/online_memory_only_s1_test1000000.json has \"chars\": 1000000 and \"counting_seconds\": 1.2012031999620376, but its \"memory_ranges_after\" is [[0,90000000],[95000000,95002048],[95002048,95004096]], i.e. only 4,096 characters added beyond the 90M training range. Nothing in the JSON or the report explains the gap, so the 1M counting claim is not supported by the stored record. The section is labelled exploratory, which limits impact, but the stated count and the 1.2 s timing row both rest on it. The reported problem's description of the source values is accurate.",
+          "corrected_severity": "major"
+        }
+      },
+      {
+        "title": "Report cites a step-time overhead and table-read cost that were never measured",
+        "file": "docs/MEMCORE.tr.md (sections 3, 6.2, 9)",
+        "severity": "major",
+        "claim": "Section 3 says the table-read cost was measured: \"Tablo okumanın bu makinedeki gerçek maliyeti varsayılmadı, ölçüldü (§6.2).\" Section 9 says: \"ölçülen adım-süresi ek yükü §6.2'de\" and \"saniyeler araya girmeli ölçümle desteklenmiştir\". Section 6.2 is a placeholder, and its own text says the benchmark runs after the run ends.",
+        "evidence": "docs/MEMCORE.tr.md section 6.2 opens: \"(Araya girmeli adım-süresi ölçümü koşu bittikten sonra, CPU boşken alınır: `results/memcore_PR-2026-11-13-01/bench/`.)\" No bench/ folder exists under results/memcore_PR-2026-11-13-01 (Glob). verdict.json params has \"bench\": null. Section 6.2 gives only build cost (29.8 s / 49.7 s) and no per-step or read cost.",
+        "suggested_fix": "Replace the section 3 phrase with: 'the per-step and read overhead has not been measured yet (memcore.bench not run); only the one-off counting pass is timed (section 6.2).' Replace the section 9 phrase with: 'the interleaved step-time benchmark is pending; no measured overhead is reported.'",
+        "lens": "overclaim-consistency",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "Confirmed by reading the cited sources. docs/MEMCORE.tr.md line 49-50 (section 3) says the table-read cost was \"ölçüldü (§6.2)\" (measured). Section 6.2 (lines 220-223) opens with a placeholder: the step-time measurement is to be taken \"koşu bittikten sonra\" into results/memcore_PR-2026-11-13-01/bench/, and it reports only the one-off build cost (29,8 s / 49,7 s, 921 MiB). No per-step or read cost is given. Section 9 line 302 says \"ölçülen adım-süresi ek yükü §6.2'de\" (measured step overhead is in 6.2), which is false. Line 312 says the seconds are \"araya girmeli ölçümle desteklenmiştir\" (supported by an interleaved measurement), also unsupported. Glob finds no bench/ folder under results/memcore_PR-2026-11-13-01, and verdict.json line 344 has \"bench\": null. The reported problem is accurate. Severity is major because the write-up asserts a measurement exists that does not, although line 311 partly hedges that time measurements are secondary.",
+          "corrected_severity": "major"
+        }
+      },
+      {
+        "title": "README top sentence overstates the methods shared by all threads",
+        "file": "README.md (lines 8-11)",
+        "severity": "major",
+        "claim": "README says: \"Three small-scale research threads built the same way: a **pre-registered falsifiable bar**, a **parameter/FLOP-matched** baseline, an **adversarial referee audit**, and **honest, binding limits**. ... the raw result JSONs are committed under `results/`.\" For Prizma-MemCore this is not accurate: the baseline is matched on gradient tokens, not FLOPs (the port adds +1.24% FLOPs, and 805,160 vs 795,136 params); the audits were automated small-model agents, which README itself says later (\"the audits were automated, not human\"); and the raw cells are not committed.",
+        "evidence": "Registration section 7 and INDEX row: \"The repo's commit step is owner-gated in this session\" / \"commits are owner-gated\". The environment reports C:\\Users\\Kullanıcı\\Prizma as not a git repository. Registration A2: \"The bars are stated in gradient tokens, not in FLOPs or seconds.\" Report section 5: \"Üç denetim ... hepsi oturumun yönettiği küçük-model ajanlardı, insan hakem değil.\"",
+        "suggested_fix": "Replace with: 'Three small-scale research threads built the same way: a pre-registered falsifiable bar, a matched baseline (parameter- and FLOP-matched for the earlier threads; for Prizma-MemCore matched on gradient tokens, with FLOP overhead and the counting pass reported separately), an audit (automated for Prizma-MemCore, not human), and honest, binding limits. No faked metrics — every number comes from a reproducible script; raw result JSONs are under results/ (Prizma-MemCore's cells are not yet committed; their freeze is evidenced by SHA-256).' I did not verify the parameter/FLOP matching of the two older threads.",
+        "lens": "overclaim-consistency",
+        "verdict": {
+          "refuted": false,
+          "reasoning": "The problem is partly confirmed, but the claimed severity is too high. The top sentence (README.md lines 8-11) does say \"parameter/FLOP-matched\" baseline, \"adversarial referee audit\", and \"raw result JSONs are committed under results/\" with no qualification. Several of these conflict with the README's own Prizma-MemCore material. README line 62 says the MemCore registration was \"not committed before the run\". README line 64 says \"the audits were automated, not human\". The protocol (A2) says \"The bars are stated in gradient tokens, not in FLOPs or seconds\", with the port at +1.24% FLOPs and 805,160 vs 795,136 parameters. MEMCORE.tr.md section 5 confirms the automated, non-human audits. So the blanket top-line claims do overstate the MemCore thread. However, the MemCore section and the README's table row (line 17, \"at equal gradient tokens\") disclose these caveats in the same document, and the README's own Prizma-Seq rows are not contradicted by the cited evidence. The overstatement is in a summary sentence, not a hidden misstatement of results, so it is minor rather than major. I did not verify whether the older threads' raw JSONs are committed (README line 271 says they are).",
+          "corrected_severity": "minor"
+        }
+      },
+      {
+        "title": "README build-time range mixes an exploratory pilot with a different table dtype",
+        "file": "README.md (line 28); docs/MEMCORE.tr.md (section 6.2, section 7)",
+        "severity": "major",
+        "claim": "README gives \"(30–50 s for 90M characters on an 8-core CPU)\" as a general figure. The 29.8 s end comes from an exploratory pilot with a different table config, and report section 6.2 calls it a 'kayıtlı' (registered) measurement taken with 'CPU boşken' (CPU idle). The online counting timing in section 7 implies about 108 s for 90M characters, which audit3 flagged as an unexplained 2x discrepancy; the report only says the numbers are 'not directly comparable'.",
+        "evidence": "Registration section 7: \"one MEMORY-ONLY pilot (`pilot_memory_o8_b22`, seed 0, an earlier table dtype)\". results/exploratory/memcore_2026-11-13/runs/pilot_memory_o8_b22.json: build_seconds 29.83, ram_bytes 935,771,184; the cells report ram_bytes 965,572,704 and build_seconds 49.69. The file contains no field showing the CPU was idle. Section 7 table: \"Sayım süresi (1M karakter) | 1,2 s\" (1.2 s x 90 = about 108 s).",
+        "suggested_fix": "Write: 'the one-off counting pass took 49.7 s in the registered cells (run under load); an exploratory pilot with an earlier table dtype took 29.8 s; a 1M-character online counting timing extrapolates to about 108 s and is not reconciled.' Remove the 'kayıtlı' and 'CPU boşken' labels from section 6.2 unless the idle-CPU condition is documented.",
+        "lens": "overclaim-consistency",
+        "verdict": {
+          "refuted": false,
+          "corrected_severity": "minor",
+          "reasoning": "Confirmed in part. README.md line 28 reads \"(30–50 s for 90M characters on an 8-core CPU), 921 MiB of RAM\". The 30 s end matches the exploratory pilot results/exploratory/memcore_2026-11-13/runs/pilot_memory_o8_b22.json (build_seconds 29.83, ram_bytes 935,771,184). The 50 s end matches the registered cells (build_seconds 49.69, ram_bytes 965,572,704, and 921 MiB = 965,572,704 bytes). So the README range does combine an exploratory pilot with registered-cell data without saying so. docs/MEMCORE.tr.md section 6.2 (line 220-223) does call the 29.8 s figure \"kayıtlı\" and \"CPU boşken\", and the pilot JSON has no field documenting an idle CPU, so that label is unsupported by the record. The \"earlier table dtype\" premise comes from the preregistration (docs/preregistry/2026-11-13-memcore-equal-compute.md line 132-133), not from the JSON. The JSON records count_dtype \"uint16\" for both the pilot and the registered cells, so the dtype difference is asserted in the prereg but not visible in the raw data. The README does not mention dtype at all, and section 7 (line 281-282) already says the 1.2 s counting time is not directly comparable to the batch build time. The 108 s figure is only arithmetic from the 1.2 s value, not something the report states. Net: a labeling and precision issue (exploratory figure presented as a general range, unsupported idle-CPU label), not a wrong number, so minor rather than major."
+        }
+      },
+      {
+        "title": "Memory-only arm shown with 0 gradient tokens; the B3 comparison mixes budgets and tuning",
+        "file": "README.md (line 41, lines 53-54); docs/MEMCORE.tr.md (section 6.1 table, section 1)",
+        "severity": "major",
+        "claim": "README's table row reads \"| Count memory only (no neural core, 40 fitted scalars) | 0 | 1.6783 ± 0.0004 |\", and the text says \"the Transformer core adds 0.040 on top\". The memory-only arm was fitted for 3M tokens (its own a-priori lr 0.03, B=32, wd 0, 20-step warm-up), while HYBRID trained 8M tokens with lr/batch val-tuned at 2M. So the 0.040 is a difference between two arms with different budgets and tuning, not an isolated core ablation.",
+        "evidence": "Registration section 1: \"MEMORY-ONLY | none (40 scalars) | same memory | lr 0.03, B=32, 3M tokens, wd 0\". Registration A2: \"Its 3M tokens fit 40 scalars and are not one of the gradient-token budgets\". The report section 6.1 table has \"Yalnızca sayım belleği (çekirdek yok) | 0\" with the same omission.",
+        "suggested_fix": "Change the README cell to '0 (40 scalars fitted on 3M tokens)'. Reword the 0.040 claim to: 'at 8M tokens the memory+core model is 0.040 BPC better than the memory-only model (fitted on 3M tokens, own a-priori settings); the two arms differ in budget and tuning, so this is not an isolated core ablation.'",
+        "lens": "overclaim-consistency",
+        "verdict": {
+          "refuted": false,
+          "corrected_severity": "minor",
+          "reasoning": "The quoted values match the sources. README.md line 41 reads \"| Count memory only (no neural core, 40 fitted scalars) | 0 | 1.6783 ± 0.0004 |\", and lines 53-54 read \"the Transformer core adds 0.040 on top\". The registration (docs/preregistry/2026-11-13-memcore-equal-compute.md, section 1 table, line 29) says \"MEMORY-ONLY | none (40 scalars) | same memory | lr 0.03, B=32, 3M tokens, wd 0\". Its A2 (line 178) says \"Its 3M tokens fit 40 scalars and are not one of the gradient-token budgets\". HYBRID's lr and batch are val-selected (line 27). So the arms do differ in budget and tuning, and the README cell omits the 3M figure. That is a real presentation gap. However, the registered B3 bar is defined as exactly this memory-only vs MemCore@8M comparison, and the protocol discloses the 3M budget and the fixed a-priori settings in A2. The README's \"0\" is accurate for gradient tokens, and the \"40 fitted scalars\" note is present. The claim that the 0.040 is \"not an isolated core ablation\" is a fair caveat, but the report overstates it as major: the number is correct and the design is pre-registered and disclosed. The fix is a clarifying parenthetical, so minor severity fits."
+        }
+      }
+    ],
+    "unverified_low_priority": [
+      {
+        "title": "INDEX cites descriptive 16x/64x comparisons that were not computed",
+        "file": "docs/preregistry/INDEX.md (PR-2026-11-13-01 row); docs/MEMCORE.tr.md (section 6.1 bullet B2)",
+        "severity": "major",
+        "claim": "INDEX says: \"16x/64x descriptive at seed 1\". The registered descriptive extensions were HYBRID@2M vs TF@32M (16x) and HYBRID@0.5M vs TF@32M (64x). Neither is computed: tf_128x4_32M_s1 is in missing_cells. The verdict's descriptive set is HYBRID@0.5M vs TF@2M (4x) and HYBRID@0.5M vs TF@8M (16x), both with n=3. Report section 6.1 presents the 16x as 'betimsel' but never says the registered extensions are unavailable.",
+        "evidence": "verdict.json: \"B2_descriptive_extensions\": keys \"hybrid@500000 vs tf@2000000\" and \"hybrid@500000 vs tf@8000000\", \"n_tf\": 3, \"n_hybrid\": 3; \"integrity\".\"missing_cells\" includes \"tf_128x4_32M_s1\". No 64x value exists anywhere. Registration section 4 (B2 descriptive extensions) lists the TF@32M comparisons.",
+        "suggested_fix": "INDEX: replace '16x/64x descriptive at seed 1' with 'descriptive: HYBRID@0.5M vs TF@8M (16x, n=3) and vs TF@2M (4x); the registered TF@32M extensions (16x, 64x) are not yet computable (32M cells running).' Report 6.1: add one sentence saying the 16x shown is a substitute comparison, not the registered HYBRID@2M vs TF@32M.",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Report says the post-run hash verification result is in section 6.1; it is not",
+        "file": "docs/MEMCORE.tr.md (section 5 item 3, section 6.1)",
+        "severity": "major",
+        "claim": "Section 5 says: \"Koşudan sonra `memcore.register --verify` ile yeniden hesaplanır; sonucu §6.1'de.\" Section 6.1 contains no verify result (only a 'Bütünlük' bullet about file names).",
+        "evidence": "docs/MEMCORE.tr.md section 6.1 (full text): no hash or --verify output. results/memcore_PR-2026-11-13-01/finalize.log contains only three 'finalize armed' lines, no verification result. Registration A3 says the post-run check will list verdict.py, the registration document and INDEX.md as changed.",
+        "suggested_fix": "Either add the --verify output (changed and unchanged files) to section 6.1, or change section 5 to: 'the post-run --verify has not yet been run; its result will be added here.'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Section 10 cites pre-registered un-thresholded cells that do not exist yet",
+        "file": "docs/MEMCORE.tr.md (section 10, row K2)",
+        "severity": "major",
+        "claim": "Row K2's evidence is \"Keşif pilotu (§6.3) + ön-kayıtlı koşuda eşiksiz hücreler (§6.1)\". Section 6.1 has no hash-embedding (+EMB) row, and those cells are not in the verdict.",
+        "evidence": "verdict.json integrity.missing_cells includes \"hybrid_emb_128x4_2M_s1\", \"hybrid_emb_128x4_8M_s1\", \"tf_emb_128x4_2M_s1\", \"tf_emb_128x4_8M_s1\". Section 6.1 bullet: \"Hash-gömmeli Transformer ... eşik dışıdır; bittiklerinde ... eklenir.\"",
+        "suggested_fix": "Change K2's evidence to: 'Exploratory pilot only (§6.3); the registered +EMB cells (§6.1 when run) are not yet available.'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Step-time benchmark cited as existing evidence but no output exists",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md",
+        "severity": "major",
+        "claim": "ADDENDUM A2 (line 187-188) says the port's measured step-time overhead 'is reported from the interleaved benchmark'; ADDENDUM A4 (line 215) says 'timing claims rest on the separate interleaved benchmark'. Neither cited benchmark output exists.",
+        "evidence": "No bench output under C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01 (no bench/ directory, no *bench* file in results/ except unrelated gpu_bench.json and local_apu_2026-09-03 files). verdict.json params has \"bench\": null and compute_accounting notes 'see bench for clean ratios'. MEMCORE.tr.md line 220-221 says the step-time measurement 'koşu bittikten sonra, CPU boşken alınır' (will be taken after the run finishes), i.e. still pending.",
+        "suggested_fix": "Reword A2 and A4 to say the interleaved benchmark is planned and not yet run, and state that no measured step-time overhead is available yet; or add the bench output and cite its path.",
+        "lens": "addenda-facts"
+      },
+      {
+        "title": "Pre-freeze test-printing probes omitted from English corrections; 'first and only configuration' not reconciled",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md",
+        "severity": "major",
+        "claim": "ADDENDUM A2 (line 198-199) says the memory configuration (orders 1-8, 2^22) 'is the first and only one evaluated before freezing'. Frozen section 7 (line 132-134) discloses that one pilot printed test BPC 1.6852 AND 'four 2-step throughput probes printed test BPC on 20k characters'. The English A3 correction list (line 192-211) does not mention the four probes at all.",
+        "evidence": "The four probes' result or job files cannot be found: no file under results/exploratory/memcore_2026-11-13 has test_chars 20000 (the only test_chars 0 or 1000000 JSON/job entries are the pilots). Their memory configuration (orders/bits) is therefore not recorded anywhere a reader can check, so the 'first and only one evaluated' claim cannot be verified against them. The Turkish report (MEMCORE.tr.md line 135-136) discloses the probes, but the English addendum does not.",
+        "suggested_fix": "Add the four probes to the A3 disclosure list in English, with their configuration and the path to their logs or JSON (or state that no record exists); qualify 'first and only one evaluated' accordingly.",
+        "lens": "addenda-facts"
+      },
+      {
+        "title": "\"8-core CPU\" claim has no source in the results",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\README.md (Prizma-MemCore section, first bullet \"Memory\")",
+        "severity": "minor",
+        "claim": "README says the one-pass count build takes \"30–50 s for 90M characters on an 8-core CPU\". The gated run files record \"threads\": 3 and no core count; verdict.json has no hardware field.",
+        "evidence": "Gated run JSONs (e.g. runs/hybrid_128x4_2M_s1.json): \"threads\": 3. Build timings that do match: memory.build_seconds 49.69051450000552 (gated runs); exploratory pilot results/exploratory/memcore_2026-11-13/runs/pilot_memory_o8_b22.json build_seconds 29.82889669999713 (so \"30–50 s\" range is supported). No file in the gated set states 8 cores.",
+        "suggested_fix": "Either cite the machine's core count from a recorded source, or drop \"8-core\" and say the timings were taken with 3 training threads on a shared CPU (the sources say the machine was shared).",
+        "lens": "numbers"
+      },
+      {
+        "title": "Baseline 'not weak' conclusion rests on one seed",
+        "file": "docs/MEMCORE.tr.md (section 6.1 bullet)",
+        "severity": "minor",
+        "claim": "Section 6.1 says: \"Baseline lr yüzünden zayıf değil. lr 4e-3 ile koşulan duyarlılık hücresi (1,990) kayıtlı lr 2e-3 ortalamasını (1,977) geçmedi.\" That is one seed at one alternative lr.",
+        "evidence": "verdict.json baseline_lr_sensitivity: \"n\": 1; tf-lr0.004@8000000 has \"test_bpc_sd\": null. Registration section 2 defines this cell as a sensitivity check, not a gated test.",
+        "suggested_fix": "Write: 'a single-seed lr 4e-3 sensitivity run (1.990) did not beat the registered lr 2e-3 mean (1.977); the baseline was tuned only at 2M and not re-tuned at 8M.'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Bit-identity claim is broader than the test",
+        "file": "README.md (line 32)",
+        "severity": "minor",
+        "claim": "README says: \"With the memory switched off the model is bit-identical to the baseline.\" The test (test_baseline_arm_is_exactly_the_repo_transformer) checks MemCoreLM(K=0) against Transformer at d=32, L=2, after loading the state dict, plus equal initialisation under the same seed. It does not test a memory switch in the K>0 model, and not the 128x4 configuration.",
+        "evidence": "tests/test_memcore.py lines 168-181: cfg = TFConfig(vocab=V, d_model=32, n_layers=2, n_heads=4, max_len=64, rope=True); ours = MemCoreLM(cfg, K=0).",
+        "suggested_fix": "Write: 'a MemCoreLM built with K=0 (no memory inputs) matches seq.transformer.Transformer exactly in forward pass and initialisation (test at d=32; see tests/test_memcore.py).'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "README calls the core 'unchanged' and omits the port's parameters",
+        "file": "README.md (line 30)",
+        "severity": "minor",
+        "claim": "README says: \"the repo's standing Transformer (`seq.transformer`, 795,136 parameters), unchanged, which receives the memory's smoothed prediction ...\" The hybrid arm has 805,160 parameters.",
+        "evidence": "verdict.json table, arm hybrid: \"n_params\": 805160. Report section 5 table: \"hibritte port ile 805.160\". Registration section 1: \"+ ~10k port params\".",
+        "suggested_fix": "Write: 'the repo's standing Transformer core (795,136 parameters) plus a ~10k-parameter memory port (805,160 total)'.",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Scope ceiling stated two ways",
+        "file": "README.md (line 56); docs/MEMCORE.tr.md (section 9)",
+        "severity": "minor",
+        "claim": "README says: \"The registered claim covers ≤ 8M gradient tokens\". Report section 9 says the experiment covers: \"8 çekirdekli bir CPU'da ≤32M gradyan tokeni\". Registration section 6 gives budgets <= 32M.",
+        "evidence": "Registration section 6 and section 9 of the report (32M cells are descriptive and not finished).",
+        "suggested_fix": "Use one wording in both: 'gated claim: 2M and 8M gradient tokens; descriptive runs up to 32M, not finished.'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Memory size given in two units",
+        "file": "docs/MEMCORE.tr.md (section 4 diagram)",
+        "severity": "minor",
+        "claim": "Section 4 diagram says \"sayım tabloları (RAM, ~0,9 GB)\", while sections 1, 6.2 and 9 use \"921 MiB\". 921 MiB is about 0.97 GB in decimal units.",
+        "evidence": "runs/*.json ram_bytes 965,572,704 = 921.0 MiB. Audit3 (line ~494) flagged this unit inconsistency.",
+        "suggested_fix": "Use '921 MiB' everywhere.",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Killed-pilot names differ from the corrected list",
+        "file": "docs/MEMCORE.tr.md (section 5, 'Yarıda kesilen pilotlar')",
+        "severity": "minor",
+        "claim": "Section 5 lists \"`p1_memory_o10/o12/b24` hiç başlamadı\". Addendum A3 corrects these to p1_memory_o10_b22, p1_memory_o8_b24 and p1_memory_o12_b22, and also records a duplicate start of p2_tf_b8_lr4e-3, which section 5 omits.",
+        "evidence": "Registration A3: \"`p1_memory_o10_b22` / `o8_b24` / `o12_b22` **never started**\" and \"a duplicate start of `p2_tf_b8_lr4e-3`\".",
+        "suggested_fix": "Use the A3 names and add the duplicate-start line.",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "README process disclosure understates test contact",
+        "file": "README.md (lines 61-64)",
+        "severity": "minor",
+        "claim": "README says: \"Process deviations (all disclosed in the pre-registration addenda): ... one memory-only test number had been seen before freezing\". Section 5 and registration section 7 also list four 2-step throughput probes that printed test BPC on 20k characters, and that disclosure is in the frozen section 7 body, not in the addenda.",
+        "evidence": "Registration section 7: \"four 2-step throughput probes printed test BPC on 20,000 characters\" (quoted as 'four 2-step throughput probes printed test BPC on 20k characters'). Report section 5 mentions the probes.",
+        "suggested_fix": "Write: 'one memory-only pilot and four short throughput probes printed test BPC before freezing (registration section 7); this is disclosed in section 7 and the addenda.'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Verdict and INDEX do not state the pre-registration ID",
+        "file": "results/memcore_PR-2026-11-13-01/verdict.json",
+        "severity": "minor",
+        "claim": "POLICY.md requires that every LANE-CLAIM verdict 'cites its INDEX id and artifact path'. verdict.json has no INDEX reference; the id appears only inside its path strings ('results/memcore_PR-2026-11-13-01/runs').",
+        "evidence": "Grep of verdict.json for 'PR-2026-11-13' returns 2 hits, both 'out' and 'runs' path strings in params.",
+        "suggested_fix": "Add a field such as \"registry_id\": \"PR-2026-11-13-01\" to verdict.json (in a new verdict, without changing bars), or note the omission in INDEX.",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "INDEX points to a tables.md that does not exist",
+        "file": "docs/preregistry/INDEX.md (PR-2026-11-13-01 row)",
+        "severity": "minor",
+        "claim": "INDEX says the reported-only cells and timing are at \"results/memcore_PR-2026-11-13-01/tables.md\" in the present tense. The file does not exist; the report says it will be written when the cells finish.",
+        "evidence": "Glob of results/memcore_PR-2026-11-13-01/* lists no tables.md (only jobs.json, jobs_resume.json, REGISTRATION.json, finalize.log, verdict.json). Report section 1: \"bitince tables.md, frontier.png ... güncellenir.\"",
+        "suggested_fix": "Write: 'reported-only cells and timing: results/memcore_PR-2026-11-13-01/tables.md (to be written when the cells finish).'",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Stale count of missing reported cells in report section 1",
+        "file": "docs/MEMCORE.tr.md (section 1)",
+        "severity": "minor",
+        "claim": "Section 1 says: \"Eşik dışı 9 hücre — 32M, küçük çekirdek, hash-gömme — koşmaya devam ediyor\". The verdict (00:47) lists 9 missing cells, including hybrid_64x2_8M_s1-s3, but runs/hybrid_64x2_8M_s1.json, _s2.json and _s3.json now exist on disk.",
+        "evidence": "Glob results/memcore_PR-2026-11-13-01/runs/* lists hybrid_64x2_8M_s1..s3.json; verdict.json integrity.missing_cells lists them as missing.",
+        "suggested_fix": "Update the count and the list when tables.md is regenerated; state the verdict's snapshot time (00:47) next to the count.",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Counting-pass breakdown in section 6.3 does not match its source",
+        "file": "docs/MEMCORE.tr.md (section 6.3, row 'MemCore v2 sondası')",
+        "severity": "minor",
+        "claim": "The row says: \"kelime kovaları 34 s + sayım 88 s + uydurma 150 s ≈ 4,5 dk\". The v2 profile source sums to about 4.0 min (fit 150.4 s + build 87.6 s + word_rows 2.1 s = 240 s); the 34 s word-bucket figure is not in that file.",
+        "evidence": "results/exploratory/memcore_2026-11-13/v2/v2_profile_tok3000k_s0.json: memory_build_seconds 87.58, fit_seconds 150.38, word_rows_seconds 2.13. Audit3 (line ~421-422) raised the same point.",
+        "suggested_fix": "Cite the file the 34 s came from, or recompute the total from the v2 profile file (about 4.0 min).",
+        "lens": "overclaim-consistency"
+      },
+      {
+        "title": "Pilot dtype claim contradicted by pilot JSON",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md",
+        "severity": "minor",
+        "claim": "Frozen section 7 (line 133) says the test-printing pilot ran with 'an earlier table dtype'. ADDENDUM A2 (line 199-200) says the pilot 'used this same configuration'. The addenda do not correct the frozen 'earlier table dtype' statement.",
+        "evidence": "results\\exploratory\\memcore_2026-11-13\\runs\\pilot_memory_o8_b22.json lines 22 and 58 both record \"count_dtype\": \"uint16\", the same as the registered runs (for example runs\\hybrid_128x4_2M_s1.json, count_dtype uint16). The pilot's orders (1-8), bits (22), seed (0), wd (0.0) also match. So the pilot JSON supports A2 and contradicts the frozen dtype statement, which is left uncorrected.",
+        "suggested_fix": "Add an A3 item stating that the frozen 'earlier table dtype' phrase is wrong: the pilot JSON records uint16, the same as the registered configuration.",
+        "lens": "addenda-facts"
+      },
+      {
+        "title": "Turkish report misnames the never-started memory pilots",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\MEMCORE.tr.md",
+        "severity": "minor",
+        "claim": "Line 154 of the Turkish 'Açıklamalar' list says '`p1_memory_o10/o12/b24` hiç başlamadı' (never started).",
+        "evidence": "jobs_pilot1.json defines p1_memory_o10_b22 (--orders 1-10 --bits 22), p1_memory_o8_b24 (--orders 1-8 --bits 24) and p1_memory_o12_b22 (--orders 1-12 --bits 22). The English ADDENDUM A3 (line 195-196) names them correctly as 'p1_memory_o10_b22 / o8_b24 / o12_b22'. The Turkish shorthand drops o8_b24 and attaches b24 to the wrong entries. The same shorthand is copied from frozen section 7 line 131.",
+        "suggested_fix": "Replace the Turkish shorthand with the three exact names from jobs_pilot1.json, matching ADDENDUM A3.",
+        "lens": "addenda-facts"
+      },
+      {
+        "title": "32M cells' OS priority change not recorded in any file",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md",
+        "severity": "minor",
+        "claim": "ADDENDUM A4 (line 213-214): 'At 23:11 the two 32M cells were given a higher OS process priority so that they finish; wall-clock seconds of the other cells are inflated by that.'",
+        "evidence": "results\\memcore_PR-2026-11-13-01\\finalize.log has three lines only: '23:13:45 finalize armed', '23:33:00 finalize armed', '23:41:03 finalize armed'. No 23:11 entry and no priority record. The 32M logs (logs\\tf_128x4_32M_s1.log, logs\\hybrid_128x4_32M_s1.log) contain only step lines and no priority entry. The claim cannot be verified from the artifacts.",
+        "suggested_fix": "Record the priority change (time, cells, command) in finalize.log or an audit file, or mark A4's priority statement as unverified.",
+        "lens": "addenda-facts"
+      },
+      {
+        "title": "Verdict timestamp older than data it contains",
+        "file": "C:\\Users\\Kullanıcı\\Prizma\\results\\memcore_PR-2026-11-13-01\\verdict.json",
+        "severity": "minor",
+        "claim": "The task context says the verdict was computed at 2026-11-14 00:47. verdict.json includes hybrid_128x4_8M_s3 (test_bpc 1.6370877023490025), whose run JSON records \"finished\": \"2026-11-14T00:47:27\".",
+        "evidence": "runs\\hybrid_128x4_8M_s3.json line 151: \"finished\": \"2026-11-14T00:47:27\". verdict.json line 70-76 and integrity.missing_cells (which omits hybrid_128x4_8M_s3) show it was read. So the verdict was written at or after 00:47:27, not at 00:47 as stated.",
+        "suggested_fix": "Correct the stated verdict time to after 00:47:27 (or give the exact time from verdict.json's mtime).",
+        "lens": "addenda-facts"
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Find"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "find:numbers",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a075f54ceabe016cd",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607289215,
+      "queuedAt": 1794607288219,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607381646,
+      "tokens": 184667,
+      "toolCalls": 27,
+      "durationMs": 92415,
+      "resultPreview": "{\"findings\":[{\"title\":\"B2 token multiplier written as \\\"> 4x\\\" but the source value is exactly 4.0\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\README.md (thread row, line 17; B2 row of bar table, line 49) and C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\docs\\\\MEMCORE.tr.md (section 1, paragraph beginning \\\"Eşit gradyan tokeninde\\\")\",\"severity\":\"major\",\"claim\":\"README line 17 says the memory arm at 2M \\\"beats the Tran…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "find:overclaim-consistency",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a607287a88a6325bc",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607289218,
+      "queuedAt": 1794607288220,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607581846,
+      "tokens": 197832,
+      "toolCalls": 24,
+      "durationMs": 291252,
+      "resultPreview": "{\"findings\":[{\"title\":\"Report claims 1M characters were counted into memory; stored ranges show 4,096\",\"file\":\"docs/MEMCORE.tr.md (section 7)\",\"severity\":\"major\",\"claim\":\"Section 7 says: \\\"Kazanç küçük: bellekte 90M karakter varken üstüne 1M yeni karakter sayıldı.\\\" The online result it cites was evaluated on 1,000,000 characters, but its stored memory ranges show only 4,096 added characters.\",\"ev…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "find:addenda-facts",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a2bb136fba8071007",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607289222,
+      "queuedAt": 1794607288220,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607568144,
+      "tokens": 197737,
+      "toolCalls": 51,
+      "durationMs": 277544,
+      "resultPreview": "{\"findings\":[{\"title\":\"Step-time benchmark cited as existing evidence but no output exists\",\"file\":\"C:\\\\Users\\\\Kullanıcı\\\\Prizma\\\\docs\\\\preregistry\\\\2026-11-13-memcore-equal-compute.md\",\"severity\":\"major\",\"claim\":\"ADDENDUM A2 (line 187-188) says the port's measured step-time overhead 'is reported from the interleaved benchmark'; ADDENDUM A4 (line 215) says 'timing claims rest on the separate inter…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "verify:numbers:0",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a315d2dea89d1d705",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607582166,
+      "queuedAt": 1794607581923,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed as a wording inconsistency, though not major. ver…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607599152,
+      "tokens": 83739,
+      "toolCalls": 5,
+      "durationMs": 16979,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed as a wording inconsistency, though not major. verdict.json bars.B2 has \\\"tf_budget\\\": 8000000, \\\"hybrid_budget\\\": 2000000, \\\"token_multiplier\\\": 4.0, which is exactly 8M/2M. The text still says \\\"> 4×\\\" with \\\"lower bound\\\" framing: README.md line 17 (\\\"> 4× tokens, a lower bound\\\") and line 49 (\\\"B2 (> 4× tokens)\\\"), and MEMCORE.tr.md line 14 (\\\"çarpan > 4×…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "verify:overclaim-consistency:1",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a6b5140adf9e652b5",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607582168,
+      "queuedAt": 1794607581924,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed by direct reading. docs/MEMCORE.tr.md lines 281-2…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607598765,
+      "tokens": 79883,
+      "toolCalls": 4,
+      "durationMs": 14762,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed by direct reading. docs/MEMCORE.tr.md lines 281-282 state that 1M new characters were counted on top of 90M (\\\"üstüne 1M yeni karakter sayıldı\\\") and the table row at line 277-279 reports \\\"Sayım süresi (1M karakter)\\\" as 1,2 s. The source file results/memcore_PR-2026-11-13-01/online/online_memory_only_s1_test1000000.json has \\\"chars\\\": 1000000 and \\\"countin…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "verify:overclaim-consistency:2",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a1245b669537878fe",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607582169,
+      "queuedAt": 1794607581924,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Confirmed by reading the cited sources. docs/MEMCORE.tr.md …",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607598946,
+      "tokens": 83300,
+      "toolCalls": 7,
+      "durationMs": 14934,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"Confirmed by reading the cited sources. docs/MEMCORE.tr.md line 49-50 (section 3) says the table-read cost was \\\"ölçüldü (§6.2)\\\" (measured). Section 6.2 (lines 220-223) opens with a placeholder: the step-time measurement is to be taken \\\"koşu bittikten sonra\\\" into results/memcore_PR-2026-11-13-01/bench/, and it reports only the one-off build cost (29,8 s / 49,7 s, 9…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 7,
+      "label": "verify:overclaim-consistency:3",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a824a1ae0d580ef6c",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607582170,
+      "queuedAt": 1794607581925,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "The problem is partly confirmed, but the claimed severity i…",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607610429,
+      "tokens": 104925,
+      "toolCalls": 5,
+      "durationMs": 26408,
+      "resultPreview": "{\"refuted\":false,\"reasoning\":\"The problem is partly confirmed, but the claimed severity is too high. The top sentence (README.md lines 8-11) does say \\\"parameter/FLOP-matched\\\" baseline, \\\"adversarial referee audit\\\", and \\\"raw result JSONs are committed under results/\\\" with no qualification. Several of these conflict with the README's own Prizma-MemCore material. README line 62 says the MemCore …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 8,
+      "label": "verify:overclaim-consistency:4",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a54ea1fa640531638",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607582171,
+      "queuedAt": 1794607581925,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "minor",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607614425,
+      "tokens": 88229,
+      "toolCalls": 9,
+      "durationMs": 30398,
+      "resultPreview": "{\"refuted\":false,\"corrected_severity\":\"minor\",\"reasoning\":\"Confirmed in part. README.md line 28 reads \\\"(30–50 s for 90M characters on an 8-core CPU), 921 MiB of RAM\\\". The 30 s end matches the exploratory pilot results/exploratory/memcore_2026-11-13/runs/pilot_memory_o8_b22.json (build_seconds 29.83, ram_bytes 935,771,184). The 50 s end matches the registered cells (build_seconds 49.69, ram_bytes…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 9,
+      "label": "verify:overclaim-consistency:5",
+      "phaseIndex": 2,
+      "phaseTitle": "Verify",
+      "agentId": "a26914e1f5cecab7c",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794607582172,
+      "queuedAt": 1794607581926,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "minor",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). A pre-registered experiment PR-2026-11-13-01 (protocol: C:\\Users\\Kullanıcı\\Prizma\\docs\\preregistry\\2026-11-13-memcore-equal-compute.md, with two dated ADDENDUM sections at the end) compared a Transformer baseline (\"tf\") with the same core plus a count memory (\"hybrid\") and a memory-only arm on text8. The gated verdict was computed at 2026-11…",
+      "promptFramed": true,
+      "lastProgressAt": 1794607600424,
+      "tokens": 81818,
+      "toolCalls": 6,
+      "durationMs": 16392,
+      "resultPreview": "{\"refuted\":false,\"corrected_severity\":\"minor\",\"reasoning\":\"The quoted values match the sources. README.md line 41 reads \\\"| Count memory only (no neural core, 40 fitted scalars) | 0 | 1.6783 ± 0.0004 |\\\", and lines 53-54 read \\\"the Transformer core adds 0.040 on top\\\". The registration (docs/preregistry/2026-11-13-memcore-equal-compute.md, section 1 table, line 29) says \\\"MEMORY-ONLY | none (40 sc…"
+    }
+  ],
+  "totalTokens": 1102130,
+  "totalToolCalls": 138
+}

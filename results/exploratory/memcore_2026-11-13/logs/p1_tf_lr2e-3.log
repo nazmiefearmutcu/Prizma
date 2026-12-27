@@ -1,0 +1,7 @@
+[p1_tf_lr2e-3] step 15/244 tok 0.12M train 4.1423 val 4.1230 t 13s
+[p1_tf_lr2e-3] step 30/244 tok 0.25M train 3.5907 val 3.6025 t 24s
+[p1_tf_lr2e-3] step 61/244 tok 0.50M train 3.3049 val 3.3095 t 49s
+[p1_tf_lr2e-3] step 122/244 tok 1.00M train 2.8658 val 2.8710 t 114s
+[p1_tf_lr2e-3] step 183/244 tok 1.50M train 2.6451 val 2.6452 t 179s
+[p1_tf_lr2e-3] step 244/244 tok 2.00M train 2.5557 val 2.5319 t 246s
+[p1_tf_lr2e-3] DONE params 795136 tokens 2.00M train 246s (8110 tok/s) val 2.5468 test skipped

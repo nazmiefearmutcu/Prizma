@@ -1,0 +1,10 @@
+/usr/bin/python3 -u -m memcore.train_gpu --arm hybrid --tokens 2000000 --seed 2 --lr 0.00025 --lr_mem 0.03 --d 384 --layers 6 --heads 6 --batch 8 --val_chars 50000 --final_val_chars 200000 --orders 1-8 --bits 22 --test_chars 1000000 --name L_hybrid_2M_s2 --device cuda --out_dir /content/drive/MyDrive/prizma_scale_PR-2026-11-29-01/runs --threads 2
+/content/prizma/memcore/train_gpu.py:74: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  self.rows = [torch.from_numpy(np.ascontiguousarray(rows[k])).to(self.device) for k in self.orders]
+[L_hybrid_2M_s2] step 61/976 tok 0.12M train 1.7568 val 1.7323 t 6s
+[L_hybrid_2M_s2] step 122/976 tok 0.25M train 1.5636 val 1.6589 t 10s
+[L_hybrid_2M_s2] step 244/976 tok 0.50M train 1.7097 val 1.6599 t 18s
+[L_hybrid_2M_s2] step 488/976 tok 1.00M train 1.6776 val 1.6455 t 41s
+[L_hybrid_2M_s2] step 732/976 tok 1.50M train 1.6845 val 1.6339 t 63s
+[L_hybrid_2M_s2] step 976/976 tok 2.00M train 1.6988 val 1.6301 t 89s
+[L_hybrid_2M_s2] DONE params 10662184 tokens 2.00M train 89s (22438 tok/s) val 1.5961 test 1.6559

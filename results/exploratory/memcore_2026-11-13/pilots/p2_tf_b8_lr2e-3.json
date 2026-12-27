@@ -1,0 +1,116 @@
+{
+ "name": "p2_tf_b8_lr2e-3",
+ "arm": "tf",
+ "seed": 0,
+ "config": {
+  "arm": "tf",
+  "name": "p2_tf_b8_lr2e-3",
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "T": 256,
+  "batch": 8,
+  "tokens": 2000000,
+  "lr": 0.002,
+  "lr_mem": null,
+  "save_ckpt": false,
+  "wd": 0.1,
+  "clip": 1.0,
+  "warmup": 100,
+  "seed": 0,
+  "threads": 4,
+  "orders": "1-8",
+  "bits": 22,
+  "count_dtype": "uint16",
+  "val_chars": 50000,
+  "final_val_chars": 500000,
+  "test_chars": 0,
+  "out_dir": "results/exploratory/memcore_2026-11-13/pilots",
+  "no_save": false,
+  "quiet": false
+ },
+ "n_params": 795136,
+ "n_steps": 976,
+ "tokens": 1998848,
+ "orders": [],
+ "flops": {
+  "core_fwd": 1850112.0,
+  "mem_extra_fwd": 0.0,
+  "total_fwd": 1850112.0,
+  "train_est": 5550336.0,
+  "mem_reads": 0
+ },
+ "memory": null,
+ "curve": [
+  {
+   "step": 61,
+   "tokens": 124928,
+   "train_s": 27.2,
+   "cpu_s": 63.84,
+   "train_loss_bpc": 3.44962285152669,
+   "val_bpc": 3.507117365423502
+  },
+  {
+   "step": 122,
+   "tokens": 249856,
+   "train_s": 59.47,
+   "cpu_s": 134.23,
+   "train_loss_bpc": 3.2495654087717347,
+   "val_bpc": 3.2057368272853948
+  },
+  {
+   "step": 244,
+   "tokens": 499712,
+   "train_s": 112.83,
+   "cpu_s": 263.34,
+   "train_loss_bpc": 2.7806124034621744,
+   "val_bpc": 2.8382512157633935
+  },
+  {
+   "step": 488,
+   "tokens": 999424,
+   "train_s": 217.21,
+   "cpu_s": 522.48,
+   "train_loss_bpc": 2.5194065291929477,
+   "val_bpc": 2.5709924303456533
+  },
+  {
+   "step": 732,
+   "tokens": 1499136,
+   "train_s": 339.72,
+   "cpu_s": 785.0,
+   "train_loss_bpc": 2.4749577850601057,
+   "val_bpc": 2.3751827246960513
+  },
+  {
+   "step": 976,
+   "tokens": 1998848,
+   "train_s": 447.47,
+   "cpu_s": 1040.42,
+   "train_loss_bpc": 2.419755137751463,
+   "val_bpc": 2.30351914557985
+  }
+ ],
+ "torch": "2.14.0+cpu",
+ "threads": 4,
+ "started": "2026-11-13T22:27:54",
+ "train_seconds": 447.46749089998775,
+ "cpu_seconds": 1040.421875,
+ "mem_lookup_seconds": 0.0,
+ "tok_per_s": 4467.02395291272,
+ "val_bpc": 2.27948846278568,
+ "test_bpc": null,
+ "val_chars": 500000,
+ "test_chars": 0,
+ "val_scored": 499968,
+ "test_scored": 0,
+ "val_range": [
+  90000000,
+  90499968
+ ],
+ "test_range": [
+  95000000,
+  95000000
+ ],
+ "finished": "2026-11-13T22:36:28"
+}

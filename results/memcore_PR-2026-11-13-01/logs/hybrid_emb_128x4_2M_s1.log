@@ -1,0 +1,7 @@
+[hybrid_emb_128x4_2M_s1] step 61/976 tok 0.12M train 1.5946 val 1.6790 t 41s
+[hybrid_emb_128x4_2M_s1] step 122/976 tok 0.25M train 1.7939 val 1.6558 t 72s
+[hybrid_emb_128x4_2M_s1] step 244/976 tok 0.50M train 1.7489 val 1.6489 t 157s
+[hybrid_emb_128x4_2M_s1] step 488/976 tok 1.00M train 1.6338 val 1.6381 t 336s
+[hybrid_emb_128x4_2M_s1] step 732/976 tok 1.50M train 1.5518 val 1.6333 t 515s
+[hybrid_emb_128x4_2M_s1] step 976/976 tok 2.00M train 1.6343 val 1.6323 t 647s
+[hybrid_emb_128x4_2M_s1] DONE params 42748200 tokens 2.00M train 647s (3089 tok/s) val 1.5987 test 1.6608

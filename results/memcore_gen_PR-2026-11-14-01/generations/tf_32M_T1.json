@@ -1,0 +1,12 @@
+{
+ "model": "tf_32M",
+ "ckpt": "tf_128x4_32M_s1.pt",
+ "arm": "tf",
+ "temperature": 1.0,
+ "seed": 20261114,
+ "n_prompts": 160,
+ "g_len": 320,
+ "seconds": 426.09770410000056,
+ "threads": 3,
+ "when": "2026-11-14T12:48:32"
+}

@@ -1,0 +1,12 @@
+{
+ "model": "tf_8M",
+ "ckpt": "tf_128x4_8M_s1.pt",
+ "arm": "tf",
+ "temperature": 0.8,
+ "seed": 20261114,
+ "n_prompts": 160,
+ "g_len": 320,
+ "seconds": 472.8895412999991,
+ "threads": 3,
+ "when": "2026-11-14T12:24:46"
+}

@@ -1,0 +1,119 @@
+{
+ "name": "tf_128x4_2M_s2",
+ "arm": "tf",
+ "seed": 2,
+ "config": {
+  "arm": "tf",
+  "name": "tf_128x4_2M_s2",
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "T": 256,
+  "batch": 8,
+  "tokens": 2000000,
+  "lr": 0.002,
+  "lr_mem": null,
+  "save_ckpt": false,
+  "emb_orders": "",
+  "emb_bits": 16,
+  "emb_lr": null,
+  "wd": 0.1,
+  "clip": 1.0,
+  "warmup": 100,
+  "seed": 2,
+  "threads": 3,
+  "orders": "1-8",
+  "bits": 22,
+  "count_dtype": "uint16",
+  "val_chars": 50000,
+  "final_val_chars": 200000,
+  "test_chars": 1000000,
+  "out_dir": "results/memcore_PR-2026-11-13-01/runs",
+  "no_save": false,
+  "quiet": false
+ },
+ "n_params": 795136,
+ "n_steps": 976,
+ "tokens": 1998848,
+ "orders": [],
+ "flops": {
+  "core_fwd": 1850112.0,
+  "mem_extra_fwd": 0.0,
+  "total_fwd": 1850112.0,
+  "train_est": 5550336.0,
+  "mem_reads": 0
+ },
+ "memory": null,
+ "curve": [
+  {
+   "step": 61,
+   "tokens": 124928,
+   "train_s": 43.7,
+   "cpu_s": 62.73,
+   "train_loss_bpc": 3.553267508138558,
+   "val_bpc": 3.5107399877344085
+  },
+  {
+   "step": 122,
+   "tokens": 249856,
+   "train_s": 81.69,
+   "cpu_s": 120.69,
+   "train_loss_bpc": 3.1019093599081686,
+   "val_bpc": 3.15517067705332
+  },
+  {
+   "step": 244,
+   "tokens": 499712,
+   "train_s": 168.73,
+   "cpu_s": 248.03,
+   "train_loss_bpc": 2.879459088080272,
+   "val_bpc": 2.84340762396731
+  },
+  {
+   "step": 488,
+   "tokens": 999424,
+   "train_s": 346.65,
+   "cpu_s": 502.89,
+   "train_loss_bpc": 2.6071615367089502,
+   "val_bpc": 2.5680914495678167
+  },
+  {
+   "step": 732,
+   "tokens": 1499136,
+   "train_s": 511.76,
+   "cpu_s": 755.31,
+   "train_loss_bpc": 2.4973272244925293,
+   "val_bpc": 2.373796364294423
+  },
+  {
+   "step": 976,
+   "tokens": 1998848,
+   "train_s": 674.51,
+   "cpu_s": 992.89,
+   "train_loss_bpc": 2.358238491381694,
+   "val_bpc": 2.288179380163842
+  }
+ ],
+ "torch": "2.14.0+cpu",
+ "threads": 3,
+ "started": "2026-11-13T22:57:56",
+ "train_seconds": 674.5141786000313,
+ "cpu_seconds": 992.890625,
+ "mem_lookup_seconds": 0.0,
+ "tok_per_s": 2963.3891523950647,
+ "val_bpc": 2.2583624318274476,
+ "test_bpc": 2.2877907242205957,
+ "val_chars": 200000,
+ "test_chars": 1000000,
+ "val_scored": 199936,
+ "test_scored": 999936,
+ "val_range": [
+  90000000,
+  90199936
+ ],
+ "test_range": [
+  95000000,
+  95999936
+ ],
+ "finished": "2026-11-13T23:12:33"
+}

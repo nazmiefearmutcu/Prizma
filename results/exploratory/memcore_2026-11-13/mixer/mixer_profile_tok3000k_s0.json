@@ -1,0 +1,13 @@
+{
+ "lane": "EXPLORATORY",
+ "what": "attention-free mixers over the count memory",
+ "kind": "profile",
+ "n_params": 848,
+ "tokens": 2998272,
+ "val_bpc": 1.6311627772321138,
+ "val_chars": 500000,
+ "train_seconds": 125.07473150000442,
+ "seed": 0,
+ "lr": 0.01,
+ "when": "2026-11-13T23:02:45"
+}

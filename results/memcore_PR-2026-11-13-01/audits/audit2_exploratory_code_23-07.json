@@ -1,0 +1,164 @@
+{
+  "summary": "MemCore kesif kodunun (kelime baglami, karistirici, cevrimici ogrenme, hash gomme) sizinti ve dogruluk denetimi",
+  "agentCount": 4,
+  "logs": [
+    "0 bulgu; 0 dogrulanacak; 0 dogrulanmadan birakildi"
+  ],
+  "result": {
+    "checked_ok": [
+      {
+        "target": "wordctx",
+        "ok": [
+          "Causality of word_rows (exp_wordctx.py:71-85): for event t, p1=t-1 and every index read afterwards is <= t-1 (s1<=p1, s1-1<p1, s2<=s1-1, s2-1<p1). wh[i] and ls[i] are built from terms at positions <= i only (cs is a running cumsum, base is cs at l<=i). So bucket(t) depends only on x[0..t-1]. Traced cases: x[t-1]==0 gives cur=0, s1=t-1, w1=wh[t-2] (previous word), w2 from ls[s1-1]; consecutive spaces give an empty previous word (wh=0) and the next word back; a space at index 0 or no space at all gives ok2/ok3 false and hash 0, which matches _brute's empty tuples.",
+          "Start of stream (exp_wordctx.py:51, 56-58): with no space yet, l=-1, base is forced to 0 by line 58 and off=pos+1 capped at 63, which equals the offsets of a word starting at 0 after a virtual space. t=0 has p1=-1, so cur=0 and ok2/ok3 are false.",
+          "Chunk-boundary carries (lines 43-65): last_sp and cs_at_sp are updated after each chunk from the global index pos[sp][-1] and cs[last_sp-a]. For a space at a-1 followed by a non-space at a, l carries a-1, inside is false, base=cs_at_sp=cs_run, and w=term[a]. For a word straddling a chunk boundary, w=cs[i]-cs[l] is exact in uint64 modular arithmetic because cs_run carries the full prefix sum.",
+          "Position independence of wh (lines 52-60): term depends on (x+1)*pw[min(i-l,63)], where i-l is relative to the last space, and the final mix w^(w>>32) depends only on w. So a word's hash is the same wherever the word sits in the stream, including across chunks; only the 63-cap on very long words applies, and it is also relative.",
+          "Pass 2 alignment (lines 68-85): the bucket arrays are indexed by event t (target x[t]), and WordCountMemory.rows_stream (lines 98-102) and rows_at (lines 104-109) use arr[lo:hi] and arr[pos] with the same event convention as CountMemory.rows_stream/rows_at in memory.py (lines 95-121). The extra rows are aligned with the char rows.",
+          "Counting path (memory.py:124-149 inherited by WordCountMemory): add_stream iterates self.orders, which includes 101 and 102; _table(k) allocates 2^bits rows for them; rows[k] come from the overridden rows_stream. So W1/W2 are counted in the same flat-index scheme as the char orders.",
+          "main() training split (exp_wordctx.py:141-142): mem.add_stream(x, 0, N_TRAIN) is the only count call, and the assert checks ranges == [(0,N_TRAIN)] and that no event at or after N_TRAIN is covered. Validation targets are never counted before they are predicted.",
+          "main() LOO (line 154): training targets tpos are in [1, N_TRAIN-2], all inside the counted range, so loo=True is the correct use. The W tables get the same -1 subtraction as the char orders because counts_at iterates all self.orders, and the rows used for the subtraction equal the rows counted in add_stream.",
+          "main() evaluation (line 159): evaluate(model, mem, x, N_TRAIN, a.val_chars, T) runs with loo=False (train.py:107) on val positions that were never counted, which is correct. The word buckets for val events depend only on past symbols (see the causality check above).",
+          "The word_rows cache (lines 129-136) is keyed by bits only and holds causal arrays computed over the whole text, so it adds no leakage: each bucket for val/test event t still depends only on x[<t].",
+          "Tests (tests/test_memcore_exploratory.py:48-87): the brute-force _brute reference matches the code's conventions for the empty previous word, consecutive spaces and space-at-0 cases; the chunk sizes 1<<23 and 613 exercise the carries; the never-look-ahead test modifies x[t:] and compares rows[:t+1], which is consistent with event t using only x[<t]; the LOO test's per-order difference of 1.0 is correct because the subtraction is applied to each of K orders.",
+          "Hash collision semantics only (not leakage, not reported): the 32-bit word hash and the bucket hash can merge distinct contexts, which the test tolerates at 2% and which is expected for hashed counting."
+        ]
+      },
+      {
+        "target": "mixer-v2",
+        "ok": [
+          "(1) c1/c2 in exp_mixer.batch: c1 = x[tpos-1] and c2 = x[tpos-1] + 27*x[max(tpos-2,0)]. Every tpos is >= 1, so both read only symbols strictly before the target. The clamp at tpos=1 reads x[0], which is also before the target. Counts for event tpos come from mem.counts_at, whose event convention (target x[t], context x[t-k..t-1]) is the same one train.evaluate uses.",
+          "(1b) exp_wordctx.word_rows (cached and used by exp_v2): for event t it reads wh[t-1], ls[t-1], and the words ending at or before t-1 only, so W1/W2 buckets never see x[t] or later symbols. The chunked carry logic (cs_run, cs_at_sp, base) is consistent across chunk boundaries, since term=0 at spaces and cs_at_sp includes the global prefix.",
+          "(2) Validation loop in exp_mixer.main (lines 108-118) matches train.evaluate: same eval_starts(N_TRAIN, val_chars, T), same batch of 128, same tpos construction, scored slice y = x[tpos[:, T-S:]] and logits[:, T-S:], S=T//2, loo=False, model.eval() plus torch.no_grad(). exp_v2 lines 80-89 match the same way. MixerLM has no dropout, so eval mode is harmless.",
+          "(3) Training in both files: pos0 is drawn from [0, N_TRAIN-T-1), so the largest target is pos0+T <= N_TRAIN-2 and every training target is < N_TRAIN. Memory is built only from events [0, N_TRAIN). Training calls batch(..., True), which is loo=True, the same convention as train.run.",
+          "(4) No path computes the reported val_bpc with loo=True or on training positions. The val loops use loo=False and val events are never in the memory. get_memory asserts ranges == [(0, N_TRAIN)] and asserts no held-out coverage. exp_v2 asserts mem.ranges == [(0, N_TRAIN)] and not mem.covers(N_TRAIN, 1e9) right after add_stream and before any evaluation. The cached word-row file is keyed by bits only, but its values per event depend only on earlier symbols, so reuse is safe.",
+          "(5) exp_v2 builds WordCountMemory from train only (add_stream(x, 0, N_TRAIN)) before any loop. Re-seeding torch and numpy per kind resets init and batch order identically for each kind and does not change what is reported. Only the `mem` object is shared across kinds, and counts_at does not mutate it.",
+          "(6) Shapes: Smoother returns logp [..., K, V], n [..., K], u [..., K] (model.py lines 38-54). MixerLM.forward: z is [B,T,K] (b broadcast plus mlp output plus w1(c1) and w2(c2) embeddings of shape [B,T,K]). (softplus(z).unsqueeze(-1) * logp).sum(-2) gives [B,T,V]. bias2(c2) is [B,T,V]. c2 max is 26+27*26=728, which fits Embedding(V*V).",
+          "Imports and symbols used by both files exist in train.py, model.py, exp_wordctx.py (eval_starts, get_memory, lr_at, parse_orders, LN2, CACHE_DIR, LANE_DIR, _softplus_inv, Smoother, W1, W2, WordCountMemory, word_rows).",
+          "Residual LOO shift: leave-one-out removes the target from its own counts, which matches the held-out situation (the target is absent from memory at eval). I did not find an exploitable direction, because the mixing weights are softplus-positive and the LOO shift lowers the target's log-probability. Not reported as a defect."
+        ]
+      },
+      {
+        "target": "online",
+        "ok": [
+          "(1) Scored-target ranges. In online.py line 40, a_ = lo + i*S and b_ = lo + min(n_win, i+batch)*S, where i is a window index (the loop at line 38 steps i by batch). This matches eval_starts (train.py 65-72). Window w has starts = lo + w*S - T + S - 1 (train.py line 70), so its last S targets tpos[:, T-S:] are exactly [lo+w*S, lo+(w+1)*S). Example with T=256, S=128, batch=16, test lo=95,000,000: batch 0 has a_=lo, b_=lo+2048; batch 1 has a_=lo+2048 (equal to the previous b_), so the batches tile [lo, lo+n_win*S) with no gap or overlap. The min() clamps the last partial batch. n_win*S <= n_chars, so nothing past lo+n_chars is scored.",
+          "(2) No target at or after a_ is in memory when batch i is predicted. Events are added at line 52 only after the prediction at lines 46-49. The previous batch's add_stream(x, a_prev, b_prev) sets b_prev = a_, and CountMemory.covers (memory.py 193-195) uses strict overlap (a < hi and lo < b), so covers(a_, 10**12) is false for the correct state and the assertion at line 41 holds. Within a batch, the targets of the current batch are never added before they are predicted. A window's unscored context targets (tpos in [st+1, lo_w)) are inputs only, and the model reads them through idx = x[tpos-1] (line 44), which is strictly earlier data, so this is not leakage of a target.",
+          "(3) The counted mask (line 43) equals the set of memory-resident positions. Memory holds [0, N_TRAIN) from get_memory, plus [lo, a_) from earlier batches. The mask is tpos < N_TRAIN OR (lo <= tpos < a_), so every resident event gets leave-one-out and no non-resident event does. For split='test' (lo=95M), the val positions [90M, 95M) satisfy neither clause, so they are correctly not LOO-subtracted, because they were never counted. Example: for batch 0 the window-0 positions lo-128..lo-1 fall in val and get no LOO. For batch 1 (a_=lo+2048) the positions lo+1920..lo+2047 get LOO, and positions >= lo+2048 do not. For split='val' (lo=N_TRAIN), the first clause covers train and the second covers [N_TRAIN, a_), which is also correct. counts_at (memory.py 176-191) applies the boolean mask via loo.astype(bool).reshape(-1) against pos.reshape(-1), with matching (B,T) shapes; the in-place -= on out.reshape view modifies out because out is C-contiguous.",
+          "(4) load_any(private=True) (online.py 57-71) passes mmap=False to get_memory, so CountMemory.load uses np.load without mmap_mode and reads each table into RAM (writable). The extra np.array copy at line 63 is also a private copy, and a memmap opened read-only would raise rather than silently write. get_memory writes to the disk cache only in the build branch (memory.py save, memory.py line 55), before any add_stream, and nothing calls save afterwards. So the shared on-disk cache is never modified by online evaluation. Note the extra copy doubles peak RAM, but that is not a correctness issue.",
+          "(5) The static baseline is computed at line 88, before evaluate_online at line 90 and before any mem.add_stream. evaluate (train.py 91-116) uses loo=False and does not mutate the memory, and it ends by setting model.train(), which evaluate_online resets with model.eval() at line 32. So static_bpc reflects the train-only memory, as intended.",
+          "Assertion at line 31 (mem.ranges == [(0, N_TRAIN)]) holds after load because CountMemory.load converts meta ranges to tuples (memory.py line 224). The bpc normalisation (line 54: tot / cnt / LN2 with cnt = nwin*S) matches the static evaluate denominator, so static and online are scored over the same target set."
+        ]
+      },
+      {
+        "target": "emb",
+        "ok": [
+          "(1) memory.py emb_index (lines 152-166): direct orders k<=direct_max (4) use r=did, which accumulates only terms j<=k (lines 51-53, 58), then (r+k)*_M >> (64-emb_bits) (line 161), giving ids in [0, 2**emb_bits). Hashed orders use r>>(bits-emb_bits) (line 163) with r in [0, 2**bits) from line 64, so the ids are in range. The guard at line 164-165 rejects emb_bits > bits. Both paths depend only on x[t-1..t-k].",
+          "(2) model_inputs (train.py 75-88): rows = mem.rows_at(x, tpos) (line 81) or hasher.rows_at(x, tpos) (line 86) are computed from the same tpos as counts. rows_at (memory.py 110-121) reads x[pos-j] for j>=1, so the target x[pos] is never in the context. The hybrid arm reuses rows when hasher is mem (line 85). The tf arm has mem None and a table-less CountMemory whose rows_at does not touch tables, so it works.",
+          "(3) run() (train.py 155-170): ctx_emb.* parameters are in sparse_params, are added to mem_ids (line 158), and are excluded from decay and no_decay (lines 159-160). They are in no AdamW group, so they get no weight decay. They are updated only by SparseAdam (lines 169-170, 210). dense_params (line 167) excludes them, so clip_grad_norm_ (line 207) applies only to dense parameters. The LR schedule loop (line 188) covers opt_sparse.param_groups, and base_lr is set at line 171. Clipping is the same for the no-embedding arm; Adam-family updates are nearly invariant to gradient scale, so clipping gives no material unfairness.",
+          "(4) evaluate call sites: the in-loop validation (line 214), final val (line 224) and test (line 225) all pass emb=emb. Inside evaluate (lines 107-111) emb_idx is used whenever emb is set.",
+          "(5) Zero-init: model.py line 74 applies _init before the ctx_emb modules are created (lines 86-93), so the zeros_ at line 93 is not overwritten. Parameters created before ctx_emb (tok, blocks, head, smoother, feat_in, mix_w) are built in the same order and RNG state as the no-emb model, so at initialisation the emb forward adds exactly zero (line 109). The two models start identical.",
+          "(6) Target leakage: the emb context for event tpos is x[tpos-1..tpos-k] (rows_at). The target x[tpos] is never included, and the emb row for a position depends only on earlier symbols. Training targets are drawn from pos0 in [0, N_TRAIN-T-1) (line 190), so tpos <= N_TRAIN-2 and no held-out symbol enters training. Evaluate uses loo=False with no LOO needed for learned rows. Causal attention means logits at position i cannot see emb of later positions, so x[tpos_i] does not reach its own prediction. Note: the embedding path has no LOO, so training-time rows can fit their own training targets. That is train-set memorisation, not leakage of held-out labels, and it is outside the defects requested."
+        ]
+      }
+    ],
+    "verified": [],
+    "unverified_low_priority": []
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Find"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "find:wordctx",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "adc8e7cbd8bb5be3a",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794600327187,
+      "queuedAt": 1794600326355,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Package memcore/ implements a language-model experiment on the text8 character corpus (100M symbols in [0,27): 0 = space, 1..26 = letters; split train [0,90M), val [90M,95M), test [95M,100M)).\nCore pieces you may need to read for reference (they were already audited; do NOT re-audit them, only use them to understand the callers): memcore/mem…",
+      "promptFramed": true,
+      "lastProgressAt": 1794600407732,
+      "tokens": 98127,
+      "toolCalls": 5,
+      "durationMs": 80530,
+      "resultPreview": "{\"findings\":[],\"checked_ok\":[\"Causality of word_rows (exp_wordctx.py:71-85): for event t, p1=t-1 and every index read afterwards is <= t-1 (s1<=p1, s1-1<p1, s2<=s1-1, s2-1<p1). wh[i] and ls[i] are built from terms at positions <= i only (cs is a running cumsum, base is cs at l<=i). So bucket(t) depends only on x[0..t-1]. Traced cases: x[t-1]==0 gives cur=0, s1=t-1, w1=wh[t-2] (previous word), w2 f…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "find:mixer-v2",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a8fe35fb0029047e0",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794600327190,
+      "queuedAt": 1794600326356,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Package memcore/ implements a language-model experiment on the text8 character corpus (100M symbols in [0,27): 0 = space, 1..26 = letters; split train [0,90M), val [90M,95M), test [95M,100M)).\nCore pieces you may need to read for reference (they were already audited; do NOT re-audit them, only use them to understand the callers): memcore/mem…",
+      "promptFramed": true,
+      "lastProgressAt": 1794600440610,
+      "tokens": 108905,
+      "toolCalls": 6,
+      "durationMs": 111416,
+      "resultPreview": "{\"findings\":[],\"checked_ok\":[\"(1) c1/c2 in exp_mixer.batch: c1 = x[tpos-1] and c2 = x[tpos-1] + 27*x[max(tpos-2,0)]. Every tpos is >= 1, so both read only symbols strictly before the target. The clamp at tpos=1 reads x[0], which is also before the target. Counts for event tpos come from mem.counts_at, whose event convention (target x[t], context x[t-k..t-1]) is the same one train.evaluate uses.\",\"…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "find:online",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a39b8e6d5f689f40b",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794600327193,
+      "queuedAt": 1794600326356,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Package memcore/ implements a language-model experiment on the text8 character corpus (100M symbols in [0,27): 0 = space, 1..26 = letters; split train [0,90M), val [90M,95M), test [95M,100M)).\nCore pieces you may need to read for reference (they were already audited; do NOT re-audit them, only use them to understand the callers): memcore/mem…",
+      "promptFramed": true,
+      "lastProgressAt": 1794600394381,
+      "tokens": 95496,
+      "toolCalls": 4,
+      "durationMs": 65143,
+      "resultPreview": "{\"findings\":[],\"checked_ok\":[\"(1) Scored-target ranges. In online.py line 40, a_ = lo + i*S and b_ = lo + min(n_win, i+batch)*S, where i is a window index (the loop at line 38 steps i by batch). This matches eval_starts (train.py 65-72). Window w has starts = lo + w*S - T + S - 1 (train.py line 70), so its last S targets tpos[:, T-S:] are exactly [lo+w*S, lo+(w+1)*S). Example with T=256, S=128, ba…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "find:emb",
+      "phaseIndex": 1,
+      "phaseTitle": "Find",
+      "agentId": "a7ab3f08e76f644c8",
+      "model": "claude-haiku-5-5",
+      "state": "done",
+      "startedAt": 1794600327198,
+      "queuedAt": 1794600326356,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "CONTEXT. Repository C:\\Users\\Kullanıcı\\Prizma (Windows). Package memcore/ implements a language-model experiment on the text8 character corpus (100M symbols in [0,27): 0 = space, 1..26 = letters; split train [0,90M), val [90M,95M), test [95M,100M)).\nCore pieces you may need to read for reference (they were already audited; do NOT re-audit them, only use them to understand the callers): memcore/mem…",
+      "promptFramed": true,
+      "lastProgressAt": 1794600387350,
+      "tokens": 98603,
+      "toolCalls": 5,
+      "durationMs": 58097,
+      "resultPreview": "{\"findings\":[],\"checked_ok\":[\"(1) memory.py emb_index (lines 152-166): direct orders k<=direct_max (4) use r=did, which accumulates only terms j<=k (lines 51-53, 58), then (r+k)*_M >> (64-emb_bits) (line 161), giving ids in [0, 2**emb_bits). Hashed orders use r>>(bits-emb_bits) (line 163) with r in [0, 2**bits) from line 64, so the ids are in range. The guard at line 164-165 rejects emb_bits > bit…"
+    }
+  ],
+  "totalTokens": 401131,
+  "totalToolCalls": 20
+}

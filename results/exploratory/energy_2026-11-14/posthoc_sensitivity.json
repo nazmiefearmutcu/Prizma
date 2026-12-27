@@ -1,0 +1,253 @@
+{
+ "lane": "EXPLORATORY (post-hoc; not part of the PR-2026-11-14-02 verdict)",
+ "memory_build_J": 201.3460219870335,
+ "computed_at": "2026-11-14T15:21:19",
+ "variants": {
+  "frozen_rule": {
+   "extreme_rounds": {
+    "threads": {
+     "hybrid_128x4": 4,
+     "tf_128x4": 8,
+     "memory_only": 4
+    },
+    "inc_W": {
+     "hybrid_128x4": 16.914812359186428,
+     "tf_128x4": 9.96948945532835,
+     "memory_only": 17.57588795090114
+    },
+    "E_tf_8M_J": 3586.8990743012923,
+    "E_memcore_2M_J": 2350.7044729349686,
+    "E_memory_only_J": 513.1984295665063,
+    "E1_ratio": 0.6553584096571975,
+    "E1_pass": false,
+    "E2_ratio": 0.14307579302784662,
+    "E2_pass": false
+   },
+   "median_rounds": {
+    "threads": {
+     "hybrid_128x4": 4,
+     "tf_128x4": 8,
+     "memory_only": 4
+    },
+    "inc_W": {
+     "hybrid_128x4": 16.914812359186428,
+     "tf_128x4": 9.96948945532835,
+     "memory_only": 17.57588795090114
+    },
+    "E_tf_8M_J": 3784.6855828214802,
+    "E_memcore_2M_J": 2231.2178957833735,
+    "E_memory_only_J": 488.00823088926484,
+    "E1_ratio": 0.5895385090668489,
+    "E1_pass": false,
+    "E2_ratio": 0.1289428725874383,
+    "E2_pass": false
+   },
+   "any_config_over_20W": false
+  },
+  "le_4_threads": {
+   "extreme_rounds": {
+    "threads": {
+     "hybrid_128x4": 4,
+     "tf_128x4": 4,
+     "memory_only": 4
+    },
+    "inc_W": {
+     "hybrid_128x4": 16.914812359186428,
+     "tf_128x4": 17.976128088037818,
+     "memory_only": 17.57588795090114
+    },
+    "E_tf_8M_J": 6023.720200607175,
+    "E_memcore_2M_J": 2350.7044729349686,
+    "E_memory_only_J": 513.1984295665063,
+    "E1_ratio": 0.390241311789021,
+    "E1_pass": true,
+    "E2_ratio": 0.08519625953323286,
+    "E2_pass": true
+   },
+   "median_rounds": {
+    "threads": {
+     "hybrid_128x4": 4,
+     "tf_128x4": 4,
+     "memory_only": 4
+    },
+    "inc_W": {
+     "hybrid_128x4": 16.914812359186428,
+     "tf_128x4": 17.976128088037818,
+     "memory_only": 17.57588795090114
+    },
+    "E_tf_8M_J": 7235.386322476631,
+    "E_memcore_2M_J": 2231.2178957833735,
+    "E_memory_only_J": 488.00823088926484,
+    "E1_ratio": 0.30837577930733634,
+    "E1_pass": true,
+    "E2_ratio": 0.06744743254044,
+    "E2_pass": true
+   },
+   "any_config_over_20W": false
+  },
+  "all_at_1_threads": {
+   "extreme_rounds": {
+    "threads": {
+     "hybrid_128x4": 1,
+     "tf_128x4": 1,
+     "memory_only": 1
+    },
+    "inc_W": {
+     "hybrid_128x4": 9.780436599901428,
+     "tf_128x4": 8.702995286082064,
+     "memory_only": 6.873729398937087
+    },
+    "E_tf_8M_J": 8048.727055634888,
+    "E_memcore_2M_J": 3080.3988400469298,
+    "E_memory_only_J": 482.0167469859817,
+    "E1_ratio": 0.3827187602156732,
+    "E1_pass": true,
+    "E2_ratio": 0.059887326735539294,
+    "E2_pass": true
+   },
+   "median_rounds": {
+    "threads": {
+     "hybrid_128x4": 1,
+     "tf_128x4": 1,
+     "memory_only": 1
+    },
+    "inc_W": {
+     "hybrid_128x4": 9.780436599901428,
+     "tf_128x4": 8.702995286082064,
+     "memory_only": 6.873729398937087
+    },
+    "E_tf_8M_J": 8528.198798728137,
+    "E_memcore_2M_J": 2913.3483508475247,
+    "E_memory_only_J": 473.67823950723897,
+    "E1_ratio": 0.34161355986237213,
+    "E1_pass": true,
+    "E2_ratio": 0.055542588849814514,
+    "E2_pass": true
+   },
+   "any_config_over_20W": false
+  },
+  "all_at_2_threads": {
+   "extreme_rounds": {
+    "threads": {
+     "hybrid_128x4": 2,
+     "tf_128x4": 2,
+     "memory_only": 2
+    },
+    "inc_W": {
+     "hybrid_128x4": 15.01759696351457,
+     "tf_128x4": 14.981750798434234,
+     "memory_only": 10.690300164490317
+    },
+    "E_tf_8M_J": 7757.860004124715,
+    "E_memcore_2M_J": 2679.4380162540438,
+    "E_memory_only_J": 486.11865128218,
+    "E1_ratio": 0.3453836515262501,
+    "E1_pass": true,
+    "E2_ratio": 0.06266143640433308,
+    "E2_pass": true
+   },
+   "median_rounds": {
+    "threads": {
+     "hybrid_128x4": 2,
+     "tf_128x4": 2,
+     "memory_only": 2
+    },
+    "inc_W": {
+     "hybrid_128x4": 15.01759696351457,
+     "tf_128x4": 14.981750798434234,
+     "memory_only": 10.690300164490317
+    },
+    "E_tf_8M_J": 7846.4516205597,
+    "E_memcore_2M_J": 2494.377133868073,
+    "E_memory_only_J": 462.4788749633855,
+    "E1_ratio": 0.31789874640049653,
+    "E1_pass": true,
+    "E2_ratio": 0.0589411491114752,
+    "E2_pass": true
+   },
+   "any_config_over_20W": false
+  },
+  "all_at_4_threads": {
+   "extreme_rounds": {
+    "threads": {
+     "hybrid_128x4": 4,
+     "tf_128x4": 4,
+     "memory_only": 4
+    },
+    "inc_W": {
+     "hybrid_128x4": 16.914812359186428,
+     "tf_128x4": 17.976128088037818,
+     "memory_only": 17.57588795090114
+    },
+    "E_tf_8M_J": 6023.720200607175,
+    "E_memcore_2M_J": 2350.7044729349686,
+    "E_memory_only_J": 513.1984295665063,
+    "E1_ratio": 0.390241311789021,
+    "E1_pass": true,
+    "E2_ratio": 0.08519625953323286,
+    "E2_pass": true
+   },
+   "median_rounds": {
+    "threads": {
+     "hybrid_128x4": 4,
+     "tf_128x4": 4,
+     "memory_only": 4
+    },
+    "inc_W": {
+     "hybrid_128x4": 16.914812359186428,
+     "tf_128x4": 17.976128088037818,
+     "memory_only": 17.57588795090114
+    },
+    "E_tf_8M_J": 7235.386322476631,
+    "E_memcore_2M_J": 2231.2178957833735,
+    "E_memory_only_J": 488.00823088926484,
+    "E1_ratio": 0.30837577930733634,
+    "E1_pass": true,
+    "E2_ratio": 0.06744743254044,
+    "E2_pass": true
+   },
+   "any_config_over_20W": false
+  },
+  "all_at_8_threads": {
+   "extreme_rounds": {
+    "threads": {
+     "hybrid_128x4": 8,
+     "tf_128x4": 8,
+     "memory_only": 8
+    },
+    "inc_W": {
+     "hybrid_128x4": 12.427238583890542,
+     "tf_128x4": 9.96948945532835,
+     "memory_only": 20.576807238852233
+    },
+    "E_tf_8M_J": 3586.8990743012923,
+    "E_memcore_2M_J": 2006.1839237786828,
+    "E_memory_only_J": 575.9679674942829,
+    "E1_ratio": 0.5593087182609051,
+    "E1_pass": false,
+    "E2_ratio": 0.16057545962775052,
+    "E2_pass": false
+   },
+   "median_rounds": {
+    "threads": {
+     "hybrid_128x4": 8,
+     "tf_128x4": 8,
+     "memory_only": 8
+    },
+    "inc_W": {
+     "hybrid_128x4": 12.427238583890542,
+     "tf_128x4": 9.96948945532835,
+     "memory_only": 20.576807238852233
+    },
+    "E_tf_8M_J": 3784.6855828214802,
+    "E_memcore_2M_J": 1931.78653977311,
+    "E_memory_only_J": 558.607390172614,
+    "E1_ratio": 0.5104219353230829,
+    "E1_pass": false,
+    "E2_ratio": 0.1475967759932577,
+    "E2_pass": false
+   },
+   "any_config_over_20W": true
+  }
+ }
+}

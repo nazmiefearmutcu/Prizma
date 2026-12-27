@@ -1,0 +1,31 @@
+{
+ "lane": "EXPLORATORY",
+ "what": "word-aware count memory (v2) + the registered Transformer core and port",
+ "orders": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  101,
+  102
+ ],
+ "bits": 22,
+ "core": "128x4",
+ "batch": 8,
+ "lr": 0.001,
+ "lr_mem": 0.03,
+ "tokens": 1998848,
+ "n_params": 805938,
+ "val_bpc": 1.585964376900128,
+ "val_chars": 500000,
+ "train_seconds": 183.06741330045043,
+ "memory_build_seconds": 44.4227200000023,
+ "ram_mb": 1352.8418884277344,
+ "threads": 4,
+ "seed": 0,
+ "when": "2026-11-14T01:47:08"
+}

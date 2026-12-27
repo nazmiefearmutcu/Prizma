@@ -1,0 +1,8 @@
+/usr/bin/python3 -u -m memcore.train_gpu --arm tf --tokens 8000000 --seed 0 --lr 0.001 --d 384 --layers 6 --heads 6 --batch 8 --val_chars 50000 --final_val_chars 500000 --orders 1-8 --bits 22 --test_chars 0 --name tune_L_tf_lr0.001 --device cuda --out_dir /content/drive/MyDrive/prizma_scale_PR-2026-11-29-01/runs --threads 2
+[tune_L_tf_lr0.001] step 244/3906 tok 0.50M train 2.6970 val 2.7539 t 24s
+[tune_L_tf_lr0.001] step 488/3906 tok 1.00M train 2.3746 val 2.4749 t 48s
+[tune_L_tf_lr0.001] step 976/3906 tok 2.00M train 2.3828 val 2.2560 t 97s
+[tune_L_tf_lr0.001] step 1953/3906 tok 4.00M train 2.0716 val 2.0629 t 194s
+[tune_L_tf_lr0.001] step 2930/3906 tok 6.00M train 1.9863 val 1.9535 t 291s
+[tune_L_tf_lr0.001] step 3906/3906 tok 8.00M train 1.7960 val 1.9114 t 389s
+[tune_L_tf_lr0.001] DONE params 10632192 tokens 8.00M train 389s (20587 tok/s) val 1.8530 test skipped
